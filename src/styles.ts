@@ -1,0 +1,405 @@
+import styled from "@emotion/styled";
+import { keyframes } from "@emotion/react";
+import Image from "next/image";
+import FormControl from "@mui/material/FormControl";
+import Button from "@mui/material/Button";
+
+import {
+  BoxProps,
+  ContainerProps,
+  FigureProps,
+  TitleProps,
+  ImageProps,
+  SeparatorSpanProps,
+  TextProps,
+  FromProps,
+} from "./interfacesStyles";
+import Link from "next/link";
+
+const breakpoints = [280, 769, 1200];
+
+const mq = breakpoints.map((bp) => `@media (min-width: ${bp}px)`);
+
+export const Container = styled.div<ContainerProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  padding: ${(props) => props.padding};
+  flex-wrap: ${(props) => props.flexWrap};
+  background-color: ${(props) => props.backgroundColor};
+  grid-template-columns: ${(props) => props.columns};
+  grid-template-rows: ${(props) => props.gridRows};
+  grid-area: ${(props) => props.gridArea};
+  position: ${(props) => props.position};
+  left: ${(props) => props.left};
+  transition: ${(props) => props.transition};
+  box-shadow: ${(props) => props.boxShadow};
+  overflow: ${(props) => props.overflow};
+  gap: ${(props) => props.gap};
+  align-content: ${(props) => props.aligncontent};
+  grid-auto-rows: ${(props) => props.gridautorows};
+
+  ${mq[1]} {
+    grid-template-columns: ${(props) => props.gridColumnsBp1};
+    grid-area: ${(props) => props.gridAreaBp1};
+    position: ${(props) => props.positionBp1};
+    left: ${(props) => props.leftB1};
+    transition: ${(props) => props.transitionBp1};
+    justify-content: ${(props) => props.justifyContentBp1};
+    svg {
+      display: ${(props) => props.svgDisplayBp1};
+    }
+  }
+`;
+
+Container.defaultProps = {
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  justify: "center",
+  alignitems: "center",
+};
+export const Box = styled.div<BoxProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  background-color: ${(props) => props.backgroundColor};
+  border-radius: ${(props) => props.radius};
+  position: ${(props) => props.position};
+  border: ${(props) => props.border};
+  padding: ${(props) => props.padding};
+  max-width: ${(props) => props.maxwidth};
+  margin-top: ${(props) => props.marginTop};
+  margin-bottom: ${(props) => props.marginBottom};
+  gap: ${(props) => props.gap};
+  grid-template-columns: ${(props) => props.columns};
+  box-shadow: ${(props) => props.boxShadow};
+  border-top: ${(props) => props.bordertop};
+  flex-wrap: ${(props) => props.flexwrap};
+
+  ${mq[0]} {
+    width: ${(props) => props.widthBp1};
+  }
+  ${mq[1]} {
+    width: ${(props) => props.widthBp2};
+    height: ${(props) => props.heightBp2};
+    justify-content: ${(props) => props.justifyContentBp1};
+    svg {
+      display: ${(props) => props.svgDisplayBp1};
+    }
+  }
+`;
+Box.defaultProps = {
+  display: "flex",
+  justify: "center",
+  alignitems: "center",
+  width: "100%",
+  height: "100%",
+};
+
+export const LinkGeneral = styled(Link)<BoxProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  background-color: ${(props) => props.backgroundColor};
+  border-radius: ${(props) => props.radius};
+  position: ${(props) => props.position};
+  border: ${(props) => props.border};
+  padding: ${(props) => props.padding};
+  max-width: ${(props) => props.maxwidth};
+  margin-top: ${(props) => props.marginTop};
+  margin-bottom: ${(props) => props.marginBottom};
+  gap: ${(props) => props.gap};
+  grid-template-columns: ${(props) => props.columns};
+  text-decoration: none;
+  color: ${(props) => props.color};
+  font-weight: ${(props) => props.fontWeight};
+
+  ${mq[0]} {
+    width: ${(props) => props.widthBp1};
+  }
+  ${mq[1]} {
+    width: ${(props) => props.widthBp2};
+    height: ${(props) => props.heightBp2};
+  }
+
+  &:hover {
+    color: ${(props) => props.hovercolor};
+    background-color: ${(props) => props.hoverbackground};
+    border-color: ${(props) => props.hoverbordercolor};
+  }
+`;
+LinkGeneral.defaultProps = {
+  display: "flex",
+  justify: "center",
+  alignitems: "center",
+  width: "100%",
+  height: "100%",
+};
+export const Form = styled.form<FromProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  background-color: ${(props) => props.backgroundColor};
+  border-radius: ${(props) => props.radius};
+  position: ${(props) => props.position};
+  border: ${(props) => props.border};
+  padding: ${(props) => props.padding};
+
+  ${mq[0]} {
+    width: ${(props) => props.widthBp1};
+  }
+  ${mq[1]} {
+    width: ${(props) => props.widthBp2};
+    height: ${(props) => props.heightBp2};
+  }
+`;
+
+Form.defaultProps = {
+  display: "flex",
+  justify: "center",
+  alignitems: "center",
+  width: "100%",
+  height: "100%",
+};
+
+export const ImageGeneral = styled(Image)<ImageProps>`
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  border-radius: ${(props) => props.borderradius};
+  object-fit: cover;
+`;
+
+export const Figure = styled.figure<FigureProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  border-radius: ${(props) => props.radius};
+  margin: 0;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-size: 0;
+`;
+
+Figure.defaultProps = {
+  width: "100%",
+  height: "100%",
+};
+
+export const Title = styled.h1<TitleProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  font-size: ${(props) => props.fontSize};
+  font-weight: ${(props) => props.fontWeight};
+  color: ${(props) => props.color};
+  position: ${(props) => props.position};
+  text-align: ${(props) => props.textAlign};
+
+  ${mq[0]} {
+    font-size: ${(props) => props.fontSizeBp1};
+  }
+  ${mq[1]} {
+    font-size: ${(props) => props.fontSizeBp2};
+  }
+`;
+export const Text = styled.span<TextProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  font-size: ${(props) => props.fontSize};
+  font-weight: ${(props) => props.fontWeight};
+  color: ${(props) => props.color};
+  position: ${(props) => props.position};
+  white-space: ${(props) => props.wspace};
+  text-align: ${(props) => props.textAlign};
+  text-overflow: ${(props) => props.textoverflow};
+  overflow: ${(props) => props.overflow};
+
+  ${mq[0]} {
+    font-size: ${(props) => props.fontSizeBp1};
+  }
+  ${mq[1]} {
+    font-size: ${(props) => props.fontSizeBp2};
+  }
+`;
+export const SeparatorSpan = styled.span<SeparatorSpanProps>`
+  width: ${(props) => props.width};
+  border-top: ${(props) => props.borderTop};
+  margin-top: ${(props) => props.marginTop};
+  margin-bottom: ${(props) => props.marginBottom};
+`;
+
+export const FormControlGeneral = styled(FormControl)({
+  "& label.Mui-focused": {
+    color: "#5290c4",
+  },
+  "& .MuiInput-underline:after": {
+    borderBottomColor: "#B2BAC2",
+  },
+  "& .MuiOutlinedInput-root": {
+    "& fieldset": {
+      borderColor: "#E0E3E7",
+    },
+    "&:hover fieldset": {
+      borderColor: "#5290c4",
+    },
+    "&.Mui-focused fieldset": {
+      borderColor: "#5290c4",
+    },
+  },
+});
+
+export const ButtonPrimary = styled(Button)({
+  backgroundColor: "#2b4b8c",
+  "&:hover": {
+    backgroundColor: "#1b2f6b",
+  },
+});
+
+export const ButtonSeconady = styled(Button)({
+  color: "#5BA0C3",
+  alignSelf: "start",
+});
+
+const bulqg1 = keyframes`
+  0% {
+     clip-path: polygon(50% 50%, 0 0, 50% 0%, 50% 0%, 50% 0%, 50% 0%, 50% 0%);
+  }
+
+  12.5% {
+     clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 0%, 100% 0%, 100% 0%);
+  }
+
+  25% {
+     clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 100%, 100% 100%, 100% 100%);
+  }
+
+  50% {
+     clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%);
+  }
+
+  62.5% {
+     clip-path: polygon(50% 50%, 100% 0, 100% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%);
+  }
+
+  75% {
+     clip-path: polygon(50% 50%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 50% 100%, 0% 100%);
+  }
+
+  100% {
+     clip-path: polygon(50% 50%, 50% 100%, 50% 100%, 50% 100%, 50% 100%, 50% 100%, 0% 100%);
+  }
+`;
+
+const oaa3wk = keyframes`
+  0% {
+     transform: scaleY(1) rotate(0deg);
+  }
+
+  49.99% {
+     transform: scaleY(1) rotate(135deg);
+  }
+
+  50% {
+     transform: scaleY(-1) rotate(0deg);
+  }
+
+  100% {
+     transform: scaleY(-1) rotate(-135deg);
+  }
+`;
+
+export const LoadingSecondarySmall = styled.span`
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3.8px solid #e7e8e8;
+  animation: ${bulqg1} 0.8s infinite linear alternate,
+    ${oaa3wk} 1.6s infinite linear;
+`;
+export const LoadingPrimarySmall = styled.span`
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3.8px solid #2b4b8c;
+  animation: ${bulqg1} 0.8s infinite linear alternate,
+    ${oaa3wk} 1.6s infinite linear;
+`;
+const customAni = keyframes`
+  0% {
+	animation-timing-function: ease-out;
+	transform: scale(1);
+	transform-origin: center center;
+  }
+
+  10% {
+	animation-timing-function: ease-in;
+	transform: scale(0.91);
+  }
+
+  17% {
+	animation-timing-function: ease-out;
+	transform: scale(0.98);
+  }
+
+  33% {
+	animation-timing-function: ease-in;
+	transform: scale(0.87);
+  }
+
+  45% {
+	animation-timing-function: ease-out;
+	transform: scale(1);
+  }
+`;
+
+export const AlertDialog = styled.div<BoxProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  background-color: ${(props) => props.backgroundColor};
+  border-radius: ${(props) => props.radius};
+  position: ${(props) => props.position};
+  border: ${(props) => props.border};
+  padding: ${(props) => props.padding};
+  animation: ${customAni} 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none;
+  color: ${(props) => props.color};
+  gap: ${(props) => props.gap};
+  grid-template-columns: ${(props) => props.columns};
+  top: ${(props) => props.top};
+  max-width: ${(props) => props.maxwidth};
+`;
+
+AlertDialog.defaultProps = {
+  display: "grid",
+  width: "100%",
+  maxwidth: "400px",
+  height: "auto",
+  justify: "space-between",
+  padding: "1rem",
+  boxShadow:
+    "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
+  position: "absolute",
+  radius: "8px",
+  columns: "10% 80% 10%",
+  alignitems: "center",
+};

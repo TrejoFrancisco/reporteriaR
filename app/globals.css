@@ -1,0 +1,15 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  margin: 0;
+  display: flex;
+  align-content: flex-end;
+  justify-self: flex-end;
+  background-color: rgb(245, 245, 246);
+}
