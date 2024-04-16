@@ -8,4 +8,5 @@ export interface MenuList {
   nombremenu: string;
   ruta: string;
   submenus?: (null)[] | null;
+  icono: string;
 }

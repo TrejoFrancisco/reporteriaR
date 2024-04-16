@@ -14,7 +14,7 @@ export const Header = ({ openSideBar, setOpenSideBar }: HeaderProps) => {
       padding="0 10px"
       svgDisplayBp1="none"
       justifyContentBp1="flex-end"
-      backgroundColor="#fff"
+      backgroundolor="#fff"
     >
       <MenuIcon
         style={{ color: "#2b4b8c", cursor: "pointer" }}

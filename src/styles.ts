@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
 import Image from "next/image";
 import FormControl from "@mui/material/FormControl";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import Button from "@mui/material/Button";
 
 import {
@@ -29,7 +30,7 @@ export const Container = styled.div<ContainerProps>`
   flex-direction: ${(props) => props.flexDirection};
   padding: ${(props) => props.padding};
   flex-wrap: ${(props) => props.flexWrap};
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${(props) => props.backgroundolor};
   grid-template-columns: ${(props) => props.columns};
   grid-template-rows: ${(props) => props.gridRows};
   grid-area: ${(props) => props.gridArea};
@@ -41,6 +42,8 @@ export const Container = styled.div<ContainerProps>`
   gap: ${(props) => props.gap};
   align-content: ${(props) => props.aligncontent};
   grid-auto-rows: ${(props) => props.gridautorows};
+  z-index: ${(props) => props.zindex};
+  place-items: ${(props) => props.placeitems};
 
   ${mq[1]} {
     grid-template-columns: ${(props) => props.gridColumnsBp1};
@@ -49,6 +52,8 @@ export const Container = styled.div<ContainerProps>`
     left: ${(props) => props.leftB1};
     transition: ${(props) => props.transitionBp1};
     justify-content: ${(props) => props.justifyContentBp1};
+    display: ${(props) => props.displayBp1};
+
     svg {
       display: ${(props) => props.svgDisplayBp1};
     }
@@ -69,7 +74,7 @@ export const Box = styled.div<BoxProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${(props) => props.backgroundolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -82,6 +87,9 @@ export const Box = styled.div<BoxProps>`
   box-shadow: ${(props) => props.boxShadow};
   border-top: ${(props) => props.bordertop};
   flex-wrap: ${(props) => props.flexwrap};
+  overflow: ${(props) => props.overflow};
+  cursor: ${(props) => props.cursor};
+  grid-template-columns: ${(props) => props.columns};
 
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
@@ -110,7 +118,7 @@ export const LinkGeneral = styled(Link)<BoxProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${(props) => props.backgroundolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -152,7 +160,7 @@ export const Form = styled.form<FromProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${(props) => props.backgroundolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -230,6 +238,14 @@ export const Text = styled.span<TextProps>`
   text-align: ${(props) => props.textAlign};
   text-overflow: ${(props) => props.textoverflow};
   overflow: ${(props) => props.overflow};
+  padding: ${(props) => props.padding};
+  border-top: ${(props) => props.bordertop};
+  border-bottom: ${(props) => props.borderbottom};
+  background-color: ${(props) => props.backgroundcolor};
+  border-radius: ${(props) => props.borderradius};
+  align-items: ${(props) => props.aligntems};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
 
   ${mq[0]} {
     font-size: ${(props) => props.fontSizeBp1};
@@ -266,9 +282,9 @@ export const FormControlGeneral = styled(FormControl)({
 });
 
 export const ButtonPrimary = styled(Button)({
-  backgroundColor: "#2b4b8c",
+  backgroundolor: "#2b4b8c",
   "&:hover": {
-    backgroundColor: "#1b2f6b",
+    backgroundolor: "#1b2f6b",
   },
 });
 
@@ -341,6 +357,15 @@ export const LoadingPrimarySmall = styled.span`
   animation: ${bulqg1} 0.8s infinite linear alternate,
     ${oaa3wk} 1.6s infinite linear;
 `;
+
+export const LoadingPrimaryMedium = styled.span`
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 9px solid #2b4b8c;
+  animation: ${bulqg1} 0.8s infinite linear alternate,
+    ${oaa3wk} 1.6s infinite linear;
+`;
 const customAni = keyframes`
   0% {
 	animation-timing-function: ease-out;
@@ -376,7 +401,7 @@ export const AlertDialog = styled.div<BoxProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${(props) => props.backgroundolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -403,3 +428,17 @@ AlertDialog.defaultProps = {
   columns: "10% 80% 10%",
   alignitems: "center",
 };
+
+export const DatePickerGeneral = styled(DatePicker)({
+  "& .MuiOutlinedInput-root": {
+    "& fieldset": {
+      borderColor: "#E0E3E7",
+    },
+    "&:hover fieldset": {
+      borderColor: "#5290c4",
+    },
+    "&.Mui-focused fieldset": {
+      borderColor: "#5290c4",
+    },
+  },
+});

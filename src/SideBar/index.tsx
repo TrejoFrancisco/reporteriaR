@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
+import Grow from "@mui/material/Grow";
+import { usePathname } from "next/navigation";
+
 import {
   Container,
   LinkGeneral,
@@ -9,12 +13,11 @@ import { Figure, ImageGeneral, Box } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficialBlanco.png";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import { SideBarProps, MenuList } from "@/src/SideBar/types";
-import axios from "axios";
 import { useSession } from "next-auth/react";
-import Grow from "@mui/material/Grow";
 import { IconsSideBar } from "../utils/icons";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
+  const pathname = usePathname();
   const { data: session } = useSession();
   const [dataMenu, setDataMenu] = useState<MenuList[]>([]);
   const [loading, setLoading] = useState(false);
@@ -45,7 +48,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
 
   return (
     <Container
-      backgroundColor="#1B2F6B"
+      backgroundolor="#1B2F6B"
       gridAreaBp1="1 / 1 / 3 / 2"
       position="absolute"
       padding="20px"
@@ -57,6 +60,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
       positionBp1="relative"
       transitionBp1="none"
       leftB1="0"
+      zindex="3"
     >
       <Box
         height="auto"
@@ -115,14 +119,27 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
               maxwidth="280px"
               padding="8px 10px"
               columns="10% 65% 10%"
-              color="#fff"
+              color={
+                pathname === `/dashboard${item.ruta}`
+                  ? "rgb(245, 245, 246)"
+                  : "#fff"
+              }
               fontWeight="500"
-              border="1px solid transparent"
+              border={
+                pathname === `/dashboard${item.ruta}`
+                  ? "1px solid rgba(114, 117, 120, 0.336)"
+                  : "1px solid transparent"
+              }
+              backgroundolor={
+                pathname === `/dashboard${item.ruta}`
+                  ? "rgba(179, 181, 183, 0.153)"
+                  : ""
+              }
               hovercolor="rgb(238, 238, 239)"
-              hoverbackground="rgba(114, 117, 120, 0.08)"
-              hoverbordercolor="rgba(137, 140, 142, 0.08)"
+              hoverbackground="rgba(114, 117, 120, 0.163)"
+              hoverbordercolor="rgba(137, 140, 142, 0.112)"
             >
-              <IconsSideBar nameIcon="ReportGmailerrorredIcon"/>
+              <IconsSideBar nameIcon={item.icono} />
               {item.nombremenu}
             </LinkGeneral>
           </Grow>

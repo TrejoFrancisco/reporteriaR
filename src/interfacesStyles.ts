@@ -11,7 +11,7 @@ export type ContainerProps = {
   margin?: string;
   position?: string;
   flexWrap?: string;
-  backgroundColor?: string;
+  backgroundolor?: string;
   columns?: string;
   gridRows?: string;
   gridColumnsBp1?: string;
@@ -30,6 +30,10 @@ export type ContainerProps = {
   gap?: string;
   aligncontent?: string;
   gridautorows?: string;
+  displayBp1?: string;
+  zindex?: string;
+  placeitems?: string;
+
 };
 
 export type BoxProps = {
@@ -46,7 +50,7 @@ export type BoxProps = {
   widthBp1?: string;
   widthBp2?: string;
   heightBp2?: string;
-  backgroundColor?: string;
+  backgroundolor?: string;
   radius?: string;
   border?: string;
   maxwidth?: string;
@@ -66,6 +70,8 @@ export type BoxProps = {
   justifyContentBp1?: string;
   bordertop?: string;
   flexwrap?: string;
+  overflow?: string;
+  cursor?: string;
 };
 
 export type FromProps = {
@@ -82,7 +88,7 @@ export type FromProps = {
   widthBp1?: string;
   widthBp2?: string;
   heightBp2?: string;
-  backgroundColor?: string;
+  backgroundolor?: string;
   radius?: string;
   border?: string;
 };
@@ -111,6 +117,7 @@ export type TitleProps = {
   textAlign?: string;
 };
 export type TextProps = {
+  display?: string;
   width?: string;
   height?: string;
   fontSize?: string;
@@ -123,6 +130,13 @@ export type TextProps = {
   textAlign?: string;
   textoverflow?: string;
   overflow?: string;
+  padding?: string;
+  bordertop?: string;
+  borderbottom?: string;
+  backgroundcolor?: string;
+  borderradius?: string;
+  aligntems?: string;
+  justify?: string;
 };
 
 export type ImageProps = {

@@ -1,0 +1,35 @@
+import { Dashboard } from "@/app/dashboard/dashboards/interfaces";
+import { Report } from "@/app/dashboard/reportes/interfaces"; 
+
+export interface StyledCellProps {
+  color?: string;
+  fontWeight?: string;
+  fontSize?: string;
+  textalign?: string;
+  padding?: string;
+  bordertop?: string;
+  borderbottom?: string;
+}
+
+export interface StyledRowProps {
+  color?: string;
+  fontWeight?: string;
+  fontSize?: string;
+  textalign?: string;
+  padding?: string;
+  bordertop?: string;
+  borderbottom?: string;
+  borderleft?: string;
+  borderright?: string;
+  borderradius?: string;
+  hoverbackground?: string;
+  cursor?: string;
+}
+
+export interface TableReportProps {
+  dataRepors: Report[];
+}
+
+export interface TableDashboardProps {
+  dataDashboards: Dashboard[];
+}

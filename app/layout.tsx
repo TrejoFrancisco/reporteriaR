@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Ubuntu } from "next/font/google";
 import "./globals.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
-import SessionProvider from "./providers";
+import SessionProvider from "../src/providers/providers";
 import { getServerSession } from "next-auth";
 import theme from "@/src/theme";
 import { ThemeProvider } from "@mui/material/styles";

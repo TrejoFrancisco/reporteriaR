@@ -12,22 +12,22 @@ export const Alert = ({ text, type, handleClose, ...styles }: AlertProps) => {
     switch (type) {
       case "error":
         return {
-          backgroundColor: "rgb(80, 4, 4)",
+          backgroundolor: "rgb(80, 4, 4)",
           color: "rgb(244, 199, 199)",
         };
       case "warning":
         return {
-          backgroundColor: "rgb(81, 51, 4)",
+          backgroundolor: "rgb(81, 51, 4)",
           color: "rgb(255, 226, 183)",
         };
       case "information":
         return {
-          backgroundColor: "rgb(8, 57, 77)",
+          backgroundolor: "rgb(8, 57, 77)",
           color: "rgb(184, 231, 251)",
         };
       case "success":
         return {
-          backgroundColor: "rgb(8, 73, 18)",
+          backgroundolor: "rgb(8, 73, 18)",
           color: "rgb(204, 232, 205)",
         };
       default:
