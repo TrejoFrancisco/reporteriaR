@@ -9,7 +9,8 @@ import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormHelperText from "@mui/material/FormHelperText";
 import Select from "@mui/material/Select";
-
+import Backdrop from "@mui/material/Backdrop";
+import CircularProgress from "@mui/material/CircularProgress";
 import DateProvider from "@/src/providers/LocalizationProvider ";
 import {
   Box,
@@ -24,6 +25,7 @@ import { ReportFound } from "./interfaces";
 import { CardsView } from "@/src/FilteredReports/CardsView";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schemaFilteredReport } from "./validationsReport";
+import { TableReportDetail } from "@/src/Tables/ReportsDetails";
 
 export default function Report({ params }: ReportProps) {
   const { data: session } = useSession();
@@ -35,10 +37,12 @@ export default function Report({ params }: ReportProps) {
     handleSubmit,
     watch,
     control,
+    setError,
     formState: { errors },
   } = useForm<DateDataReport>({
     resolver: yupResolver(schemaFilteredReport),
   });
+  const { startDate, typeDate } = watch();
 
   const TypeDate = [
     { id: 1, Title: "Rango de fechas" },
@@ -64,7 +68,7 @@ export default function Report({ params }: ReportProps) {
             Authorization: `Bearer ${session?.user.access_token}`,
           },
           params: {
-            idReporte: params.reportId,
+            idReporte: params.reportData[1],
             param1: data.startDate,
             param2: data.endDate,
             param3: "null",
@@ -85,18 +89,33 @@ export default function Report({ params }: ReportProps) {
       return null;
     }
   };
-  const startDate = watch("startDate");
+
+  const disabledInputs = () => {
+    return typeDate !== 1;
+  };
+
+  const compareDate = (secondDate: DateTime) => {
+    const firstDate = DateTime.fromFormat(startDate as string, "yyyy-MM-dd");
+    if (firstDate?.toString() >= secondDate.toString()) {
+      setError("endDate", {
+        message: "La fecha final no puede ser antes que la inicial",
+      });
+    }
+  };
+
+  console.log(params);
 
   return (
     <Container overflow="auto" justify="start" flexDirection="column">
       <Text
-        padding="20px 30px"
+        padding="30px 30px"
         borderbottom="1px solid rgb(231, 232, 232)"
         fontSize="1.25rem"
         width="100%"
         fontWeight="600"
+        color="#5290C4"
       >
-        Reporte
+        {params.reportData[0]}
       </Text>
       <Box
         display="grid"
@@ -143,11 +162,12 @@ export default function Report({ params }: ReportProps) {
             <DateProvider>
               <DatePickerGeneral
                 {...field}
+                disabled={disabledInputs()}
                 label={"Fecha inicial"}
                 value={DateTime.fromISO(field.value as string)}
-                onChange={(date) =>
-                  field.onChange(date?.toFormat("dd-MM-yyyy"))
-                }
+                onChange={(date) => {
+                  field.onChange(date?.toFormat("yyyy-MM-dd"));
+                }}
                 name={field.name}
                 slotProps={{
                   textField: {
@@ -166,12 +186,17 @@ export default function Report({ params }: ReportProps) {
           render={({ field }) => (
             <DateProvider>
               <DatePickerGeneral
-                minDate={DateTime.fromISO(startDate as string)}
+                minDate={DateTime.fromFormat(
+                  startDate ?? DateTime.now().toString(),
+                  "yyyy-MM-dd"
+                )}
+                disabled={disabledInputs()}
                 {...field}
                 value={DateTime.fromISO(field.value as string)}
-                onChange={(date) =>
-                  field.onChange(date?.toFormat("dd-MM-yyyy"))
-                }
+                onChange={(date) => {
+                  field.onChange(date?.toFormat("yyyy-MM-dd"));
+                  compareDate(date as DateTime);
+                }}
                 name={field.name}
                 label={"Fecha final"}
                 slotProps={{
@@ -193,8 +218,44 @@ export default function Report({ params }: ReportProps) {
           Buscar
         </ButtonPrimary>
       </Box>
-
+      <Backdrop open={loading} sx={{ color: "#fff", zIndex: 1 }}>
+        <CircularProgress color="inherit" />
+      </Backdrop>
       <CardsView filteredDataReport={filteredDataReport} />
+
+      {!loading && filteredDataReport.length < 1 && (
+        <Text
+          color="rgb(186, 186, 186)"
+          fontWeight="500"
+          height="30%"
+          aligntems="center"
+          display="flex"
+        >
+          Modifique los parámetros para encontrar reportes
+        </Text>
+      )}
+
+      <Container
+        padding="24px"
+        display="none"
+        displayBp1="flex"
+        justify="start"
+        flexDirection="column"
+        height="auto"
+      >
+        {!loading && filteredDataReport.length > 1 && (
+          <Box
+            flexDirection="column"
+            height="100%"
+            backgroundolor="#fff"
+            radius="6px"
+            boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
+            padding="0 30px"
+          >
+            <TableReportDetail filteredDataReport={filteredDataReport} />
+          </Box>
+        )}
+      </Container>
     </Container>
   );
 }

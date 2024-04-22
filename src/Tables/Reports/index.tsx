@@ -46,7 +46,7 @@ const dataHeader = [
   },
 ];
 
-export const TableReports = ({ dataRepors }: TableReportProps) => {
+export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => {
   return (
     <StyledTableContainer>
       <Table
@@ -84,6 +84,7 @@ export const TableReports = ({ dataRepors }: TableReportProps) => {
                 borderradius="6px"
                 cursor="pointer"
                 hoverbackground="rgba(0, 0, 0, 0.04)"
+                onClick={() => handleRouter(report.fcnombrereporte, report.fiidreporte)}
               >
                 <StyledTableCell
                   fontWeight="500"

@@ -33,7 +33,11 @@ export type ContainerProps = {
   displayBp1?: string;
   zindex?: string;
   placeitems?: string;
-
+  radius?: string;
+  justifyitems?: string;
+  maxwidth?: string;
+  maxheight?: string;
+  heightBp1?: string;
 };
 
 export type BoxProps = {
@@ -72,6 +76,11 @@ export type BoxProps = {
   flexwrap?: string;
   overflow?: string;
   cursor?: string;
+  alignself?: string;
+  aligncontent?: string;
+  aspectratio?: string;
+  fontsize?: string;
+  animation?: string;
 };
 
 export type FromProps = {
@@ -115,6 +124,7 @@ export type TitleProps = {
   fontSizeBp2?: string;
   wspace?: string;
   textAlign?: string;
+  alignself?: string;
 };
 export type TextProps = {
   display?: string;
@@ -137,6 +147,10 @@ export type TextProps = {
   borderradius?: string;
   aligntems?: string;
   justify?: string;
+  boxshadow?: string;
+  alignself?: string;
+  flexDirection?: string;
+  top?: string;
 };
 
 export type ImageProps = {

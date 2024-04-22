@@ -1,4 +1,4 @@
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import JSEncrypt from "jsencrypt";
@@ -47,10 +47,10 @@ export const authOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user }: any) {
       return { ...token, ...user };
     },
-    async session({ session, token }) {
+    async session({ session, token }: any) {
       session.user = token as any;
       return session;
     },

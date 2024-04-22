@@ -1,4 +1,5 @@
 import { Dashboard } from "@/app/dashboard/dashboards/interfaces";
+import { ReportFound } from "@/app/dashboard/reportes/[...reportData]/interfaces";
 import { Report } from "@/app/dashboard/reportes/interfaces"; 
 
 export interface StyledCellProps {
@@ -28,8 +29,13 @@ export interface StyledRowProps {
 
 export interface TableReportProps {
   dataRepors: Report[];
+  handleRouter: (id: string, reportName: string) => void;
 }
 
 export interface TableDashboardProps {
   dataDashboards: Dashboard[];
+}
+
+export interface TableReportDetailsProps{
+  filteredDataReport: ReportFound[]
 }

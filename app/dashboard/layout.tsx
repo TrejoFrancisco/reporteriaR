@@ -19,8 +19,8 @@ export default function HomeLoyout({
       columns="1fr"
       gridColumnsBp1="300px 1fr"
     >
-      <Header openSideBar={openSideBar} setOpenSideBar={setOpenSideBar}/>
-      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar}/>
+      <Header openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
+      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
       {children}
     </Container>
   );

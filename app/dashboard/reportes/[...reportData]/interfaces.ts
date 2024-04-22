@@ -1,8 +1,7 @@
-import { DateTime } from "luxon";
 
 export interface ReportProps {
   params: {
-    reportId: string;
+    reportData: string[]
   };
 }
 export interface ReportFound {
@@ -18,10 +17,8 @@ export interface ReportFound {
   ABANDONO_TOTAL_EN_ACD: number;
 }
 
-
 export type DateDataReport = {
   typeDate: number;
   startDate?: string;
   endDate?: string;
-
-}
+};

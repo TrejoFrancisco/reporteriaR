@@ -44,6 +44,10 @@ export const Container = styled.div<ContainerProps>`
   grid-auto-rows: ${(props) => props.gridautorows};
   z-index: ${(props) => props.zindex};
   place-items: ${(props) => props.placeitems};
+  border-radius: ${(props) => props.radius};
+  justify-items: ${(props) => props.justifyitems};
+  max-width: ${(props) => props.maxwidth};
+  max-height: ${(props) => props.maxheight};
 
   ${mq[1]} {
     grid-template-columns: ${(props) => props.gridColumnsBp1};
@@ -53,7 +57,7 @@ export const Container = styled.div<ContainerProps>`
     transition: ${(props) => props.transitionBp1};
     justify-content: ${(props) => props.justifyContentBp1};
     display: ${(props) => props.displayBp1};
-
+    height: ${(props) => props.heightBp1};
     svg {
       display: ${(props) => props.svgDisplayBp1};
     }
@@ -90,6 +94,14 @@ export const Box = styled.div<BoxProps>`
   overflow: ${(props) => props.overflow};
   cursor: ${(props) => props.cursor};
   grid-template-columns: ${(props) => props.columns};
+  align-self: ${(props) => props.alignself};
+  align-content: ${(props) => props.aligncontent};
+  aspect-ratio: ${(props) => props.aspectratio};
+  color: ${(props) => props.color};
+  font-size: ${(props) => props.fontsize};
+  font-weight: ${(props) => props.fontWeight};
+  animation: ${(props) => props.animation};
+  max-height: ${(props) => props.maxHeight};
 
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
@@ -219,6 +231,7 @@ export const Title = styled.h1<TitleProps>`
   color: ${(props) => props.color};
   position: ${(props) => props.position};
   text-align: ${(props) => props.textAlign};
+  align-self: ${(props) => props.alignself};
 
   ${mq[0]} {
     font-size: ${(props) => props.fontSizeBp1};
@@ -246,6 +259,10 @@ export const Text = styled.span<TextProps>`
   align-items: ${(props) => props.aligntems};
   display: ${(props) => props.display};
   justify-content: ${(props) => props.justify};
+  box-shadow: ${(props) => props.boxshadow};
+  align-self: ${(props) => props.alignself};
+  flex-direction: ${(props) => props.flexDirection};
+  top: ${(props) => props.top};
 
   ${mq[0]} {
     font-size: ${(props) => props.fontSizeBp1};
@@ -340,6 +357,55 @@ const oaa3wk = keyframes`
      transform: scaleY(-1) rotate(-135deg);
   }
 `;
+
+export const pulseAnimation = keyframes`
+  0% {
+    box-shadow: 0 0 0 0px rgba(36, 138, 1, 0.19);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(36, 138, 1, 0)
+  }
+`;
+
+export const Indicator = styled.div<BoxProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  align-items: ${(props) => props.alignitems};
+  flex-direction: ${(props) => props.flexDirection};
+  background-color: ${(props) => props.backgroundolor};
+  border-radius: ${(props) => props.radius};
+  position: ${(props) => props.position};
+  border: ${(props) => props.border};
+  padding: ${(props) => props.padding};
+  max-width: ${(props) => props.maxwidth};
+  margin-top: ${(props) => props.marginTop};
+  margin-bottom: ${(props) => props.marginBottom};
+  gap: ${(props) => props.gap};
+  grid-template-columns: ${(props) => props.columns};
+  box-shadow: ${(props) => props.boxShadow};
+  border-top: ${(props) => props.bordertop};
+  flex-wrap: ${(props) => props.flexwrap};
+  overflow: ${(props) => props.overflow};
+  cursor: ${(props) => props.cursor};
+  grid-template-columns: ${(props) => props.columns};
+  align-self: ${(props) => props.alignself};
+  align-content: ${(props) => props.aligncontent};
+  aspect-ratio: ${(props) => props.aspectratio};
+  color: ${(props) => props.color};
+  font-size: ${(props) => props.fontsize};
+  font-weight: ${(props) => props.fontWeight};
+  animation: ${pulseAnimation} 2s infinite;
+`;
+
+Indicator.defaultProps = {
+  display: "flex",
+  justify: "center",
+  alignitems: "center",
+  width: "100%",
+  height: "100%",
+};
 
 export const LoadingSecondarySmall = styled.span`
   width: 24px;

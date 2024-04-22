@@ -37,8 +37,8 @@ export default function Reports() {
       return null;
     }
   };
-  const handleRouter = (id: string) => {
-    router.push(`/dashboard/reportes/${id}`);
+  const handleRouter = (reportName: string, id: string) => {
+    router.push(`/dashboard/reportes/${reportName}/${id}`);
   };
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function Reports() {
                 bordertop="3px solid #5BA0C3"
                 flexDirection="column"
                 gap="10px"
-                onClick={() => handleRouter(report.fiidreporte)}
+                onClick={() => handleRouter(report.fcnombrereporte, report.fiidreporte)}
               >
                 <Text
                   fontSize="0.875rem"
@@ -184,7 +184,7 @@ export default function Reports() {
             >
               Reportes
             </Text>
-            <TableReports dataRepors={dataReport} />
+            <TableReports dataRepors={dataReport} handleRouter={handleRouter}/>
           </Box>
         )}
       </Container>
