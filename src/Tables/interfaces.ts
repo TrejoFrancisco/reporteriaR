@@ -34,6 +34,8 @@ export interface TableReportProps {
 
 export interface TableDashboardProps {
   dataDashboards: Dashboard[];
+  handleRouter: (dashboardName: string) => void;
+
 }
 
 export interface TableReportDetailsProps{

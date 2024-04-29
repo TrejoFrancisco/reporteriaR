@@ -7,12 +7,14 @@ import axios from "axios";
 import Backdrop from "@mui/material/Backdrop";
 import CircularProgress from "@mui/material/CircularProgress";
 
-import { Container, Box, Text, LoadingPrimaryMedium } from "@/src/styles";
+import { Container, Box, Text } from "@/src/styles";
 import { Dashboard } from "./interfaces";
 import { TableDashboars } from "@/src/Tables/Dashboars";
+import { useRouter } from "next/navigation";
 
 export default function Dasboards() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [dataDasboard, setDataDashboard] = useState<Dashboard[]>([]);
 
@@ -36,15 +38,16 @@ export default function Dasboards() {
     }
   };
 
+  const handleRouter = (dashboardName: string) =>{
+    router.push(`/dashboard/dashboards/${dashboardName}`);
+    
+  }
   useEffect(() => {
     if (session?.user.access_token) getDataDashboard(session.user.access_token);
   }, [session?.user.access_token]);
 
   return (
     <>
-      <Backdrop open={loading} sx={{ color: "#fff", zIndex: 1 }}>
-        <CircularProgress color="inherit" />
-      </Backdrop>
       <Container
         display="grid"
         padding="24px"
@@ -179,7 +182,7 @@ export default function Dasboards() {
             >
               Dashboards
             </Text>
-            <TableDashboars dataDashboards={dataDasboard} />
+            <TableDashboars dataDashboards={dataDasboard} handleRouter={handleRouter} />
           </Box>
         )}
       </Container>

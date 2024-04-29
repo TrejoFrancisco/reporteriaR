@@ -1,4 +1,4 @@
-import { StaticImageData } from "next/image";
+import { Keyframes } from "@emotion/react";
 
 export type ContainerProps = {
   width?: string;
@@ -38,6 +38,9 @@ export type ContainerProps = {
   maxwidth?: string;
   maxheight?: string;
   heightBp1?: string;
+  border?: string;
+  rowgap?: string;
+  widthBp1?: string;
 };
 
 export type BoxProps = {
@@ -81,6 +84,10 @@ export type BoxProps = {
   aspectratio?: string;
   fontsize?: string;
   animation?: string;
+  justifyitems?: string;
+  gridareaBp2?: string;
+  animationName?: Keyframes | string;
+  animationControl?: string;
 };
 
 export type FromProps = {
@@ -151,6 +158,12 @@ export type TextProps = {
   alignself?: string;
   flexDirection?: string;
   top?: string;
+  left?: string;
+  margintop?: string;
+  border?: string;
+  animationName?: Keyframes | string;
+  animationControl?: string;
+  maxwidth?: string;
 };
 
 export type ImageProps = {

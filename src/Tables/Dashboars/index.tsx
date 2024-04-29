@@ -9,6 +9,8 @@ import {
   StyledTableRow,
 } from "../styles";
 import { TableDashboardProps } from "../interfaces";
+import { LinkGeneral } from "@/src/styles";
+import Link from "next/link";
 
 const dataHeader = [
   {
@@ -45,7 +47,9 @@ const dataHeader = [
   },
 ];
 
-export const TableDashboars = ({ dataDashboards }: TableDashboardProps) => {
+export const TableDashboars = ({
+  dataDashboards,
+}: TableDashboardProps) => {
   return (
     <StyledTableContainer>
       <Table
@@ -82,12 +86,11 @@ export const TableDashboars = ({ dataDashboards }: TableDashboardProps) => {
                 borderleft="3px solid #5290C4"
                 borderright="1px solid rgb(231, 232, 232)"
                 borderradius="6px"
-                cursor="pointer"
+                
                 hoverbackground="rgba(0, 0, 0, 0.04)"
               >
                 <StyledTableCell
                   fontWeight="500"
-                  color="#5290C4"
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
@@ -99,7 +102,15 @@ export const TableDashboars = ({ dataDashboards }: TableDashboardProps) => {
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fcnombredashboard}
+                  <LinkGeneral
+                    fontWeight="500"
+                    color="#5290C4"
+                    href={`/dashboard/dashboards/${dashboard.fcnombredashboard}}`}
+                    target="_blank"
+                    cursor="pointer"
+                  >
+                    {dashboard.fcnombredashboard}
+                  </LinkGeneral>
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"

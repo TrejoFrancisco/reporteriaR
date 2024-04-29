@@ -47,9 +47,6 @@ export default function Reports() {
 
   return (
     <>
-      <Backdrop open={loading} sx={{ color: "#fff", zIndex: 1 }}>
-        <CircularProgress color="inherit" />
-      </Backdrop>
       <Container
         display="grid"
         padding="24px"

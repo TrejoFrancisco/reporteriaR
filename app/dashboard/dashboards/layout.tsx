@@ -1,10 +1,23 @@
-"use client"
+"use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
-import ModalContent from "./@modal/[dashboardName]/page";
+import { Suspense } from "react";
+import Loading from "./loading";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function Layout({
+  children,
+  modal,
+}: {
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}) {
   const modalSegment = useSelectedLayoutSegment("modal");
 
-  return <>{modalSegment ? <ModalContent /> : children}</>;
+  return (
+    <>
+      <Suspense fallback={<Loading />}></Suspense>
+      {children}
+      {modal}
+    </>
+  );
 }

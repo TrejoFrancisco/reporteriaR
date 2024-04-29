@@ -4,6 +4,7 @@ import Image from "next/image";
 import FormControl from "@mui/material/FormControl";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import Button from "@mui/material/Button";
+import LinearProgress from "@mui/material/LinearProgress";
 
 import {
   BoxProps,
@@ -48,6 +49,8 @@ export const Container = styled.div<ContainerProps>`
   justify-items: ${(props) => props.justifyitems};
   max-width: ${(props) => props.maxwidth};
   max-height: ${(props) => props.maxheight};
+  border: ${(props) => props.border};
+  row-gap: ${(props) => props.rowgap};
 
   ${mq[1]} {
     grid-template-columns: ${(props) => props.gridColumnsBp1};
@@ -58,6 +61,7 @@ export const Container = styled.div<ContainerProps>`
     justify-content: ${(props) => props.justifyContentBp1};
     display: ${(props) => props.displayBp1};
     height: ${(props) => props.heightBp1};
+    width: ${(props) => props.widthBp1};
     svg {
       display: ${(props) => props.svgDisplayBp1};
     }
@@ -102,7 +106,7 @@ export const Box = styled.div<BoxProps>`
   font-weight: ${(props) => props.fontWeight};
   animation: ${(props) => props.animation};
   max-height: ${(props) => props.maxHeight};
-
+  justify-items: ${(props) => props.justifyitems};
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
   }
@@ -110,6 +114,8 @@ export const Box = styled.div<BoxProps>`
     width: ${(props) => props.widthBp2};
     height: ${(props) => props.heightBp2};
     justify-content: ${(props) => props.justifyContentBp1};
+    grid-area: ${(props) => props.gridareaBp2};
+
     svg {
       display: ${(props) => props.svgDisplayBp1};
     }
@@ -143,6 +149,7 @@ export const LinkGeneral = styled(Link)<BoxProps>`
   text-decoration: none;
   color: ${(props) => props.color};
   font-weight: ${(props) => props.fontWeight};
+  grid-template-columns: ${(props) => props.columns};
 
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
@@ -165,6 +172,7 @@ LinkGeneral.defaultProps = {
   width: "100%",
   height: "100%",
 };
+
 export const Form = styled.form<FromProps>`
   width: ${(props) => props.width};
   height: ${(props) => props.height};
@@ -263,6 +271,11 @@ export const Text = styled.span<TextProps>`
   align-self: ${(props) => props.alignself};
   flex-direction: ${(props) => props.flexDirection};
   top: ${(props) => props.top};
+  left: ${(props) => props.left};
+  margin-top: ${(props) => props.margintop};
+  border: ${(props) => props.border};
+  animation: ${(props) => props.animationName} ${(props) => props.animationControl};
+  max-width: ${(props) => props.maxwidth};
 
   ${mq[0]} {
     font-size: ${(props) => props.fontSizeBp1};
@@ -367,6 +380,27 @@ export const pulseAnimation = keyframes`
   }
 `;
 
+export const backgroundAnimation = keyframes`
+  0% {
+    background-color: #FFF;
+    color: rgb(186, 186, 186);
+    border: 1px solid rgb(192, 192, 192);
+  }
+
+  50% { 
+    background-color: rgb(0, 154, 68);
+    border-color: transparent;
+    color: #FFF;
+    box-shadow: rgba(36, 138, 1, 0.16) 0px 2px 2px, rgba(36, 138, 1, 0.17) 0px 2px 4px, rgba(36, 138, 1, 0.18) 0px 4px 8px, rgba(36, 138, 1, 0.19) 0px 8px 16px;
+  }
+  
+  100% {
+    background-color: #FFF;
+    color: rgb(186, 186, 186);
+    border: 1px solid rgb(192, 192, 192);
+  }
+`
+
 export const Indicator = styled.div<BoxProps>`
   width: ${(props) => props.width};
   height: ${(props) => props.height};
@@ -406,6 +440,55 @@ Indicator.defaultProps = {
   width: "100%",
   height: "100%",
 };
+
+export const TextPulse = keyframes`
+  0%,
+  50%,
+  100% {
+	opacity: 1;
+  }
+
+  25%,
+  75% {
+	opacity: 0.1;
+  }
+`;
+
+const TextIndiactor = styled.span<TextProps>`
+  width: ${(props) => props.width};
+  height: ${(props) => props.height};
+  font-size: ${(props) => props.fontSize};
+  font-weight: ${(props) => props.fontWeight};
+  color: ${(props) => props.color};
+  position: ${(props) => props.position};
+  white-space: ${(props) => props.wspace};
+  text-align: ${(props) => props.textAlign};
+  text-overflow: ${(props) => props.textoverflow};
+  overflow: ${(props) => props.overflow};
+  padding: ${(props) => props.padding};
+  border-top: ${(props) => props.bordertop};
+  border-bottom: ${(props) => props.borderbottom};
+  background-color: ${(props) => props.backgroundcolor};
+  border-radius: ${(props) => props.borderradius};
+  align-items: ${(props) => props.aligntems};
+  display: ${(props) => props.display};
+  justify-content: ${(props) => props.justify};
+  box-shadow: ${(props) => props.boxshadow};
+  align-self: ${(props) => props.alignself};
+  flex-direction: ${(props) => props.flexDirection};
+  top: ${(props) => props.top};
+  left: ${(props) => props.left};
+  margin-top: ${(props) => props.margintop};
+  border: ${(props) => props.border};
+
+  ${mq[0]} {
+    font-size: ${(props) => props.fontSizeBp1};
+  }
+  ${mq[1]} {
+    font-size: ${(props) => props.fontSizeBp2};
+  }
+`;
+
 
 export const LoadingSecondarySmall = styled.span`
   width: 24px;
@@ -506,5 +589,16 @@ export const DatePickerGeneral = styled(DatePicker)({
     "&.Mui-focused fieldset": {
       borderColor: "#5290c4",
     },
+  },
+});
+
+export const ProgressBar = styled(LinearProgress)({
+  height: "100%",
+  backgroundColor: "transparent",
+  borderRadius: "4px",
+
+  "& .MuiLinearProgress-bar": {
+    borderRadius: "4px",
+    backgroundColor: "rgb(0, 154, 68, 0.3)",
   },
 });

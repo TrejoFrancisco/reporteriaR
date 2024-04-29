@@ -11,18 +11,22 @@ export const ProgressCircle = ({
   text,
   title,
   size,
-  backgroundcolor
+  backgroundcolor,
+  fontSize,
+  titleFontSize,
+  textDistance,
+  width
 }: CircularProgressProps) => {
   return (
     <Box
       position="relative"
-      width="auto"
+      width={width}
       height="auto"
       flexDirection="column"
       gap="8px"
     >
       {title && (
-        <Text fontWeight="600" fontSize="0.75rem">
+        <Text fontWeight="600" fontSize={titleFontSize ?? "0.75rem"}>
           {title}
         </Text>
       )}
@@ -40,7 +44,7 @@ export const ProgressCircle = ({
         }}
       />
       {text && (
-        <Text position="absolute" fontWeight="600" top="50%" fontSize="1.25rem">
+        <Text position="absolute" fontWeight="600" top={textDistance ?? "50%"} fontSize={fontSize ?? "1.25rem"}>
           {text}
         </Text>
       )}
