@@ -105,7 +105,7 @@ export const TableDashboars = ({
                   <LinkGeneral
                     fontWeight="500"
                     color="#5290C4"
-                    href={`/dashboard/dashboards/${dashboard.fcnombredashboard}}`}
+                    href={`/dashboard/dashboards/${dashboard.fcnombredashboard}`}
                     target="_blank"
                     cursor="pointer"
                   >

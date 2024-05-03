@@ -2,7 +2,7 @@
 
 import { useSelectedLayoutSegment } from "next/navigation";
 import { Suspense } from "react";
-import Loading from "./loading";
+import Loading from "../loading";
 
 export default function Layout({
   children,

@@ -7,7 +7,7 @@ import { getServerSession } from "next-auth";
 import theme from "@/src/theme";
 import { ThemeProvider } from "@mui/material/styles";
 
-const inter = Ubuntu({ subsets: ["latin"], weight: "400" });
+const ubuntu = Ubuntu({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Orion",
@@ -22,7 +22,7 @@ export default async function RootLayout({
   const session = await getServerSession();
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={ubuntu.className}>
         <SessionProvider session={session}>
           <AppRouterCacheProvider options={{ key: "css" }}>
             <ThemeProvider theme={theme}>{children}</ThemeProvider>

@@ -230,6 +230,9 @@ export default function Report({ params }: ReportProps) {
           height="30%"
           aligntems="center"
           display="flex"
+          width="100%"
+          textAlign="center"
+          justify="center"
         >
           Modifique los parámetros para encontrar reportes
         </Text>

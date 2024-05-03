@@ -5,6 +5,7 @@ import FormControl from "@mui/material/FormControl";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
+import Pagination from "@mui/material/Pagination";
 
 import {
   BoxProps,
@@ -15,6 +16,7 @@ import {
   SeparatorSpanProps,
   TextProps,
   FromProps,
+  ButtonProps
 } from "./interfacesStyles";
 import Link from "next/link";
 
@@ -51,6 +53,7 @@ export const Container = styled.div<ContainerProps>`
   max-height: ${(props) => props.maxheight};
   border: ${(props) => props.border};
   row-gap: ${(props) => props.rowgap};
+  overflow-y: ${(props) => props.overflowy};
 
   ${mq[1]} {
     grid-template-columns: ${(props) => props.gridColumnsBp1};
@@ -107,14 +110,19 @@ export const Box = styled.div<BoxProps>`
   animation: ${(props) => props.animation};
   max-height: ${(props) => props.maxHeight};
   justify-items: ${(props) => props.justifyitems};
+
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
+    justify-items: ${(props) => props.justifyitemsBp1};
   }
   ${mq[1]} {
     width: ${(props) => props.widthBp2};
     height: ${(props) => props.heightBp2};
     justify-content: ${(props) => props.justifyContentBp1};
     grid-area: ${(props) => props.gridareaBp2};
+    grid-template-columns: ${(props) => props.columnsBp2};
+    justify-items: ${(props) => props.justifyitemsBp2};
+    align-items: ${(props) => props.alignitemsBp2};
 
     svg {
       display: ${(props) => props.svgDisplayBp1};
@@ -317,8 +325,12 @@ export const ButtonPrimary = styled(Button)({
     backgroundolor: "#1b2f6b",
   },
 });
+export const ButtonLink = styled(Button)({
+  color: "#5BA0C3",
+  alignSelf: "start",
+});
 
-export const ButtonSeconady = styled(Button)({
+export const ButtonSeconady = styled(Button)<ButtonProps>({
   color: "#5BA0C3",
   alignSelf: "start",
 });
@@ -602,3 +614,16 @@ export const ProgressBar = styled(LinearProgress)({
     backgroundColor: "rgb(0, 154, 68, 0.3)",
   },
 });
+
+
+
+export const PaginiationGeneral = styled(Pagination)({
+  ".MuiPaginationItem-root": {
+    color: "rgb(91, 160, 195)",
+    fontSize: "1rem",
+    "&.Mui-selected": {
+      backgroundColor: "rgb(91, 160, 195)",
+      color: "#fff"
+    },
+  },
+})

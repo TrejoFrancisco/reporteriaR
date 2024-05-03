@@ -41,6 +41,7 @@ export type ContainerProps = {
   border?: string;
   rowgap?: string;
   widthBp1?: string;
+  overflowy?: string;
 };
 
 export type BoxProps = {
@@ -88,6 +89,11 @@ export type BoxProps = {
   gridareaBp2?: string;
   animationName?: Keyframes | string;
   animationControl?: string;
+  displayBp2?: string;
+  columnsBp2?: string;
+  justifyitemsBp1?: string;
+  justifyitemsBp2?: string;
+  alignitemsBp2?: string;
 };
 
 export type FromProps = {
@@ -186,3 +192,11 @@ export type SeparatorSpanProps = {
   marginTop?: string;
   marginBottom?: string;
 };
+
+
+export type ButtonProps = {
+  width?: string;
+  height?: string;
+  maxwidth?: string;
+  maxheight?: string;
+}

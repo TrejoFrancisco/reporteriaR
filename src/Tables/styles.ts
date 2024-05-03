@@ -36,4 +36,5 @@ export const StyledTableContainer = styled(TableContainer)`
   border: none;
   box-shadow: none;
   overflow: auto;
+  align-self: self-start;
 `;

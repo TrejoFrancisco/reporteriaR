@@ -45,7 +45,7 @@ export default function DashboardCars() {
   ];
   return (
 
-      <Modal open={true}>
+      <Modal open={true} sx={{zIndex: "2001"}}>
         <Container
           overflow="auto"
           flexDirection="column"
@@ -87,9 +87,8 @@ export default function DashboardCars() {
               Operación CARS
             </Text>
             <Text
-              fontSize="1.5rem"
-              color="#FFF"
-              backgroundcolor="#5B5B5E"
+              fontSize="1.25rem"
+              color="#5B5B5E"
               wspace="normal"
               aligntems="center"
               display="flex"
@@ -139,7 +138,6 @@ export default function DashboardCars() {
           <Container
             height="auto"
             display="grid"
-            // columns="repeat(auto-fill, minmax(240px, 1fr))"
             gridColumnsBp1="25% 43% 30%"
             justify="space-between"
             justifyitems="center"
@@ -152,8 +150,6 @@ export default function DashboardCars() {
               radius="6px"
               padding="16px"
               flexWrap="wrap"
-              // display="flex"
-              // columns="repeat(auto-fill, minmax(155px, 1fr))"
               rowgap="1rem"
               justifyitems="center"
             >

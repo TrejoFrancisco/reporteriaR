@@ -47,6 +47,14 @@ export const authOptions = {
     }),
   ],
   callbacks: {
+    async redirect({ url, baseUrl, session }: any) {
+      // Si el usuario intenta acceder a /login y ya tiene sesión, redirigir a /dashboard
+      if (url.startsWith(baseUrl + '/login') && session) {
+        return baseUrl + '/dashboard';
+      }
+      // Redirigir a la URL solicitada o al baseUrl si no se especificó ninguna URL
+      return url.startsWith(baseUrl) ? url : baseUrl;
+    },
     async jwt({ token, user }: any) {
       return { ...token, ...user };
     },
@@ -54,6 +62,7 @@ export const authOptions = {
       session.user = token as any;
       return session;
     },
+
   },
   pages: {
     signIn: "/login/",

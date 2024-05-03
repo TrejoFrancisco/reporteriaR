@@ -22,16 +22,17 @@
   
   *::-webkit-scrollbar-thumb {
     border-radius: 5px;
-    background-color: #2B4B8C;
+    background-color: #ababab;
   }
   
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #002077;
+    background-color: #6e6e6e;
   }
   
   *::-webkit-scrollbar-thumb:active {
-    background-color: #002077;
+    background-color: #6e6e6e;
   }
+
 }
 
 body {
