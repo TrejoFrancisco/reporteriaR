@@ -5,7 +5,7 @@ import { SideBarMenu } from "@/src/SideBar";
 import { Container } from "@/src/styles";
 import { useState } from "react";
 
-export default function HomeLoyout({
+export default function HomeLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -1,6 +1,8 @@
 import { Dashboard } from "@/app/dashboard/dashboards/interfaces";
 import { ReportFound } from "@/app/dashboard/reportes/[...reportData]/interfaces";
 import { Report } from "@/app/dashboard/reportes/interfaces"; 
+import { User } from "@/app/dashboard/users/interfaces";
+import { Dispatch, SetStateAction } from "react";
 
 export interface StyledCellProps {
   color?: string;
@@ -40,4 +42,9 @@ export interface TableDashboardProps {
 
 export interface TableReportDetailsProps{
   filteredDataReport: ReportFound[]
+}
+
+export interface TableUsersProps{
+  dataUsers: User[]
+  setOpenModal: Dispatch<SetStateAction<boolean>>
 }

@@ -1,13 +1,25 @@
-"use client"
+"use client";
 
 import { Container, Figure, ImageGeneral, Box, Title } from "@/src/styles";
 import RetoCompany from "@/src/images/reto-company.jpg";
+import { useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function LoginLoyout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { data: session } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (session) {
+      router.push("/dashboard");
+    }
+  }, [router, session]);
+
   return (
     <Container padding="12px" justify="space-between" flexWrap="wrap">
       <Box

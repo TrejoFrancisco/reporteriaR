@@ -6,6 +6,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
 import Pagination from "@mui/material/Pagination";
+import Switch from "@mui/material/Switch";
 
 import {
   BoxProps,
@@ -16,7 +17,7 @@ import {
   SeparatorSpanProps,
   TextProps,
   FromProps,
-  ButtonProps
+  ButtonProps,
 } from "./interfacesStyles";
 import Link from "next/link";
 
@@ -320,9 +321,9 @@ export const FormControlGeneral = styled(FormControl)({
 });
 
 export const ButtonPrimary = styled(Button)({
-  backgroundolor: "#2b4b8c",
+  backgroundColor: "#2b4b8c",
   "&:hover": {
-    backgroundolor: "#1b2f6b",
+    backgroundColor: "#1b2f6b",
   },
 });
 export const ButtonLink = styled(Button)({
@@ -411,7 +412,7 @@ export const backgroundAnimation = keyframes`
     color: rgb(186, 186, 186);
     border: 1px solid rgb(192, 192, 192);
   }
-`
+`;
 
 export const Indicator = styled.div<BoxProps>`
   width: ${(props) => props.width};
@@ -500,7 +501,6 @@ const TextIndiactor = styled.span<TextProps>`
     font-size: ${(props) => props.fontSizeBp2};
   }
 `;
-
 
 export const LoadingSecondarySmall = styled.span`
   width: 24px;
@@ -615,15 +615,25 @@ export const ProgressBar = styled(LinearProgress)({
   },
 });
 
-
-
 export const PaginiationGeneral = styled(Pagination)({
   ".MuiPaginationItem-root": {
     color: "rgb(91, 160, 195)",
     fontSize: "1rem",
     "&.Mui-selected": {
       backgroundColor: "rgb(91, 160, 195)",
-      color: "#fff"
+      color: "#fff",
     },
   },
-})
+});
+
+export const SwitchGeneral = styled(Switch)({
+  "& .MuiSwitch-switchBase.Mui-checked": {
+    color: "rgb(91, 160, 195)",
+    "&:hover": {
+      backgroundColor: "rgb(91, 160, 195, 0.2)",
+    },
+  },
+  "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+    backgroundColor: "rgb(91, 160, 195, 0.8)",
+  },
+});

@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -8,7 +9,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Grow from "@mui/material/Grow";
 import axios from "axios";
 import SearchIcon from "@mui/icons-material/Search";
-import CatchingPokemonIcon from '@mui/icons-material/CatchingPokemon';
+import CatchingPokemonIcon from "@mui/icons-material/CatchingPokemon";
 import Fab from "@mui/material/Fab";
 import AddIcon from "@mui/icons-material/Add";
 import Tooltip from "@mui/material/Tooltip";
@@ -19,41 +20,67 @@ import {
   Text,
   FormControlGeneral,
   PaginiationGeneral,
+  SwitchGeneral,
 } from "@/src/styles";
 import { TableReports } from "@/src/Tables/Reports";
+import { TableUsers } from "@/src/Tables/Users";
+import { User } from "./interfaces";
+import { ModalForm } from "@/src/Modal/UserForm";
 
 export default function Users() {
   const router = useRouter();
   const { data: session } = useSession();
   const [loading, setLoading] = useState(false);
-  const [dataReport, setDataReport] = useState<Report[]>([]);
+  const [openModal, setOpenModal] = useState(false);
+  const [dataUsers, setDataUsers] = useState<User[]>([
+    {
+      FIIDUSUARIO: 1,
+      FDFECHACREACION: "24/03/2024",
+      FCNOMBREUSUARIO: "Gerente",
+      FCUSUARIO: "gerente1",
+      FCCONTRASENIA: "fsdfdsfdsfdsfds",
+      FIIDROL: 1,
+      FIIDGRUPO: 1,
+      FIACIVO: 1,
+    },
+    {
+      FIIDUSUARIO: 2,
+      FDFECHACREACION: "23/02/2021",
+      FCNOMBREUSUARIO: "Gerente",
+      FCUSUARIO: "gerente2",
+      FCCONTRASENIA: "sdberj",
+      FIIDROL: 1,
+      FIIDGRUPO: 1,
+      FIACIVO: 1,
+    },
+  ]);
 
-  const getDataResport = async (token: string) => {
-    setLoading(true);
-    try {
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}getReportes`,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-      setDataReport(response.data.resultado);
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      return null;
-    }
-  };
+  // const getDataResport = async (token: string) => {
+  //   setLoading(true);
+  //   try {
+  //     const response = await axios.get(
+  //       `${process.env.NEXT_PUBLIC_WEB_SERVICES}getReportes`,
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/x-www-form-urlencoded",
+  //           Authorization: `Bearer ${token}`,
+  //         },
+  //       }
+  //     );
+  //     setDataUsers(response.data.resultado);
+  //     setLoading(false);
+  //   } catch (error) {
+  //     setLoading(false);
+  //     return null;
+  //   }
+  // };
   const handleRouter = (reportName: string, id: string) => {
     router.push(`/dashboard/reportes/${reportName}/${id}`);
   };
 
-  useEffect(() => {
-    if (session?.user.access_token) getDataResport(session.user.access_token);
-  }, [session?.user.access_token]);
+  // useEffect(() => {
+  //   if (session?.user.access_token) getDataResport(session.user.access_token);
+  // }, [session?.user.access_token]);
 
   return (
     <>
@@ -246,9 +273,9 @@ export default function Users() {
           columns="1fr"
           justifyitems="center"
         >
-          {/* {!loading && dataReport.length > 1 && (
-            <TableReports dataRepors={dataReport} handleRouter={handleRouter} />
-          )} */}
+          {!loading && dataUsers.length > 0 && (
+            <TableUsers dataUsers={dataUsers} setOpenModal={setOpenModal}/>
+          )}
 
           {/* {!loading && dataReport.length > 0 && (
             <PaginiationGeneral count={10} />
@@ -257,9 +284,11 @@ export default function Users() {
       </Container>
       <Tooltip title="Agregar un nuevo usuario" placement="top" arrow>
         <Fab
+          onClick={() => setOpenModal(true)}
           color="primary"
           aria-label="add"
           sx={{
+            zIndex:2,
             position: "fixed",
             right: "5%",
             bottom: "5%",
@@ -272,6 +301,7 @@ export default function Users() {
           <AddIcon />
         </Fab>
       </Tooltip>
+      <ModalForm openModal={openModal} setOpenModal={setOpenModal} />
     </>
   );
 }

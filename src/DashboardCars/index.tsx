@@ -11,13 +11,13 @@ import {
 import Modal from "@mui/material/Modal";
 import { ProgressCircle } from "@/src/ProgressCircle";
 import { ListProgress } from "@/src/ListProgress";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Gauge from "@/src/Gauge";
 import Image from "next/image";
 import logoCfe from "@/src/images/logoCFE.png";
 
 export default function DashboardCars() {
-  const [protocol, setProtocol] = useState("Contingencia");
+  const [protocol, setProtocol] = useState("Normal");
 
   const dataIVR = [
     { id: 1, text: "Total recibidas", value: "59,533" },
@@ -29,7 +29,7 @@ export default function DashboardCars() {
   ];
 
   const indicatorsON = [
-    { id: 1, text: "Flujos alternos", on: true },
+    { id: 1, text: "Flujos alternos", on: false },
     { id: 2, text: "Ejecutivo Directo", on: false },
     { id: 3, text: "Fenómeno natural", on: false },
     { id: 4, text: "Q01 Directo", on: true },
@@ -43,9 +43,20 @@ export default function DashboardCars() {
     { id: 2, title: "En cola", value: 120 },
     { id: 3, title: "Respondidos", value: 80 },
   ];
+const getAllInfoReport = () => {
+  console.log("Se obtiene reporte ");
+  
+}
+  useEffect(() => {
+
+    getAllInfoReport();
+    const interval = setInterval(getAllInfoReport, 300000); 
+    return () => clearInterval(interval); 
+  }, []);
+
   return (
 
-      <Modal open={true} sx={{zIndex: "2001"}}>
+      <Modal open={true} sx={{zIndex: "3"}}>
         <Container
           overflow="auto"
           flexDirection="column"

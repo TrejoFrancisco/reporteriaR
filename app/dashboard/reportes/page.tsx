@@ -261,6 +261,7 @@ export default function Reports() {
           color="primary"
           aria-label="add"
           sx={{
+            zIndex:2,
             position: "fixed",
             right: "5%",
             bottom: "5%",

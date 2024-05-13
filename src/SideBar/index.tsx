@@ -60,7 +60,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
       positionBp1="relative"
       transitionBp1="none"
       leftB1="0"
-      zindex="2000"
+      zindex="3"
     >
       <Box
         height="auto"
