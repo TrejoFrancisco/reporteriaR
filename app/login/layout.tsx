@@ -14,11 +14,11 @@ export default function LoginLoyout({
   const { data: session } = useSession();
   const router = useRouter();
 
-  useEffect(() => {
-    if (session) {
-      router.push("/dashboard");
-    }
-  }, [router, session]);
+  // useEffect(() => {
+  //   if (session) {
+  //     router.push("/dashboard");
+  //   }
+  // }, [router, session]);
 
   return (
     <Container padding="12px" justify="space-between" flexWrap="wrap">

@@ -1,7 +1,7 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import JSEncrypt from "jsencrypt";
+import { encriptedString } from "@/src/utils/encripted";
 
 export const authOptions = {
   providers: [
@@ -13,24 +13,19 @@ export const authOptions = {
       },
 
       async authorize(credentials, req) {
-        const publicKeyPem = process.env.NEXT_PUBLIC_PUBLIC_KEY;
-        const publicKey = new JSEncrypt();
-
-        publicKey.setPublicKey(publicKeyPem as string);
-
-        const encryptedUser = publicKey.encrypt(credentials?.user as string);
-        const encryptedUserSecret = publicKey.encrypt(
+        const encryptedUser = encriptedString(credentials?.user as string);
+        const encryptedUserSecret = encriptedString(
           credentials?.userSecret as string
         );
 
         const encryptedData = {
-          user: encryptedUser,
-          userSecret: encryptedUserSecret,
+          usuario: encryptedUser,
+          password: encryptedUserSecret,
         };
 
         try {
           const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_WEB_SERVICES}/auth`,
+            `${process.env.NEXT_PUBLIC_WEB_SERVICES}auth/login`,
             encryptedData,
             {
               headers: {
@@ -38,9 +33,10 @@ export const authOptions = {
               },
             }
           );
-          const user = response.data.resultado.resultado;
+          const user = response.data.data;
           return user;
         } catch (error) {
+          console.log(error);
           return null;
         }
       },
@@ -49,8 +45,8 @@ export const authOptions = {
   callbacks: {
     async redirect({ url, baseUrl, session }: any) {
       // Si el usuario intenta acceder a /login y ya tiene sesión, redirigir a /dashboard
-      if (url.startsWith(baseUrl + '/login') && session) {
-        return baseUrl + '/dashboard';
+      if (url.startsWith(baseUrl + "/login") && session) {
+        return baseUrl + "/dashboard";
       }
       // Redirigir a la URL solicitada o al baseUrl si no se especificó ninguna URL
       return url.startsWith(baseUrl) ? url : baseUrl;
@@ -62,7 +58,6 @@ export const authOptions = {
       session.user = token as any;
       return session;
     },
-
   },
   pages: {
     signIn: "/login/",

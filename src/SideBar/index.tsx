@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Grow from "@mui/material/Grow";
+import Collapse from "@mui/material/Collapse";
 import { usePathname } from "next/navigation";
 
 import {
@@ -12,21 +13,22 @@ import {
 import { Figure, ImageGeneral, Box } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficialBlanco.png";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
-import { SideBarProps, MenuList } from "@/src/SideBar/types";
+import { SideBarProps, Menu } from "@/src/SideBar/types";
 import { useSession } from "next-auth/react";
 import { IconsSideBar } from "../utils/icons";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const pathname = usePathname();
   const { data: session } = useSession();
-  const [dataMenu, setDataMenu] = useState<MenuList[]>([]);
+  const [dataMenu, setDataMenu] = useState<Menu[]>([]);
   const [loading, setLoading] = useState(false);
+  const [listSelectedMenusId, setListSelectedMenusId] = useState<number[]>([]);
 
   const getDataMenu = async (token: string) => {
     setLoading(true);
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}obtieneMenus`,
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetMenus`,
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
@@ -34,12 +36,23 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
           },
         }
       );
-      setDataMenu(response.data.resultado);
+      setDataMenu(response.data.data.Menus);
+      console.log(response.data.data.Menus);
+
       setLoading(false);
     } catch (error) {
       setLoading(false);
       return null;
     }
+  };
+
+  const selectId = (id: number) => {
+    if (!listSelectedMenusId.some((value) => value === id)) {
+      setListSelectedMenusId([...listSelectedMenusId, id]);
+      return;
+    }
+    const updateListId = listSelectedMenusId.filter((value) => id !== id);
+    setListSelectedMenusId(updateListId);
   };
 
   useEffect(() => {
@@ -103,46 +116,90 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
         </Box>
       ) : (
         dataMenu.map((item, index) => (
-          <Grow
-            key={item.idmenu}
-            in={true}
-            style={{ transformOrigin: "0 0 0" }}
-            {...{ timeout: index * 400 }}
-          >
-            <LinkGeneral
-              href={`/dashboard${item.ruta}`}
-              onClick={() => setOpenSideBar(false)}
-              display="grid"
-              height="48px"
-              justify="space-between"
-              radius="6px"
-              maxwidth="280px"
-              padding="8px 10px"
-              columns="10% 65% 10%"
-              color={
-                pathname === `/dashboard${item.ruta}`
-                  ? "rgb(245, 245, 246)"
-                  : "#fff"
-              }
-              fontWeight="500"
-              border={
-                pathname === `/dashboard${item.ruta}`
-                  ? "1px solid rgba(114, 117, 120, 0.336)"
-                  : "1px solid transparent"
-              }
-              backgroundolor={
-                pathname === `/dashboard${item.ruta}`
-                  ? "rgba(179, 181, 183, 0.153)"
-                  : ""
-              }
-              hovercolor="rgb(238, 238, 239)"
-              hoverbackground="rgba(114, 117, 120, 0.163)"
-              hoverbordercolor="rgba(137, 140, 142, 0.112)"
+          <>
+            <Grow
+              key={item.IDMENU}
+              in={true}
+              style={{ transformOrigin: "0 0 0" }}
+              {...{ timeout: index * 400 }}
             >
-              <IconsSideBar nameIcon={item.icono} />
-              {item.nombremenu}
-            </LinkGeneral>
-          </Grow>
+              <LinkGeneral
+                href={`/dashboard${item.RUTA}`}
+                onClick={() => {
+                  setOpenSideBar(false);
+                  selectId(item.IDMENU);
+                }}
+                display="grid"
+                height="48px"
+                justify="space-between"
+                radius="6px"
+                maxwidth="280px"
+                padding="8px 10px"
+                columns="10% 65% 10%"
+                color={
+                  pathname === `/dashboard${item.RUTA}`
+                    ? "rgb(245, 245, 246)"
+                    : "#fff"
+                }
+                fontWeight="500"
+                border={
+                  pathname === `/dashboard${item.RUTA}`
+                    ? "1px solid rgba(114, 117, 120, 0.336)"
+                    : "1px solid transparent"
+                }
+                backgroundolor={
+                  pathname === `/dashboard${item.RUTA}`
+                    ? "rgba(179, 181, 183, 0.153)"
+                    : ""
+                }
+                hovercolor="rgb(238, 238, 239)"
+                hoverbackground="rgba(114, 117, 120, 0.163)"
+                hoverbordercolor="rgba(137, 140, 142, 0.112)"
+              >
+                <IconsSideBar nameIcon={item.ICONO} />
+                {item.NOMBREMENU}
+              </LinkGeneral>
+            </Grow>
+            <Collapse in={listSelectedMenusId.some((id) => id === item.IDMENU)} style={{width: "100%"}}>
+              {item.Submenu.map((subItem) => (
+                <LinkGeneral
+                  key={subItem.IDMENU}
+                  href={`/dashboard${subItem.RUTA}`}
+                  onClick={() => setOpenSideBar(false)}
+                  display="grid"
+                  height="48px"
+                  justify="space-between"
+                  radius="6px"
+                  maxwidth="280px"
+                  columns="10% 65% 10%"
+                  padding="8px 24px"
+                  width="100%"
+                  color={
+                    pathname === `/dashboard${subItem.RUTA}`
+                      ? "rgb(245, 245, 246)"
+                      : "#fff"
+                  }
+                  fontWeight="500"
+                  border={
+                    pathname === `/dashboard${subItem.RUTA}`
+                      ? "1px solid rgba(114, 117, 120, 0.336)"
+                      : "1px solid transparent"
+                  }
+                  backgroundolor={
+                    pathname === `/dashboard${subItem.RUTA}`
+                      ? "rgba(179, 181, 183, 0.153)"
+                      : ""
+                  }
+                  hovercolor="rgb(238, 238, 239)"
+                  hoverbackground="rgba(114, 117, 120, 0.163)"
+                  hoverbordercolor="rgba(137, 140, 142, 0.112)"
+                >
+                  <IconsSideBar nameIcon={subItem.ICONO} />
+                  {subItem.NOMBREMENU}
+                </LinkGeneral>
+              ))}
+            </Collapse>
+          </>
         ))
       )}
     </Container>

@@ -12,7 +12,7 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 
-import { ModalFormProps } from "./interfaces";
+import { ModalFormProps } from "../interfaces";
 import {
   Box,
   ButtonPrimary,
@@ -33,7 +33,7 @@ export const ModalForm = ({ openModal, setOpenModal }: ModalFormProps) => {
     setError,
     formState: { errors },
   } = useForm({});
-  
+
   const typeRol = [
     { id: "1", Title: "1" },
     { id: "2", Title: "2" },

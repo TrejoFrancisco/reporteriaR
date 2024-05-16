@@ -24,7 +24,7 @@ import {
   LoadingPrimarySmall,
 } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficial.png";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { loginDataSchema } from "./validationsLogin";
 import { Alert } from "@/src/Alert";
@@ -39,6 +39,8 @@ export default function LoginAdmin() {
   const [showPassword, setShowPassword] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { data: session } = useSession();
+  
   const { register, handleSubmit } = useForm<Inputs>({
     resolver: yupResolver(loginDataSchema),
   });
@@ -53,11 +55,13 @@ export default function LoginAdmin() {
     });
 
     if (responseNextAuth?.error) {
+      
       setLoading(false);
       setShowAlert(true);
       return;
     }
-    setLoading(true);
+    
+    setLoading(false);
     router.push("/dashboard");
   };
 

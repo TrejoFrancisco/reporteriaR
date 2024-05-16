@@ -3,10 +3,18 @@ export type SideBarProps = {
   setOpenSideBar: (open: boolean) => void;
 };
 
-export interface MenuList {
-  idmenu: string;
-  nombremenu: string;
-  ruta: string;
-  submenus?: (null)[] | null;
-  icono: string;
+export interface Menu {
+  IDMENU: number;
+  NOMBREMENU: string;
+  RUTA: string;
+  ICONO: string;
+  Submenu: Submenu[];
+}
+
+interface Submenu {
+  IDMENU: number;
+  IDMENUPADRE?: number;
+  NOMBREMENU: string;
+  RUTA: string;
+  ICONO: string;
 }
