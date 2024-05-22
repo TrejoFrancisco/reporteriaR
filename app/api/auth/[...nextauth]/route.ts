@@ -2,6 +2,7 @@ import axios, { AxiosError } from "axios";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { encriptedString } from "@/src/utils/encripted";
+import https from 'https';
 
 export const authOptions = {
   providers: [
@@ -23,6 +24,10 @@ export const authOptions = {
           password: encryptedUserSecret,
         };
 
+        const httpsAgent = new https.Agent({  
+          rejectUnauthorized: false
+        });
+        
         try {
           const response = await axios.post(
             `${process.env.NEXT_PUBLIC_WEB_SERVICES}auth/login`,
@@ -36,7 +41,9 @@ export const authOptions = {
           const user = response.data.data;
           return user;
         } catch (error) {
-          console.log(error);
+          const errorAxios = error as AxiosError;
+          console.log(errorAxios);
+          
           return null;
         }
       },

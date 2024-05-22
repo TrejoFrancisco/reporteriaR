@@ -73,7 +73,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
         <TableBody>
           {dataRepors.map((report, index) => (
             <Grow
-              key={report.fiidreporte}
+              key={report.FIIDREPORTE}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
               {...{ timeout: index * 400 }}
@@ -84,7 +84,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                 borderradius="6px"
                 cursor="pointer"
                 hoverbackground="rgba(0, 0, 0, 0.04)"
-                onClick={() => handleRouter(report.fcnombrereporte, report.fiidreporte)}
+                onClick={() => handleRouter(report.FCNOMBREREPORTE, report.FIIDREPORTE,)}
               >
                 <StyledTableCell
                   fontWeight="500"
@@ -92,7 +92,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fiidreporte}
+                  {report.FIIDREPORTE}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -100,7 +100,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fcnombrereporte}
+                  {report.FCNOMBREREPORTE}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -108,7 +108,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fiidusuariocreador}
+                  {report.FIIDUSUARIOCREADOR}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -116,7 +116,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fcnombregrupo}
+                  {report.FCNOMBREGRUPO}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -124,7 +124,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fdfechacreacion}
+                  {report.FDFECHACREACION}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -132,7 +132,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fdfechaultimaactualizacion ?? "sin dato"}
+                  {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -140,7 +140,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fiidusuarioultimaactualizacion ?? "sin dato"}
+                  {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -148,7 +148,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {report.fcdescripcion}
+                  {report.FCDESCRIPCION}
                 </StyledTableCell>
               </StyledTableRow>
             </Grow>

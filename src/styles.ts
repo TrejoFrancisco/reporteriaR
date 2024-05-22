@@ -18,6 +18,7 @@ import {
   TextProps,
   FromProps,
   ButtonProps,
+  CircleSpanProps,
 } from "./interfacesStyles";
 import Link from "next/link";
 
@@ -129,6 +130,12 @@ export const Box = styled.div<BoxProps>`
       display: ${(props) => props.svgDisplayBp1};
     }
   }
+
+  &:hover {
+    color: ${(props) => props.hovercolor};
+    background-color: ${(props) => props.hoverbackground};
+    border-color: ${(props) => props.hoverbordercolor};
+  }
 `;
 Box.defaultProps = {
   display: "flex",
@@ -158,7 +165,8 @@ export const LinkGeneral = styled(Link)<BoxProps>`
   text-decoration: none;
   color: ${(props) => props.color};
   font-weight: ${(props) => props.fontWeight};
-  grid-template-columns: ${(props) => props.columns};
+  place-items: ${(props) => props.placeitems};
+  min-height: ${(props) => props.minh};
 
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
@@ -172,6 +180,10 @@ export const LinkGeneral = styled(Link)<BoxProps>`
     color: ${(props) => props.hovercolor};
     background-color: ${(props) => props.hoverbackground};
     border-color: ${(props) => props.hoverbordercolor};
+  }
+
+  &:hover > span {
+    scale: 1;
   }
 `;
 LinkGeneral.defaultProps = {
@@ -637,3 +649,13 @@ export const SwitchGeneral = styled(Switch)({
     backgroundColor: "rgb(91, 160, 195, 0.8)",
   },
 });
+
+export const CircleSpan = styled.span<CircleSpanProps>`
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #fff;
+  scale: ${(props) => props.scale};
+  transition: scale 0.2s ease-in;
+  justify-self: center;
+`;

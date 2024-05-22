@@ -94,6 +94,8 @@ export type BoxProps = {
   justifyitemsBp1?: string;
   justifyitemsBp2?: string;
   alignitemsBp2?: string;
+  placeitems?: string;
+  minh?: string;
 };
 
 export type FromProps = {
@@ -199,4 +201,8 @@ export type ButtonProps = {
   height?: string;
   maxwidth?: string;
   maxheight?: string;
+}
+
+export type CircleSpanProps = {
+  scale?: string;
 }

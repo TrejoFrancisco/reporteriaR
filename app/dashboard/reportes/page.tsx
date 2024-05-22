@@ -33,7 +33,7 @@ export default function Reports() {
     setLoading(true);
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}getReportes`,
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetReportes`,
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
@@ -41,14 +41,14 @@ export default function Reports() {
           },
         }
       );
-      setDataReport(response.data.resultado);
+      setDataReport(response.data.data.Reportes);
       setLoading(false);
     } catch (error) {
       setLoading(false);
       return null;
     }
   };
-  const handleRouter = (reportName: string, id: string) => {
+  const handleRouter = (reportName: string, id: number) => {
     router.push(`/dashboard/reportes/${reportName}/${id}`);
   };
 
@@ -136,7 +136,7 @@ export default function Reports() {
             dataReport.length > 1 &&
             dataReport.map((report, index) => (
               <Grow
-                key={report.fiidreporte}
+                key={report.FIIDREPORTE}
                 in={true}
                 style={{ transformOrigin: "0 0 0" }}
                 {...{ timeout: index * 400 }}
@@ -152,7 +152,7 @@ export default function Reports() {
                   flexDirection="column"
                   gap="10px"
                   onClick={() =>
-                    handleRouter(report.fcnombrereporte, report.fiidreporte)
+                    handleRouter(report.FCNOMBREREPORTE, report.FIIDREPORTE)
                   }
                 >
                   <Text
@@ -166,7 +166,7 @@ export default function Reports() {
                     display="flex"
                     justify="center"
                   >
-                    {report.fiidreporte}
+                    {report.FIIDREPORTE}
                   </Text>
                   <Text
                     textAlign="center"
@@ -178,33 +178,33 @@ export default function Reports() {
                     overflow="hidden"
                     wspace="nowrap"
                   >
-                    {report.fcnombrereporte}
+                    {report.FCNOMBREREPORTE}
                   </Text>
 
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Usuario creador:
                     </Text>
-                    <Text fontSize="0.75rem">{report.fiidusuariocreador}</Text>
+                    <Text fontSize="0.75rem">{report.FIIDUSUARIOCREADOR}</Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Nombre de grupo:
                     </Text>
-                    <Text fontSize="0.75rem">{report.fcnombregrupo}</Text>
+                    <Text fontSize="0.75rem">{report.FCNOMBREGRUPO}</Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Fecha de creación:
                     </Text>
-                    <Text fontSize="0.75rem">{report.fdfechacreacion}</Text>
+                    <Text fontSize="0.75rem">{report.FDFECHACREACION}</Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Fecha de ultima actualización:
                     </Text>
                     <Text fontSize="0.75rem">
-                      {report.fdfechaultimaactualizacion ?? "sin dato"}
+                      {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
                     </Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
@@ -212,7 +212,7 @@ export default function Reports() {
                       Usuario ultima actualización:
                     </Text>
                     <Text fontSize="0.75rem">
-                      {report.fiidusuarioultimaactualizacion ?? "sin dato"}
+                      {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
                     </Text>
                   </Box>
 
@@ -224,7 +224,7 @@ export default function Reports() {
                     color="#5290C4"
                     fontWeight="600"
                   >
-                    {report.fcdescripcion}
+                    {report.FCDESCRIPCION}
                   </Text>
                 </Box>
               </Grow>

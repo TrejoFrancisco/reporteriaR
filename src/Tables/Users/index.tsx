@@ -4,7 +4,6 @@ import Grow from "@mui/material/Grow";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import EditIcon from "@mui/icons-material/Edit";
-import Fab from "@mui/material/Fab";
 import Tooltip from "@mui/material/Tooltip";
 
 import {
@@ -89,7 +88,6 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                 borderradius="6px"
                 cursor="pointer"
                 hoverbackground="rgba(0, 0, 0, 0.04)"
-                // onClick={() => handleRouter(report.fcnombrereporte, report.fiidreporte)}
               >
                 <StyledTableCell
                   fontWeight="500"
@@ -152,7 +150,7 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  <SwitchGeneral />
+                  <SwitchGeneral checked={user.FIACTIVO === 1 }/>
                 </StyledTableCell>
 
                 <StyledTableCell

@@ -21,6 +21,7 @@ import {
 import { Dashboard } from "./interfaces";
 import { TableDashboars } from "@/src/Tables/Dashboars";
 import { useRouter } from "next/navigation";
+import { DateTime } from "luxon";
 
 export default function Dasboards() {
   const { data: session } = useSession();
@@ -32,7 +33,7 @@ export default function Dasboards() {
     setLoading(true);
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}getDashboard`,
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetDashboard`,
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
@@ -40,7 +41,7 @@ export default function Dasboards() {
           },
         }
       );
-      setDataDashboard(response.data.resultado);
+      setDataDashboard(response.data.data);
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -134,13 +135,13 @@ export default function Dasboards() {
           dataDasboard.length > 1 &&
           dataDasboard.map((dashboard, index) => (
             <Grow
-              key={dashboard.fiiddashboard}
+              key={dashboard.FIIDDASHBOARD}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
               {...{ timeout: index * 400 }}
             >
               <LinkGeneral
-                href={`/dashboard/dashboards/${dashboard.fcnombredashboard}`}
+                href={`/dashboard/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
                 target="_blank"
               >
                 <Box
@@ -165,7 +166,7 @@ export default function Dasboards() {
                     display="flex"
                     justify="center"
                   >
-                    {dashboard.fiiddashboard}
+                    {dashboard.FIIDDASHBOARD}
                   </Text>
                   <Text
                     textAlign="center"
@@ -177,7 +178,7 @@ export default function Dasboards() {
                     overflow="hidden"
                     wspace="nowrap"
                   >
-                    {dashboard.fcnombredashboard}
+                    {dashboard.FCNOMBREDASHBOARD}
                   </Text>
 
                   <Box height="auto" flexwrap="wrap" justify="space-between">
@@ -185,27 +186,27 @@ export default function Dasboards() {
                       Usuario creador:
                     </Text>
                     <Text fontSize="0.75rem">
-                      {dashboard.fiidusuariocreador}
+                      {dashboard.FIIDUSUARIOCREADOR}
                     </Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Nombre de grupo:
                     </Text>
-                    <Text fontSize="0.75rem">{dashboard.fcnombregrupo}</Text>
+                    <Text fontSize="0.75rem">{dashboard.FCNOMBREGRUPO}</Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Fecha de creación:
                     </Text>
-                    <Text fontSize="0.75rem">{dashboard.fdfechacreacion}</Text>
+                    <Text fontSize="0.75rem">{dashboard.FDFECHACREACION}</Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
                     <Text fontSize="0.75rem" color="#b5b5b5">
                       Fecha de ultima actualización:
                     </Text>
                     <Text fontSize="0.75rem">
-                      {dashboard.fdfechaultimaactualizacion ?? "sin dato"}
+                      {dashboard.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
                     </Text>
                   </Box>
                   <Box height="auto" flexwrap="wrap" justify="space-between">
@@ -213,7 +214,7 @@ export default function Dasboards() {
                       Usuario ultima actualización:
                     </Text>
                     <Text fontSize="0.75rem">
-                      {dashboard.fiidusuarioultimaactualizacion ?? "sin dato"}
+                      {dashboard.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
                     </Text>
                   </Box>
 
@@ -225,7 +226,7 @@ export default function Dasboards() {
                     color="#5290C4"
                     fontWeight="600"
                   >
-                    {dashboard.fcdescripcion}
+                    {dashboard.FCDESCRIPCION}
                   </Text>
                 </Box>
               </LinkGeneral>

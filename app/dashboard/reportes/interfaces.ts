@@ -1,10 +1,10 @@
 export interface Report {
-  fiidusuarioultimaactualizacion: null;
-  fiidusuariocreador: string;
-  fdfechaultimaactualizacion: null;
-  fdfechacreacion: string;
-  fcnombregrupo: string;
-  fcdescripcion: string;
-  fcnombrereporte: string;
-  fiidreporte: string;
+  FIIDREPORTE:                    number;
+  FIIDUSUARIOCREADOR:             string;
+  FCNOMBREGRUPO:                  string;
+  FDFECHACREACION:                string;
+  FCNOMBREREPORTE:                string;
+  FCDESCRIPCION:                  string;
+  FIIDUSUARIOULTIMAACTUALIZACION: null;
+  FDFECHAULTIMAACTUALIZACION:     null;
 }

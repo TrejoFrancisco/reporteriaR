@@ -10,7 +10,7 @@ import {
 } from "../styles";
 import { TableDashboardProps } from "../interfaces";
 import { LinkGeneral } from "@/src/styles";
-import Link from "next/link";
+import { DateTime } from "luxon";
 
 const dataHeader = [
   {
@@ -76,7 +76,7 @@ export const TableDashboars = ({
         <TableBody>
           {dataDashboards.map((dashboard, index) => (
             <Grow
-              key={dashboard.fiiddashboard}
+              key={dashboard.FIIDDASHBOARD}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
               {...{ timeout: index * 400 }}
@@ -94,7 +94,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fiiddashboard}
+                  {dashboard.FIIDDASHBOARD}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -105,11 +105,11 @@ export const TableDashboars = ({
                   <LinkGeneral
                     fontWeight="500"
                     color="#5290C4"
-                    href={`/dashboard/dashboards/${dashboard.fcnombredashboard}`}
+                    href={`/dashboard/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
                     target="_blank"
                     cursor="pointer"
                   >
-                    {dashboard.fcnombredashboard}
+                    {dashboard.FCNOMBREDASHBOARD}
                   </LinkGeneral>
                 </StyledTableCell>
                 <StyledTableCell
@@ -118,7 +118,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fiidusuariocreador}
+                  {dashboard.FIIDUSUARIOCREADOR}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -126,7 +126,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fcnombregrupo}
+                  {dashboard.FCNOMBREGRUPO}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -134,7 +134,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fdfechacreacion}
+                  {dashboard.FDFECHACREACION}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -142,7 +142,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fdfechaultimaactualizacion ?? "sin dato"}
+                  {dashboard.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -150,7 +150,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fiidusuarioultimaactualizacion ?? "sin dato"}
+                  {dashboard.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -158,7 +158,7 @@ export const TableDashboars = ({
                   borderbottom="1px solid rgb(231, 232, 232)"
                   bordertop="1px solid rgb(231, 232, 232)"
                 >
-                  {dashboard.fcdescripcion}
+                  {dashboard.FCDESCRIPCION}
                 </StyledTableCell>
               </StyledTableRow>
             </Grow>

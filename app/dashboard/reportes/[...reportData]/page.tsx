@@ -21,7 +21,7 @@ import {
   Text,
 } from "@/src/styles";
 import { DateDataReport, ReportProps } from "./interfaces";
-import { ReportFound } from "./interfaces";
+import { ReportsFoundData } from "./interfaces";
 import { CardsView } from "@/src/FilteredReports/CardsView";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schemaFilteredReport } from "./validationsReport";
@@ -29,7 +29,7 @@ import { TableReportDetail } from "@/src/Tables/ReportsDetails";
 
 export default function Report({ params }: ReportProps) {
   const { data: session } = useSession();
-  const [filteredDataReport, setFilteredDataReport] = useState<ReportFound[]>(
+  const [filteredDataReport, setFilteredDataReport] = useState<ReportsFoundData[]>(
     []
   );
   const [loading, setLoading] = useState(false);
@@ -60,29 +60,28 @@ export default function Report({ params }: ReportProps) {
   const filterDataReport: SubmitHandler<DateDataReport> = async (data) => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}obtieneInfoReporte`,
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetInfoReportes`, {
+          idReporte: params.reportData[1],
+          param1: data.startDate,
+          param2: data.endDate,
+          param3: "null",
+          param4: "null",
+          param5: "null",
+          param6: "null",
+          param7: "null",
+          param8: "null",
+          param9: "null",
+          param10: "null",
+        },
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
             Authorization: `Bearer ${session?.user.access_token}`,
           },
-          params: {
-            idReporte: params.reportData[1],
-            param1: data.startDate,
-            param2: data.endDate,
-            param3: "null",
-            param4: "null",
-            param5: "null",
-            param6: "null",
-            param7: "null",
-            param8: "null",
-            param9: "null",
-            param10: "null",
-          },
         }
       );
-      setFilteredDataReport(response.data.resultado);
+      setFilteredDataReport(response.data.data);
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -102,8 +101,6 @@ export default function Report({ params }: ReportProps) {
       });
     }
   };
-
-  console.log(params);
 
   return (
     <Container overflow="auto" justify="start" flexDirection="column">

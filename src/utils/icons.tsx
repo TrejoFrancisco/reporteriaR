@@ -4,11 +4,12 @@ import AssessmentIcon from "@mui/icons-material/Assessment";
 import CatchingPokemonIcon from "@mui/icons-material/CatchingPokemon";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import InfoIcon from "@mui/icons-material/Info";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import ReportGmailerrorredIcon from "@mui/icons-material/ReportGmailerrorred";
 import SpaceDashboardOutlinedIcon from "@mui/icons-material/SpaceDashboardOutlined";
 import WebIcon from "@mui/icons-material/Web";
 
-export const IconsSideBar = ({ nameIcon }: { nameIcon: string }) => {
+export const IconsSideBar = ({ nameIcon, rotate }: { nameIcon: string, rotate?: string }) => {
   const choseIcon = () => {
     switch (nameIcon) {
       case "AssessmentIcon":
@@ -41,6 +42,17 @@ export const IconsSideBar = ({ nameIcon }: { nameIcon: string }) => {
           <InfoIcon
             style={{
               color: "#fff",
+            }}
+          />
+        );
+
+      case "KeyboardArrowRightIcon":
+        return (
+          <KeyboardArrowRightIcon
+            style={{
+              color: "#fff",
+              rotate: rotate,
+              transition: "rotate 0.2s ease-in"
             }}
           />
         );

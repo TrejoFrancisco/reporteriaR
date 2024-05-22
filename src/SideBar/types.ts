@@ -11,7 +11,7 @@ export interface Menu {
   Submenu: Submenu[];
 }
 
-interface Submenu {
+export interface Submenu {
   IDMENU: number;
   IDMENUPADRE?: number;
   NOMBREMENU: string;

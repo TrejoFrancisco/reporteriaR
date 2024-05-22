@@ -5,6 +5,7 @@ import Collapse from "@mui/material/Collapse";
 import { usePathname } from "next/navigation";
 
 import {
+  CircleSpan,
   Container,
   LinkGeneral,
   LoadingSecondarySmall,
@@ -13,7 +14,7 @@ import {
 import { Figure, ImageGeneral, Box } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficialBlanco.png";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
-import { SideBarProps, Menu } from "@/src/SideBar/types";
+import { SideBarProps, Menu, Submenu } from "@/src/SideBar/types";
 import { useSession } from "next-auth/react";
 import { IconsSideBar } from "../utils/icons";
 
@@ -37,7 +38,6 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
         }
       );
       setDataMenu(response.data.data.Menus);
-      console.log(response.data.data.Menus);
 
       setLoading(false);
     } catch (error) {
@@ -51,8 +51,12 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
       setListSelectedMenusId([...listSelectedMenusId, id]);
       return;
     }
-    const updateListId = listSelectedMenusId.filter((value) => id !== id);
+    const updateListId = listSelectedMenusId.filter((value) => value !== id);
     setListSelectedMenusId(updateListId);
+  };
+
+  const isSelectChilMenu = (submenu: Submenu[]) => {
+    return submenu.some((menu) => pathname.includes(menu.RUTA));
   };
 
   useEffect(() => {
@@ -115,92 +119,153 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
           <LoadingSecondarySmall />
         </Box>
       ) : (
-        dataMenu.map((item, index) => (
-          <>
-            <Grow
-              key={item.IDMENU}
-              in={true}
-              style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 400 }}
-            >
-              <LinkGeneral
-                href={`/dashboard${item.RUTA}`}
-                onClick={() => {
-                  setOpenSideBar(false);
-                  selectId(item.IDMENU);
-                }}
-                display="grid"
-                height="48px"
-                justify="space-between"
-                radius="6px"
-                maxwidth="280px"
-                padding="8px 10px"
-                columns="10% 65% 10%"
-                color={
-                  pathname === `/dashboard${item.RUTA}`
-                    ? "rgb(245, 245, 246)"
-                    : "#fff"
-                }
-                fontWeight="500"
-                border={
-                  pathname === `/dashboard${item.RUTA}`
-                    ? "1px solid rgba(114, 117, 120, 0.336)"
-                    : "1px solid transparent"
-                }
-                backgroundolor={
-                  pathname === `/dashboard${item.RUTA}`
-                    ? "rgba(179, 181, 183, 0.153)"
-                    : ""
-                }
-                hovercolor="rgb(238, 238, 239)"
-                hoverbackground="rgba(114, 117, 120, 0.163)"
-                hoverbordercolor="rgba(137, 140, 142, 0.112)"
+        <Container
+          height="calc(100% - 61px)"
+          flexDirection="column"
+          justify="start"
+          overflow="auto"
+        >
+          {dataMenu.map((item, index) => (
+            <>
+              <Grow
+                key={item.IDMENU}
+                in={true}
+                style={{ transformOrigin: "0 0 0", maxWidth: "280px"}}
+                {...{ timeout: index * 400 }}
               >
-                <IconsSideBar nameIcon={item.ICONO} />
-                {item.NOMBREMENU}
-              </LinkGeneral>
-            </Grow>
-            <Collapse in={listSelectedMenusId.some((id) => id === item.IDMENU)} style={{width: "100%"}}>
-              {item.Submenu.map((subItem) => (
-                <LinkGeneral
-                  key={subItem.IDMENU}
-                  href={`/dashboard${subItem.RUTA}`}
-                  onClick={() => setOpenSideBar(false)}
-                  display="grid"
-                  height="48px"
-                  justify="space-between"
-                  radius="6px"
-                  maxwidth="280px"
-                  columns="10% 65% 10%"
-                  padding="8px 24px"
-                  width="100%"
-                  color={
-                    pathname === `/dashboard${subItem.RUTA}`
-                      ? "rgb(245, 245, 246)"
-                      : "#fff"
-                  }
-                  fontWeight="500"
-                  border={
-                    pathname === `/dashboard${subItem.RUTA}`
-                      ? "1px solid rgba(114, 117, 120, 0.336)"
-                      : "1px solid transparent"
-                  }
-                  backgroundolor={
-                    pathname === `/dashboard${subItem.RUTA}`
-                      ? "rgba(179, 181, 183, 0.153)"
-                      : ""
-                  }
-                  hovercolor="rgb(238, 238, 239)"
-                  hoverbackground="rgba(114, 117, 120, 0.163)"
-                  hoverbordercolor="rgba(137, 140, 142, 0.112)"
-                >
-                  <IconsSideBar nameIcon={subItem.ICONO} />
-                  {subItem.NOMBREMENU}
-                </LinkGeneral>
-              ))}
-            </Collapse>
-          </>
-        ))
+                {item.Submenu.length > 0 ? (
+                  <Box
+                    onClick={() => selectId(item.IDMENU)}
+                    cursor="pointer"
+                    display="grid"
+                    height="48px"
+                    minh="48px"
+                    justify="space-between"
+                    radius="6px"
+                    padding="8px 16px"
+                    columns="10% 65% 10%"
+                    color={
+                      isSelectChilMenu(item.Submenu)
+                        ? "rgb(245, 245, 246)"
+                        : "#fff"
+                    }
+                    fontWeight="500"
+                    border={
+                      isSelectChilMenu(item.Submenu)
+                        ? "1px solid rgba(114, 117, 120, 0.336)"
+                        : "1px solid transparent"
+                    }
+                    backgroundolor={
+                      isSelectChilMenu(item.Submenu)
+                        ? "rgba(179, 181, 183, 0.153)"
+                        : ""
+                    }
+                    hovercolor="rgb(238, 238, 239)"
+                    hoverbackground="rgba(114, 117, 120, 0.163)"
+                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
+                  >
+                    <IconsSideBar nameIcon={item.ICONO} />
+                    {item.NOMBREMENU}
+                    <IconsSideBar
+                      nameIcon="KeyboardArrowRightIcon"
+                      rotate={
+                        listSelectedMenusId.some((id) => id === item.IDMENU)
+                          ? "90deg"
+                          : "0deg"
+                      }
+                    />
+                  </Box>
+                ) : (
+                  <LinkGeneral
+                    href={`/dashboard${item.RUTA}`}
+                    onClick={() => {
+                      setOpenSideBar(false);
+                    }}
+                    display="grid"
+                    height="48px"
+                    minh="48px"
+                    justify="space-between"
+                    radius="6px"
+                    padding="8px 16px"
+                    columns="10% 65% 10%"
+                    color={
+                      pathname === `/dashboard${item.RUTA}`
+                        ? "rgb(245, 245, 246)"
+                        : "#fff"
+                    }
+                    fontWeight="500"
+                    border={
+                      pathname === `/dashboard${item.RUTA}`
+                        ? "1px solid rgba(114, 117, 120, 0.336)"
+                        : "1px solid transparent"
+                    }
+                    backgroundolor={
+                      pathname === `/dashboard${item.RUTA}`
+                        ? "rgba(179, 181, 183, 0.153)"
+                        : ""
+                    }
+                    hovercolor="rgb(238, 238, 239)"
+                    hoverbackground="rgba(114, 117, 120, 0.163)"
+                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
+                  >
+                    <IconsSideBar nameIcon={item.ICONO} />
+                    {item.NOMBREMENU}
+                  </LinkGeneral>
+                )}
+              </Grow>
+              <Collapse
+                in={listSelectedMenusId.some((id) => id === item.IDMENU)}
+                style={{
+                  width: "100%",
+                  minHeight: "auto",
+                  maxWidth: "280px"
+                }}
+              >
+                {item.Submenu.map((subItem) => (
+                  <LinkGeneral
+                    key={subItem.IDMENU}
+                    href={`/dashboard${subItem.RUTA}`}
+                    onClick={() => setOpenSideBar(false)}
+                    display="grid"
+                    height="48px"
+                    minh="48px"
+                    justify="space-between"
+                    radius="6px"
+                    columns="10% 65% 10%"
+                    padding="8px 16px"
+                    width="100%"
+                    color={
+                      pathname === `/dashboard${subItem.RUTA}`
+                        ? "rgb(245, 245, 246)"
+                        : "#fff"
+                    }
+                    fontWeight="500"
+                    border={
+                      pathname === `/dashboard${subItem.RUTA}`
+                        ? "1px solid rgba(114, 117, 120, 0.336)"
+                        : "1px solid transparent"
+                    }
+                    backgroundolor={
+                      pathname === `/dashboard${subItem.RUTA}`
+                        ? "rgba(179, 181, 183, 0.153)"
+                        : ""
+                    }
+                    hovercolor="rgb(238, 238, 239)"
+                    hoverbackground="rgba(114, 117, 120, 0.163)"
+                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
+                  >
+                    <CircleSpan
+                      scale={
+                        pathname === `/dashboard${subItem.RUTA}` ? "1" : "0"
+                      }
+                    />
+                    {subItem.NOMBREMENU}
+                  </LinkGeneral>
+                ))}
+              </Collapse>
+            </>
+          ))}
+        </Container>
       )}
     </Container>
   );
