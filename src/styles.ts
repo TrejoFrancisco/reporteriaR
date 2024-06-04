@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
 import Pagination from "@mui/material/Pagination";
 import Switch from "@mui/material/Switch";
+import Checkbox from "@mui/material/Checkbox";
 
 import {
   BoxProps,
@@ -206,6 +207,9 @@ export const Form = styled.form<FromProps>`
   position: ${(props) => props.position};
   border: ${(props) => props.border};
   padding: ${(props) => props.padding};
+  max-width: ${(props) => props.maxwidth};
+  flex-wrap: ${(props) => props.flexwrap};
+  max-height: ${(props) => props.maxheight};
 
   ${mq[0]} {
     width: ${(props) => props.widthBp1};
@@ -328,6 +332,14 @@ export const FormControlGeneral = styled(FormControl)({
     },
     "&.Mui-focused fieldset": {
       borderColor: "#5290c4",
+    },
+
+    "&.Mui-disabled": {
+      pointerEvents: "auto",
+      "&:hover fieldset": {
+        cursor: "not-allowed",
+        borderColor: "rgba(118, 118, 118, 0.5)"
+      },
     },
   },
 });
@@ -585,6 +597,8 @@ export const AlertDialog = styled.div<BoxProps>`
   grid-template-columns: ${(props) => props.columns};
   top: ${(props) => props.top};
   max-width: ${(props) => props.maxwidth};
+  align-self: ${(props) => props.alignself};
+  justify-self: ${(props) => props.justifyself};
 `;
 
 AlertDialog.defaultProps = {
@@ -659,3 +673,9 @@ export const CircleSpan = styled.span<CircleSpanProps>`
   transition: scale 0.2s ease-in;
   justify-self: center;
 `;
+
+export const CheckboxGeneral = styled(Checkbox)({
+  "&.Mui-checked": {
+    color: "rgb(91, 160, 195)",
+  },
+});

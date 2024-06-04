@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputLabel from "@mui/material/InputLabel";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -28,15 +27,23 @@ import {
   SwitchGeneral,
 } from "@/src/styles";
 import { TableUsers } from "@/src/Tables/Users";
-import { DataUsersResponse } from "./interfaces";
+import { DataUsersResponse, User } from "./interfaces";
 import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
+import { Alert } from "@/src/Alert";
+import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
 
 export default function Users() {
-  const router = useRouter();
   const { data: session } = useSession();
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-  const [dataUsers, setDataUsers] = useState<DataUsersResponse>();
+  const [showSuccess, setShowSucess] = useState<{
+    success: boolean;
+    message: null | string;
+  }>({ success: false, message: null });
+  const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
+  const [userToEdit, setUserToEdit] = useState<User | null>(null);
+  const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
+  const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
   const [dataPaginator, setDataPaginator] = useState({
     PageNumber: 1,
     RowsPerPage: 10,
@@ -63,14 +70,80 @@ export default function Users() {
     }
   };
 
+  const getDataRol = async (token: string) => {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/GetRoles`,
+        {
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setTypeRolData(response.data.data.Roles);
+    } catch (error) {}
+  };
+
+  const getDataGrupo = async (token: string) => {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/GetGrupos`,
+        {
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setTypeGroupData(response.data.data.Grupos);
+    } catch (error) {}
+  };
+
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
     setDataPaginator({ ...dataPaginator, PageNumber: value });
   };
 
-  useEffect(() => {
-    if (session?.user.access_token) getDataUsers(session.user.access_token);
-  }, [dataPaginator]);
+  const updateUserStatus = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+    idUser: number
+  ) => {
+    const dataUser = {
+      IDUserMod: idUser,
+      Activo: event.target.checked ? 1 : 0,
+    };
 
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/UpdateUser`,
+        dataUser,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session?.user.access_token}`,
+          },
+        }
+      );
+
+      setShowSucess({
+        success: true,
+        message: "Usuario actualizado correctamente",
+      });
+      if (session?.user.access_token) getDataUsers(session.user.access_token);
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    if (session?.user.access_token) {
+      getDataUsers(session.user.access_token);
+      getDataRol(session.user.access_token);
+      getDataGrupo(session.user.access_token);
+    }
+  }, [dataPaginator, session?.user.access_token]);
+
+  const hiddenSuccessMessage = (showMessage: boolean) => {
+    setShowSucess({ success: showMessage, message: null });
+  };
   return (
     <>
       <Container
@@ -166,12 +239,13 @@ export default function Users() {
                   bordertop="3px solid #5BA0C3"
                   flexDirection="column"
                   gap="10px"
-                  // onClick={() =>
-                  //   handleRouter(report.fcnombrereporte, report.fiidreporte)
-                  // }
                 >
-
-                  <Box height="auto" flexwrap="wrap" justify="space-between" padding="20px 20px 0 20px">
+                  <Box
+                    height="auto"
+                    flexwrap="wrap"
+                    justify="space-between"
+                    padding="20px 20px 0 20px"
+                  >
                     <Text
                       fontSize="0.75rem"
                       backgroundcolor="rgba(241, 57, 59, 0.08)"
@@ -185,14 +259,16 @@ export default function Users() {
                       {user.FCNOMBREROL}
                     </Text>
 
-                    <IconButton
-                      aria-label="toggle password visibility"
-                      // onClick={handleClickShowPassword}
-                    >
+                    <IconButton aria-label="toggle password visibility">
                       <EditIcon />
                     </IconButton>
                   </Box>
-                  <Box height="auto" flexwrap="wrap" justify="space-between" padding="0 20px">
+                  <Box
+                    height="auto"
+                    flexwrap="wrap"
+                    justify="space-between"
+                    padding="0 20px"
+                  >
                     <AccountBoxIcon sx={{ fontSize: 55, color: "#b5b5b5" }} />
                   </Box>
 
@@ -204,7 +280,12 @@ export default function Users() {
                       ({user.FCUSUARIO})
                     </Text>
                   </Box>
-                  <Text fontSize="0.875rem" width="100%" justify="start" padding="0 20px">
+                  <Text
+                    fontSize="0.875rem"
+                    width="100%"
+                    justify="start"
+                    padding="0 20px"
+                  >
                     {user.FCNOMBREGRUPO}
                   </Text>
                   <Box
@@ -242,11 +323,19 @@ export default function Users() {
                     marginTop="8px"
                   />
 
-                  <Box height="auto" justify="space-between" padding="0 20px 10px 20px" >
+                  <Box
+                    height="auto"
+                    justify="space-between"
+                    padding="0 20px 10px 20px"
+                  >
                     <Text color="#5BA0C3" fontWeight="600" fontSize="0.875rem">
                       {user.FIIDUSUARIO}
                     </Text>
-                    <SwitchGeneral checked={user.FIACTIVO === 1} />
+                    <SwitchGeneral
+                      checked={user.FIACTIVO === 1}
+                      value={user.FIACTIVO}
+                      onChange={(e) => updateUserStatus(e, user.FIIDUSUARIO)}
+                    />
                   </Box>
                 </Box>
               </Grow>
@@ -267,11 +356,13 @@ export default function Users() {
           columns="1fr"
           justifyitems="center"
         >
-          {loading && <LoadingPrimarySmall />}
-          {!loading && dataUsers && dataUsers?.Users.length > 0 && (
+          {loading && !dataUsers && <LoadingPrimarySmall />}
+          {dataUsers && dataUsers?.Users.length > 0 && (
             <TableUsers
               dataUsers={dataUsers?.Users}
               setOpenModal={setOpenModal}
+              setUserToEdit={setUserToEdit}
+              updateUserStatus={updateUserStatus}
             />
           )}
         </Container>
@@ -301,7 +392,26 @@ export default function Users() {
           <AddIcon />
         </Fab>
       </Tooltip>
-      <ModalForm openModal={openModal} setOpenModal={setOpenModal} />
+      <ModalForm
+        openModal={openModal}
+        setOpenModal={setOpenModal}
+        setShowSucess={setShowSucess}
+        getDataUsers={getDataUsers}
+        setUserToEdit={setUserToEdit}
+        userToEdit={userToEdit}
+        typeRolData={typeRolData}
+        typeGruopData={typeGruopData}
+      />
+
+      {showSuccess.success && (
+        <Alert
+          top="10%"
+          justifyself="center"
+          text={showSuccess.message as string}
+          type="success"
+          handleClose={hiddenSuccessMessage}
+        />
+      )}
     </>
   );
 }

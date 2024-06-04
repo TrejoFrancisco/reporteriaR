@@ -1,32 +1,32 @@
 import { Dashboard } from "@/app/dashboard/dashboards/interfaces";
-import { ReportFound } from "@/app/dashboard/reportes/[...reportData]/interfaces";
+import { ReportsFoundData } from "@/app/dashboard/reportes/[...reportData]/interfaces";
 import { Report } from "@/app/dashboard/reportes/interfaces"; 
 import { User } from "@/app/dashboard/users/interfaces";
 import { Dispatch, SetStateAction } from "react";
 
 export interface StyledCellProps {
-  color?: string;
-  fontWeight?: string;
-  fontSize?: string;
-  textalign?: string;
-  padding?: string;
-  bordertop?: string;
+  color?:        string;
+  fontWeight?:   string;
+  fontSize?:     string;
+  textalign?:    string;
+  padding?:      string;
+  bordertop?:    string;
   borderbottom?: string;
 }
 
 export interface StyledRowProps {
-  color?: string;
-  fontWeight?: string;
-  fontSize?: string;
-  textalign?: string;
-  padding?: string;
-  bordertop?: string;
-  borderbottom?: string;
-  borderleft?: string;
-  borderright?: string;
-  borderradius?: string;
+  color?:           string;
+  fontWeight?:      string;
+  fontSize?:        string;
+  textalign?:       string;
+  padding?:         string;
+  bordertop?:       string;
+  borderbottom?:    string;
+  borderleft?:      string;
+  borderright?:     string;
+  borderradius?:    string;
   hoverbackground?: string;
-  cursor?: string;
+  cursor?:          string;
 }
 
 export interface TableReportProps {
@@ -36,15 +36,17 @@ export interface TableReportProps {
 
 export interface TableDashboardProps {
   dataDashboards: Dashboard[];
-  handleRouter: (dashboardName: string) => void;
+  handleRouter:   (dashboardName: string) => void;
 
 }
 
 export interface TableReportDetailsProps{
-  filteredDataReport: ReportFound[]
+  filteredDataReport: ReportsFoundData[]
 }
 
 export interface TableUsersProps{
-  dataUsers: User[]
-  setOpenModal: Dispatch<SetStateAction<boolean>>
+  dataUsers:        User[]
+  setOpenModal:     Dispatch<SetStateAction<boolean>>
+  setUserToEdit:    Dispatch<SetStateAction<User | null>>
+  updateUserStatus: (event: React.ChangeEvent<HTMLInputElement>, idUser: number) => Promise<void>
 }

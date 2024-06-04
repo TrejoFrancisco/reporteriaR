@@ -1,8 +1,8 @@
 "use client";
-import { Ubuntu } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import { createTheme } from "@mui/material/styles";
 
-const ubuntu = Ubuntu({
+const soucer_sans = Source_Sans_3({
   weight: ["300", "400", "500", "700"],
   subsets: ["latin"],
   display: "swap",
@@ -10,7 +10,7 @@ const ubuntu = Ubuntu({
 
 const theme = createTheme({
   typography: {
-    fontFamily: ubuntu.style.fontFamily,
+    fontFamily: soucer_sans.style.fontFamily,
   },
 });
 

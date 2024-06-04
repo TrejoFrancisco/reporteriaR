@@ -5,6 +5,7 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import EditIcon from "@mui/icons-material/Edit";
 import Tooltip from "@mui/material/Tooltip";
+import IconButton from "@mui/material/IconButton";
 
 import {
   StyledTableCell,
@@ -50,7 +51,12 @@ const dataHeader = [
   },
 ];
 
-export const TableUsers = ({ dataUsers }: TableUsersProps) => {
+export const TableUsers = ({
+  dataUsers,
+  setUserToEdit,
+  setOpenModal,
+  updateUserStatus
+}: TableUsersProps) => {
   return (
     <StyledTableContainer>
       <Table
@@ -132,7 +138,7 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {user.FIIDROL}
+                  {user.FCNOMBREROL}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -141,7 +147,7 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {user.FIIDGRUPO}
+                  {user.FCNOMBREGRUPO}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -150,7 +156,11 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  <SwitchGeneral checked={user.FIACTIVO === 1 }/>
+                  <SwitchGeneral
+                    checked={user.FIACTIVO === 1}
+                    value={user.FIACTIVO}
+                    onChange={(e) => updateUserStatus(e, user.FIIDUSUARIO)}
+                  />
                 </StyledTableCell>
 
                 <StyledTableCell
@@ -161,7 +171,14 @@ export const TableUsers = ({ dataUsers }: TableUsersProps) => {
                   textalign="center"
                 >
                   <Tooltip title="Editar usuario" placement="top" arrow>
-                    <EditIcon />
+                    <IconButton
+                      onClick={() => {
+                        setUserToEdit(user);
+                        setOpenModal(true);
+                      }}
+                    >
+                      <EditIcon />
+                    </IconButton>
                   </Tooltip>
                 </StyledTableCell>
               </StyledTableRow>

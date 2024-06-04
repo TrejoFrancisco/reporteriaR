@@ -22,7 +22,7 @@ export default function DashboardCars() {
   const dataIVR = [
     { id: 1, text: "Total recibidas", value: "59,533" },
     { id: 2, text: "Transferidas a ACD", value: "50,130" },
-    { id: 3, text: "Transferidas a ACD", value: "50,130" },
+    { id: 3, text: "Atendidas en IVR", value: "50,130" },
     { id: 4, text: "Abandonadas en IVR", value: "2,860" },
     { id: 5, text: "% ILLA IVR", value: "83.32%" },
     { id: 6, text: "% ILLA Total", value: "90.42%" },
@@ -43,12 +43,12 @@ export default function DashboardCars() {
     { id: 2, title: "En cola", value: 120 },
     { id: 3, title: "Respondidos", value: 80 },
   ];
-const getAllInfoReport = () => {
-  console.log("Se obtiene reporte ");
-  
-}
-  useEffect(() => {
 
+  const getAllInfoReport = () => {
+    console.log("Se obtiene reporte ");
+  
+  }
+  useEffect(() => {
     getAllInfoReport();
     const interval = setInterval(getAllInfoReport, 300000); 
     return () => clearInterval(interval); 

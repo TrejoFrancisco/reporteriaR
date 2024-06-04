@@ -96,6 +96,7 @@ export type BoxProps = {
   alignitemsBp2?: string;
   placeitems?: string;
   minh?: string;
+  justifyself?: string;
 };
 
 export type FromProps = {
@@ -115,6 +116,9 @@ export type FromProps = {
   backgroundolor?: string;
   radius?: string;
   border?: string;
+  maxwidth?: string;
+  maxheight?: string;
+  flexwrap?: string;
 };
 export type FigureProps = {
   width?: string;
