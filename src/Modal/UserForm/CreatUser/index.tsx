@@ -16,14 +16,15 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import { ModalFormProps } from "../../interfaces";
 import {
   Box,
-  ButtonPrimary,
-  ButtonSeconady,
   Form,
   FormControlGeneral,
   LoadingPrimarySmall,
   Text,
   CheckboxGeneral,
 } from "@/src/styles";
+
+import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
+import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { DataFormCreatUser } from "../interfaces";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -32,6 +33,9 @@ import { encriptedString } from "@/src/utils/encripted";
 import axios from "axios";
 import { useSession } from "next-auth/react";
 import { User } from "@/app/dashboard/users/interfaces";
+import { InputText } from "@/src/Input/Text/InputText";
+import { InputSelect } from "@/src/Input/Select/InputSelect";
+import { InputPassword } from "@/src/Input/Password/InputPassword";
 
 export const ModalForm = ({
   openModal,
@@ -171,88 +175,34 @@ export const ModalForm = ({
           >
             Agrega un nuevo usuario
           </Text>
-
-          <FormControlGeneral
-            variant="outlined"
-            fullWidth
-            error={errors.Nombre?.message ? true : false}
-          >
-            <InputLabel htmlFor="outlined-adornment-name">Nombres</InputLabel>
-            <OutlinedInput
-              id="outlined-adornment-name"
-              type="text"
-              {...register("Nombre")}
-              endAdornment={
-                <InputAdornment position="end">
-                  <PortraitIcon />
-                </InputAdornment>
-              }
-              label="Nombres"
-            />
-            {errors.Nombre?.message && (
-              <FormHelperText id="component-error-text">
-                {errors.Nombre.message}
-              </FormHelperText>
-            )}
-          </FormControlGeneral>
+          <InputText
+            label="Nombres"
+            errorMessage={errors.Nombre?.message}
+            icon={<PortraitIcon />}
+            {...register("Nombre")}
+          />
 
           {!userToEdit && (
-            <FormControlGeneral
-              variant="outlined"
-              fullWidth
-              error={errors.Usuario?.message ? true : false}
-            >
-              <InputLabel htmlFor="outlined-adornment-user">Usuario</InputLabel>
-              <OutlinedInput
-                id="outlined-adornment-user"
-                type="text"
-                {...register("Usuario")}
-                endAdornment={
-                  <InputAdornment position="end">
-                    <AccountCircleIcon />
-                  </InputAdornment>
-                }
-                label="Usuario"
-              />
-              {errors.Usuario?.message && (
-                <FormHelperText id="component-error-text">
-                  {errors.Usuario.message}
-                </FormHelperText>
-              )}
-            </FormControlGeneral>
+            <InputText
+              label="Usuario"
+              errorMessage={errors.Usuario?.message}
+              icon={<AccountCircleIcon />}
+              {...register("Usuario")}
+            />
           )}
           <Controller
             control={control}
             name="Rol"
             render={({ field }) => (
-              <FormControlGeneral
-                sx={{ width: "48%" }}
-                error={errors.Rol?.message ? true : false}
-              >
-                <InputLabel id="demo-simple-select-error-label">
-                  Seleccione el rol
-                </InputLabel>
-                <Select
-                  labelId="demo-simple-select-error-label"
-                  id="demo-simple-select-error"
-                  label="Seleccione el rol"
-                  value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                  }}
-                  onBlur={field.onBlur}
-                  name={field.name}
-                >
-                  {typeRolData.map((rol) => (
-                    <MenuItem value={rol.FIIDROL} key={rol.FIIDROL}>
-                      {rol.FCNOMBREROL}
-                    </MenuItem>
-                  ))}
-                </Select>
-                {errors.Rol?.message && (
-                  <FormHelperText>{errors.Rol?.message}</FormHelperText>
-                )}
-              </FormControlGeneral>
+              <InputSelect
+                label="Seleccione el rol"
+                errorMessage={errors.Rol?.message}
+                {...field}
+                options={typeRolData.map((rol) => ({
+                  value: rol.FIIDROL,
+                  label: rol.FCNOMBREROL,
+                }))}
+              />
             )}
           />
 
@@ -260,35 +210,39 @@ export const ModalForm = ({
             control={control}
             name="Grupo"
             render={({ field }) => (
-              <FormControlGeneral
-                fullWidth
-                sx={{ width: "48%" }}
-                error={errors.Grupo?.message ? true : false}
-              >
-                <InputLabel id="demo-simple-select-error-label">
-                  Seleccione el grupo
-                </InputLabel>
-                <Select
-                  labelId="demo-simple-select-error-label"
-                  id="demo-simple-select-error"
-                  label="Seleccione el grupo"
-                  value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                  }}
-                  onBlur={field.onBlur}
-                  name={field.name}
-                >
-                  {typeGruopData.map((group) => (
-                    <MenuItem value={group.FIIDGRUPO} key={group.FIIDGRUPO}>
-                      {group.FCNOMBREGRUPO}
-                    </MenuItem>
-                  ))}
-                </Select>
-                {errors.Grupo?.message && (
-                  <FormHelperText>{errors.Grupo.message}</FormHelperText>
-                )}
-              </FormControlGeneral>
+              <InputSelect
+                label="Seleccione el grupo"
+                {...field}
+                errorMessage={errors.Grupo?.message}
+                options={typeGruopData.map((group) => ({
+                  value: group.FIIDGRUPO,
+                  label: group.FCNOMBREGRUPO,
+                }))}
+              />
+              // <FormControlGeneral
+              //   fullWidth
+              //   sx={{ width: "48%" }}
+              //   error={errors.Grupo?.message ? true : false}
+              // >
+              //   <InputLabel id="demo-simple-select-error-label">
+              //     Seleccione el grupo
+              //   </InputLabel>
+              //   <Select
+              //     labelId="demo-simple-select-error-label"
+              //     id="demo-simple-select-error"
+              //     label="Seleccione el grupo"
+              //     {...field}
+              //   >
+              //     {typeGruopData.map((group) => (
+              //       <MenuItem value={group.FIIDGRUPO} key={group.FIIDGRUPO}>
+              //         {group.FCNOMBREGRUPO}
+              //       </MenuItem>
+              //     ))}
+              //   </Select>
+              //   {errors.Grupo?.message && (
+              //     <FormHelperText>{errors.Grupo.message}</FormHelperText>
+              //   )}
+              // </FormControlGeneral>
             )}
           />
 
@@ -303,7 +257,16 @@ export const ModalForm = ({
             </Box>
           )}
 
-          <FormControlGeneral
+          <InputPassword
+            label="Contraseña"
+            toggleShowPassword={handleClickShowPassword}
+            showPassword={showPassword}
+            errorMessage={errors.Password?.message}
+            {...register("Password")}
+            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
+          />
+
+          {/* <FormControlGeneral
             variant="outlined"
             fullWidth
             error={errors.Password?.message ? true : false}
@@ -338,8 +301,16 @@ export const ModalForm = ({
                 {errors.Password.message}
               </FormHelperText>
             )}
-          </FormControlGeneral>
-          <FormControlGeneral
+          </FormControlGeneral> */}
+
+          <InputPassword
+            label="Confirmar contraseña"
+            error={errors.ConfirmPassword ? true : false}
+            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
+            {...register("ConfirmPassword")}
+            showPassword={showPassword}
+          />
+          {/* <FormControlGeneral
             variant="outlined"
             fullWidth
             error={errors.ConfirmPassword ? true : false}
@@ -372,22 +343,24 @@ export const ModalForm = ({
                 {errors.ConfirmPassword.message}
               </FormHelperText>
             )}
-          </FormControlGeneral>
+          </FormControlGeneral> */}
 
           <Box height="auto" width="100%" gap="1rem">
-            <ButtonSeconady
-              variant="outlined"
+            <ButtonSecondary
               onClick={() => {
                 setOpenModal(false);
                 reset();
                 setUserToEdit(null);
               }}
-            >
-              Cancelar
-            </ButtonSeconady>
-            <ButtonPrimary variant="contained" type="submit" disabled={loading}>
-              {loading ? <LoadingPrimarySmall /> : "Guardar usuario"}
-            </ButtonPrimary>
+              content="Cancelar"
+            />
+
+            <ButtonPrimary
+              type="submit"
+              disabled={loading}
+              text={loading ? <LoadingPrimarySmall /> : "Guardar usuario"}
+              width="150px"
+            />
           </Box>
         </Form>
       </Modal>
