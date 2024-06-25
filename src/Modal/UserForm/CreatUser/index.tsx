@@ -1,23 +1,13 @@
 import React, { useEffect, useState } from "react";
 import Modal from "@mui/material/Modal";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-import IconButton from "@mui/material/IconButton";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import PortraitIcon from "@mui/icons-material/Portrait";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import FormHelperText from "@mui/material/FormHelperText";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
 import { ModalFormProps } from "../../interfaces";
 import {
   Box,
   Form,
-  FormControlGeneral,
   LoadingPrimarySmall,
   Text,
   CheckboxGeneral,
@@ -105,7 +95,8 @@ export const ModalForm = ({
             "Content-Type": "application/x-www-form-urlencoded",
             Authorization: `Bearer ${session?.user.access_token}`,
           },
-        }
+        },
+    
       );
       setLoading(false);
       setShowSucess({
@@ -219,30 +210,6 @@ export const ModalForm = ({
                   label: group.FCNOMBREGRUPO,
                 }))}
               />
-              // <FormControlGeneral
-              //   fullWidth
-              //   sx={{ width: "48%" }}
-              //   error={errors.Grupo?.message ? true : false}
-              // >
-              //   <InputLabel id="demo-simple-select-error-label">
-              //     Seleccione el grupo
-              //   </InputLabel>
-              //   <Select
-              //     labelId="demo-simple-select-error-label"
-              //     id="demo-simple-select-error"
-              //     label="Seleccione el grupo"
-              //     {...field}
-              //   >
-              //     {typeGruopData.map((group) => (
-              //       <MenuItem value={group.FIIDGRUPO} key={group.FIIDGRUPO}>
-              //         {group.FCNOMBREGRUPO}
-              //       </MenuItem>
-              //     ))}
-              //   </Select>
-              //   {errors.Grupo?.message && (
-              //     <FormHelperText>{errors.Grupo.message}</FormHelperText>
-              //   )}
-              // </FormControlGeneral>
             )}
           />
 
@@ -266,43 +233,6 @@ export const ModalForm = ({
             disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
           />
 
-          {/* <FormControlGeneral
-            variant="outlined"
-            fullWidth
-            error={errors.Password?.message ? true : false}
-            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
-          >
-            <InputLabel htmlFor="outlined-adornment-password">
-              Contraseña
-            </InputLabel>
-            <OutlinedInput
-              id="outlined-adornment-password"
-              type={showPassword ? "text" : "password"}
-              {...register("Password")}
-              endAdornment={
-                <InputAdornment position="start">
-                  <IconButton
-                    aria-label="toggle password visibility"
-                    onClick={handleClickShowPassword}
-                    disabled={
-                      !watch("isChangePassword") && (userToEdit ? true : false)
-                    }
-                    edge="end"
-                  >
-                    {!showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              }
-              label="Contraseña"
-            />
-
-            {errors.Password?.message && (
-              <FormHelperText id="component-error-text">
-                {errors.Password.message}
-              </FormHelperText>
-            )}
-          </FormControlGeneral> */}
-
           <InputPassword
             label="Confirmar contraseña"
             error={errors.ConfirmPassword ? true : false}
@@ -310,40 +240,6 @@ export const ModalForm = ({
             {...register("ConfirmPassword")}
             showPassword={showPassword}
           />
-          {/* <FormControlGeneral
-            variant="outlined"
-            fullWidth
-            error={errors.ConfirmPassword ? true : false}
-            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
-          >
-            <InputLabel htmlFor="outlined-adornment-confirmpassword">
-              Confirmar contraseña
-            </InputLabel>
-            <OutlinedInput
-              id="outlined-adornment-confirmpassword"
-              {...register("ConfirmPassword")}
-              type={showPassword ? "text" : "password"}
-              endAdornment={
-                <InputAdornment position="start">
-                  <IconButton
-                    aria-label="toggle password visibility"
-                    disabled={
-                      !watch("isChangePassword") && (userToEdit ? true : false)
-                    }
-                    edge="end"
-                  >
-                    {!showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              }
-              label="Confirmar contraseña"
-            />
-            {errors.ConfirmPassword?.message && (
-              <FormHelperText id="component-error-text">
-                {errors.ConfirmPassword.message}
-              </FormHelperText>
-            )}
-          </FormControlGeneral> */}
 
           <Box height="auto" width="100%" gap="1rem">
             <ButtonSecondary

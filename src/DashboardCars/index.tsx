@@ -17,7 +17,7 @@ import Image from "next/image";
 import logoCfe from "@/src/images/logoCFE.png";
 
 export default function DashboardCars() {
-  const [protocol, setProtocol] = useState("Normal");
+  const [protocol, setProtocol] = useState("Contingencia");
 
   const dataIVR = [
     { id: 1, text: "Total recibidas", value: "59,533" },
