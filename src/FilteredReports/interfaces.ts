@@ -1,5 +1,5 @@
-import { ReportFound } from "@/app/dashboard/reportes/[...reportData]/interfaces";
+import { ReportsFoundData } from "@/app/dashboard/reportes/[...reportData]/interfaces";
 
 export interface PropsCardReports {
-    filteredDataReport: ReportFound[]
+    filteredDataReport: ReportsFoundData[]
 }
