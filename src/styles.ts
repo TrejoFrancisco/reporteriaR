@@ -338,7 +338,7 @@ export const FormControlGeneral = styled(FormControl)({
       pointerEvents: "auto",
       "&:hover fieldset": {
         cursor: "not-allowed",
-        borderColor: "rgba(118, 118, 118, 0.5)"
+        borderColor: "rgba(118, 118, 118, 0.5)",
       },
     },
   },
@@ -653,14 +653,30 @@ export const PaginiationGeneral = styled(Pagination)({
 });
 
 export const SwitchGeneral = styled(Switch)({
+  padding: 0,
+  height: 24,
+  width: 44,
+  borderRadius: 50,
+  "& .MuiSwitch-track": {
+    backgroundColor: "rgb(200, 202, 203)",
+  },
   "& .MuiSwitch-switchBase.Mui-checked": {
     color: "rgb(91, 160, 195)",
     "&:hover": {
       backgroundColor: "rgb(91, 160, 195, 0.2)",
     },
   },
+  "& .MuiSwitch-thumb": {
+    width: 18,
+    height: 18,
+    backgroundColor: "#fff"
+  },
+  "& .MuiSwitch-switchBase": {
+    padding: 3,
+  },
   "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
     backgroundColor: "rgb(91, 160, 195, 0.8)",
+    opacity: 1
   },
 });
 

@@ -9,11 +9,12 @@ export const InputSelect = ({
   errorMessage,
   label,
   options,
+  width,
   ...rest
 }: InputSelectProps) => {
   return (
     <FormControlGeneral
-      sx={{ width: "48%" }}
+      sx={{ width: width }}
       error={errorMessage ? true : false}
     >
       <InputLabel id="demo-simple-select-error-label">{label}</InputLabel>

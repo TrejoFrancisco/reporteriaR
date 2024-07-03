@@ -10,6 +10,7 @@ export const ButtonPrimary = ({ text, width, ...rest }: ButtonBaseProps) => {
       sx={{
         width: width,
         alignItems: "center",
+        gap: "8px",
         backgroundColor: "#2b4b8c",
         "&:hover": {
           backgroundColor: "#1b2f6b",

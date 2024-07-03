@@ -4,9 +4,10 @@ import { ButtonBaseProps } from "../interfaces";
 
 export const ButtonSecondary = ({
   width,
-  content,
+  text,
   onClick,
   disabled,
+  maxWidth,
   type,
 }: ButtonBaseProps) => {
   return (
@@ -19,10 +20,11 @@ export const ButtonSecondary = ({
         width: width,
         color: "#5BA0C3",
         borderColor: "#5BA0C3",
-        
+        maxWidth: maxWidth,
+        gap: "8px"
       }}
     >
-      {content}
+      {text}
     </Button>
   );
 };

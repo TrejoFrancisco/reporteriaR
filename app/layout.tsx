@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ubuntu, Sofia_Sans, Source_Sans_3} from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
 import SessionProvider from "../src/providers/providers";
@@ -7,7 +7,10 @@ import { getServerSession } from "next-auth";
 import theme from "@/src/theme";
 import { ThemeProvider } from "@mui/material/styles";
 
-const soucer_sans = Source_Sans_3({ subsets: ["latin"], weight: ["300", "400", "500"] });
+const soucer_sans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
 
 export const metadata: Metadata = {
   title: "Orion",

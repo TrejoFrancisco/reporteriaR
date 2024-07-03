@@ -10,6 +10,8 @@ export interface InputTextProps extends OutlinedInputProps{
   icon?:         ReactNode;
   showPassword?: boolean;
   toggleShowPassword?: () => void;
+  width?:        string;
+  maxWidth?:     string;
 };
 
 interface Option {
@@ -21,4 +23,5 @@ export interface InputSelectProps extends BaseSelectProps{
   label?:        string;
   errorMessage?: string;
   options?:      Option[];
+  width?:        string;
 }
