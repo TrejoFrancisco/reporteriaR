@@ -1,3 +1,3 @@
 export interface PropsDeleteIcon{
-    onClickDelete: () => void;
+    onClickDelete?: () => void;
 }

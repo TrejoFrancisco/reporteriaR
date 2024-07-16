@@ -5,21 +5,24 @@ import {
   TextDropDown,
   TextNewMessage,
   TitleSeccion,
-} from "../styles";
+} from "../../styles";
 
 import { DropDownMenu } from "@/src/DropDownMenu";
-import { itemSelected } from "../interfaces";
+import { itemSelected } from "../../interfaces";
 import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ImportExportIcon from "@mui/icons-material/ImportExport";
 import { ContainerGrid } from "./ContainerGrid";
 import { PaginiationGeneral } from "@/src/styles";
-import { ModalAddLada } from "../Modal/AddLada";
+import { ModalAddLada } from "../../Modal/AddLada";
+import { LadasTable } from "./LadasTable";
+import { ModalConfirmDelete } from "../../Modal/ConfirmDelete";
 
 export const SectionLadas = () => {
   const [itemSelected, setItemSelected] = useState<itemSelected | null>(null);
   const [openModal, setOpenaModal] = useState(false);
+  const [openModalConfirm, setOpenModalConfirm] = useState(false);
 
   const dataListLadas = [
     {
@@ -36,10 +39,12 @@ export const SectionLadas = () => {
     },
   ];
 
+  const deleteLada = () => {};
+
   return (
     <>
       <HeaderSection>
-        <TitleSeccion width="55%">Ladas</TitleSeccion>
+        <TitleSeccion width="60%" widthBp2="65%">Ladas</TitleSeccion>
         <DropDownMenu
           text={
             <>
@@ -70,17 +75,30 @@ export const SectionLadas = () => {
               <TextNewMessage>Agregar nueva lada</TextNewMessage>
             </>
           }
-            onClick={() => setOpenaModal(true)}
+          onClick={() => setOpenaModal(true)}
         />
       </HeaderSection>
       <SectionMessages>
-        <ContainerGrid DataListLadas={dataListLadas} />
+        <ContainerGrid
+          DataListLadas={dataListLadas}
+          setOpenModalConfirm={setOpenModalConfirm}
+        />
+        <LadasTable
+          DataListLadas={dataListLadas}
+          setOpenModalConfirm={setOpenModalConfirm}
+        />
         <PaginiationGeneral
           count={10}
           // onChange={handleChange}
         />
       </SectionMessages>
       <ModalAddLada openModal={openModal} setOpenaModal={setOpenaModal} />
+      <ModalConfirmDelete
+        openModal={openModalConfirm}
+        setOpenaModal={setOpenModalConfirm}
+        onClickConfirm={deleteLada}
+        text="¿Desea eliminar la lada?"
+      />
     </>
   );
 };

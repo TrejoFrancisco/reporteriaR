@@ -33,6 +33,9 @@ export const ContainerAutomation = styled.div`
 export const TitleSeccion = styled.h2<PropsTitleSeccion>`
   width: ${(props) => props.width};
   margin: 24px 0 0 0;
+  ${mq[1]}{
+    width: ${(props) => props.widthBp2};
+  }
 `;
 
 export const ContainerCardsProtocolos = styled.div`
@@ -90,6 +93,20 @@ export const ContainerFlow = styled.div`
   flex-direction: column;
 `;
 
+export const ContainerLogs = styled.div`
+    width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-radius: 6px;
+  box-shadow: rgba(114, 117, 120, 0.14) 0px 9px 16px,
+    rgba(179, 181, 183, 0.38) 0px 2px 2px;
+  background-color: #fff;
+  padding: 24px;
+  gap: 1.5rem;
+`;
+
 export const FlowContainer = styled.div<PropsFlowContainer>`
   width: 100%;
   height: auto;
@@ -127,6 +144,14 @@ export const SectionMessages = styled.div`
   background-color: #fff;
   padding: 24px;
   gap: 1.5rem;
+  .MuiTableContainer-root {
+    display: none;
+  }
+  ${mq[2]} {
+    .MuiTableContainer-root {
+      display: flex;
+    }
+  }
 `;
 
 export const FormMessage = styled.div`
@@ -194,6 +219,9 @@ export const ContainerCardsMessages = styled.div`
   justify-content: space-evenly;
   flex-wrap: wrap;
   row-gap: 20px;
+  ${mq[2]} {
+    display: none;
+  }
 `;
 
 export const CardMessage = styled.div<PropsMessageCard>`
@@ -228,4 +256,72 @@ export const TitleConfirmMessage = styled.span`
   width: 100%;
   font-weight: 600;
   text-align: center;
+`;
+
+export const TitleIVRAutomation = styled.span`
+  width: 100%;
+  color: rgb(175, 177, 178);
+  font-size: 1.25rem;
+  padding: 20px;
+  border-bottom: 1px solid rgb(231, 232, 232);
+`;
+
+export const FormIVRAutomation = styled.div`
+  display: flex;
+  padding: 0px 20px 20px 0;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-evenly;
+  row-gap: 1rem;
+`;
+
+export const ContainerInput = styled.div`
+  height: 70px;
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+`;
+
+export const LabelInput = styled.span`
+  width: 100%;
+  font-size: 0.925rem;
+`;
+
+export const ContainerMainIVR = styled.div`
+  width: 100%;
+  display: grid;
+`;
+
+export const ContainerSection = styled.div`
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  height: auto;
+  ${mq[2]} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+export const ButtonEdit = styled.button`
+  height: 40px;
+  width: 80px;
+  border: none;
+  color: #1b2f6b;
+  cursor: pointer;
+  background-color: transparent;
+  font-weight: 600;
+  align-self: end;
+  margin-top: 10px;
+  margin-right: 10px;
+`;
+
+export const ContainerValue = styled.div`
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
 `;

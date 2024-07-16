@@ -5,7 +5,7 @@ import {
   TextDropDown,
   TextNewMessage,
   TitleSeccion,
-} from "../styles";
+} from "../../styles";
 
 import { DropDownMenu } from "@/src/DropDownMenu";
 import { itemSelected } from "./interfaces";
@@ -13,10 +13,11 @@ import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ImportExportIcon from "@mui/icons-material/ImportExport";
-import { ModalCreateMessage } from "../Modal/CreateMessage";
+import { ModalCreateMessage } from "../../Modal/CreateMessage";
 import { ContainerGrid } from "./ContainerGrid";
 import { PaginiationGeneral } from "@/src/styles";
-import { ModalConfirmDelete } from "../Modal/ConfirmDelete";
+import { ModalConfirmDelete } from "../../Modal/ConfirmDelete";
+import MessageHistoryTable from "./MessageHistoryTable";
 export const SectionMessageHistory = () => {
   const [itemSelected, setItemSelected] = useState<itemSelected | null>(null);
   const [openModal, setOpenaModal] = useState(false);
@@ -97,7 +98,7 @@ export const SectionMessageHistory = () => {
       status: "Inactivo",
     },
     {
-      id: 9,
+      id: 10,
       usuario: "jsanchez",
       fecha: "2023-07-31 17:57:53.527",
       text: "Afectaciones en el suministro en el estado de baja california",
@@ -105,7 +106,7 @@ export const SectionMessageHistory = () => {
       status: "Inactivo",
     },
     {
-      id: 10,
+      id: 11,
       usuario: "jsanchez",
       fecha: "2023-07-23 13:16:08.293",
       text: "Afectaciones al suministro en el estado de sinaloa y jalisco",
@@ -118,7 +119,7 @@ export const SectionMessageHistory = () => {
   return (
     <>
       <HeaderSection>
-        <TitleSeccion width="55%">Historico de mensajes</TitleSeccion>
+        <TitleSeccion width="60%" widthBp2="65%">Historico de mensajes</TitleSeccion>
         <DropDownMenu
           text={
             <>
@@ -157,6 +158,7 @@ export const SectionMessageHistory = () => {
           dataListMessage={dataListMessage}
           setOpenModalConfirm={setOpenModalConfirm}
         />
+        <MessageHistoryTable dataListMessage={dataListMessage} setOpenModalConfirm={setOpenModalConfirm}/>
         <PaginiationGeneral
           count={10}
           // onChange={handleChange}

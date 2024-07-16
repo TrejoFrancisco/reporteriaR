@@ -7,4 +7,5 @@
 
   export interface PropsContainerGrid {
     DataListLadas : InfoLada[]
+    setOpenModalConfirm: React.Dispatch<React.SetStateAction<boolean>>
   }

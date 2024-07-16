@@ -1,5 +1,5 @@
 import React from "react";
-import { ContainerFlow, FlowContainer, Label, TitleSeccion, TitlesContainer } from "../styles";
+import { ContainerFlow, FlowContainer, Label, TitleSeccion, TitlesContainer } from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionAlternatingFlow = () => {

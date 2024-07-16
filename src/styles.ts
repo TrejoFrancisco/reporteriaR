@@ -9,6 +9,7 @@ import Pagination from "@mui/material/Pagination";
 import Switch from "@mui/material/Switch";
 import Checkbox from "@mui/material/Checkbox";
 
+
 import {
   BoxProps,
   ContainerProps,
@@ -695,3 +696,9 @@ export const CheckboxGeneral = styled(Checkbox)({
     color: "rgb(91, 160, 195)",
   },
 });
+
+interface StyledTabsProps {
+  children?: React.ReactNode;
+  value: number;
+  onChange: (event: React.SyntheticEvent, newValue: number) => void;
+}

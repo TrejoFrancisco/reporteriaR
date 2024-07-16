@@ -7,14 +7,15 @@ import FormHelperText from "@mui/material/FormHelperText";
 import { InputTextProps } from "../interfaces";
 
 export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
-  ({ errorMessage, label, icon, width, maxWidth, ...rest}, ref) => {
+  ({ errorMessage, label, icon, width, maxWidth, height, ...rest}, ref) => {
     return (
       <FormControlGeneral
         variant="outlined"
         error={errorMessage ? true : false}
         sx={{
           width: width ?? "100%",
-          maxWidth: maxWidth
+          maxWidth: maxWidth,
+         
         }}
       >
         <InputLabel htmlFor="outlined-adornment-name">{label}</InputLabel>
@@ -27,6 +28,9 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
           endAdornment={
             icon && <InputAdornment position="end">{icon}</InputAdornment>
           }
+          sx={{
+            height: height
+          }}
         />
         {errorMessage && (
           <FormHelperText id="component-error-text">

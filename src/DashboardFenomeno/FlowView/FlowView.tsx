@@ -1,5 +1,5 @@
 import React from "react";
-import { SectionMessages, ContainerAutomation, TitleSeccion } from "./styles";
+import { SectionMessages, ContainerAutomation, TitleSeccion } from "../styles";
 import { SectionProtocolos } from "./SectionProtocolos";
 import { SectionAlternatingFlow } from "./SectionAlternatingFlow";
 import { SectionActiveQ01 } from "./SectionActiveQ01";
@@ -8,7 +8,7 @@ import { SectionRequestTracking } from "./SectionRequestTracking";
 import { SectionMessageHistory } from "./SectionMessageHistory";
 import { SectionLadas } from "./SectionLadas";
 
-export const AutomationView = () => {
+export const FlowView = () => {
   return (
     <ContainerAutomation>
       <SectionProtocolos />

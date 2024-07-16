@@ -1,6 +1,5 @@
 export const OptionsView = [
-  { value: 1, label: "Flujos" },
-  { value: 2, label: "Automatización" },
-  { value: 3, label: "Usuarios" },
-  { value: 4, label: "Logs" },
+  { value: 0, label: "Flujos" },
+  { value: 1, label: "Automatización" },
+  { value: 2, label: "Logs" },
 ];

@@ -5,10 +5,10 @@ import {
   ContainerMessage,
   DateMessageText,
   TitleCardProtocolo,
-} from "../styles";
+} from "../../styles";
 import { PropsContainerGrid } from "./interfaces";
 import { SwitchGeneral } from "@/src/styles";
-import { DeleteIcon } from "../DeleteIcon";
+import { DeleteIcon } from "../../DeleteIcon";
 
 export const ContainerGrid = ({ dataListMessage, setOpenModalConfirm }: PropsContainerGrid) => {
 

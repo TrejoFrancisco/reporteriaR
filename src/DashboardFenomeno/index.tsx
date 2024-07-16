@@ -1,29 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-import Grow from "@mui/material/Grow";
-import axios from "axios";
-import SearchIcon from "@mui/icons-material/Search";
+import {  useState } from "react";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
-import Fab from "@mui/material/Fab";
-import AddIcon from "@mui/icons-material/Add";
-import Tooltip from "@mui/material/Tooltip";
-
-import { Container, Box, Text, FormControlGeneral } from "@/src/styles";
+import { Box, Text } from "@/src/styles";
 import { InputSelect } from "../Input/Select/InputSelect";
 import { OptionsView } from "./constans";
 import { ContainerMain } from "./styles";
-import { AutomationView } from "./AutomationView";
+import { FlowView } from "./FlowView/FlowView";
+import { SelectChangeEvent } from "@mui/material/Select";
+import { AutomationView } from "./AutomationView/AutomationView";
+import { LogsView } from "./LogsView/LogsView";
+import { TabsGeneral } from "../Tabs";
 
 export const DashboardFenomeno = () => {
+  const [numberView, setNumberView] = useState<number>(0);
+
+  const OptionView = () => {
+    switch (numberView) {
+      case 0:
+        return <FlowView />;
+      case 1:
+        return <AutomationView />;
+      case 2:
+        return <LogsView />;
+      default:
+        return <FlowView />;
+    }
+  };
+
+  const handleChange = (event: SelectChangeEvent<unknown>) => {
+    setNumberView(event.target.value as number);
+  };
+
+  const handleChangeTabs = (event: React.SyntheticEvent, newValue: number) => {
+    setNumberView(newValue);
+  };
+
   return (
-    <ContainerMain
-    >
+    <ContainerMain>
       <Box
         height="auto"
         justify="center"
@@ -64,15 +78,28 @@ export const DashboardFenomeno = () => {
         </Box>
       </Box>
 
-      <Box
-        height="auto"
-        padding="0px 20px"
-        width="100%"
-      >
-        <InputSelect width="60%" options={OptionsView}/>
+      <Box height="auto" padding="0px 20px" width="100%" justify="center">
+        <InputSelect
+          width="60%"
+          options={OptionsView}
+          onChange={handleChange}
+          value={numberView}
+          sx={{
+            display: { xs: "flex", md: "none" },
+          }}
+        />
+        <TabsGeneral
+          value={numberView}
+          onChange={handleChangeTabs}
+          tabsOptions={OptionsView}
+          sx={{
+            display: { xs: "none", md: "flex" },
+          }}
+          centered
+        />
       </Box>
 
-      <AutomationView />
+      <OptionView />
       {/* <Container
       display="grid"
       columns="repeat(auto-fit, minmax(230px, 320px))"

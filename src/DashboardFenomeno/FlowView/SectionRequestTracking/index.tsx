@@ -5,7 +5,7 @@ import {
   Label,
   TitleSeccion,
   TitlesContainer,
-} from "../styles";
+} from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionRequestTracking = () => {

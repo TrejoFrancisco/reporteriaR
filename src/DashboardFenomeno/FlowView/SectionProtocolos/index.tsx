@@ -6,7 +6,7 @@ import {
   IDContainter,
   TitleCardProtocolo,
   TitleSeccion,
-} from "../styles";
+} from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionProtocolos = () => {

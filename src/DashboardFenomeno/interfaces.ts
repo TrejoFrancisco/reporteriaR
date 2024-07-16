@@ -22,6 +22,7 @@ export interface PropsFlowContainer {
 
 export interface PropsTitleSeccion {
   width?: string;
+  widthBp2?: string;
 }
 
 export interface PropsModal{

@@ -199,14 +199,23 @@ export type SeparatorSpanProps = {
   marginBottom?: string;
 };
 
-
 export type ButtonProps = {
   width?: string;
   height?: string;
   maxwidth?: string;
   maxheight?: string;
-}
+};
 
 export type CircleSpanProps = {
   scale?: string;
+};
+
+export interface StyledTabsProps {
+  children?: React.ReactNode;
+  value: number;
+  onChange: (event: React.SyntheticEvent, newValue: number) => void;
+}
+
+export interface StyledTabProps {
+  label: string;
 }
