@@ -62,7 +62,7 @@ export default function LoginAdmin() {
     }
     
     setLoading(false);
-    router.push("/dashboard");
+    router.push("reporteria");
   };
 
   return (

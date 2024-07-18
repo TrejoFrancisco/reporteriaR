@@ -177,7 +177,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                   </Box>
                 ) : (
                   <LinkGeneral
-                    href={`/dashboard${item.RUTA}`}
+                    href={`/reporteria${item.RUTA}`}
                     onClick={() => {
                       setOpenSideBar(false);
                     }}
@@ -189,18 +189,18 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                     padding="8px 16px"
                     columns="10% 65% 10%"
                     color={
-                      pathname === `/dashboard${item.RUTA}`
+                      pathname === `/reporteria${item.RUTA}`
                         ? "rgb(245, 245, 246)"
                         : "#fff"
                     }
                     fontWeight="500"
                     border={
-                      pathname === `/dashboard${item.RUTA}`
+                      pathname === `/reporteria${item.RUTA}`
                         ? "1px solid rgba(114, 117, 120, 0.336)"
                         : "1px solid transparent"
                     }
                     backgroundolor={
-                      pathname === `/dashboard${item.RUTA}`
+                      pathname === `/reporteria${item.RUTA}`
                         ? "rgba(179, 181, 183, 0.153)"
                         : ""
                     }
@@ -224,7 +224,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                 {item.Submenu.map((subItem) => (
                   <LinkGeneral
                     key={subItem.IDMENU}
-                    href={`/dashboard${subItem.RUTA}`}
+                    href={`reporteria${subItem.RUTA}`}
                     onClick={() => setOpenSideBar(false)}
                     display="grid"
                     height="48px"
@@ -235,18 +235,18 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                     padding="8px 16px"
                     width="100%"
                     color={
-                      pathname === `/dashboard${subItem.RUTA}`
+                      pathname === `/reporteria${subItem.RUTA}`
                         ? "rgb(245, 245, 246)"
                         : "#fff"
                     }
                     fontWeight="500"
                     border={
-                      pathname === `/dashboard${subItem.RUTA}`
+                      pathname === `/reporteria${subItem.RUTA}`
                         ? "1px solid rgba(114, 117, 120, 0.336)"
                         : "1px solid transparent"
                     }
                     backgroundolor={
-                      pathname === `/dashboard${subItem.RUTA}`
+                      pathname === `/reporteria${subItem.RUTA}`
                         ? "rgba(179, 181, 183, 0.153)"
                         : ""
                     }
@@ -256,7 +256,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                   >
                     <CircleSpan
                       scale={
-                        pathname === `/dashboard${subItem.RUTA}` ? "1" : "0"
+                        pathname === `reporteria${subItem.RUTA}` ? "1" : "0"
                       }
                     />
                     {subItem.NOMBREMENU}

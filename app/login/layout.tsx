@@ -16,7 +16,7 @@ export default function LoginLoyout({
 
   // useEffect(() => {
   //   if (session) {
-  //     router.push("/dashboard");
+  //     router.push("reporteria");
   //   }
   // }, [router, session]);
 

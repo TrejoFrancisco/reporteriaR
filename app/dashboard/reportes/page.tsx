@@ -50,7 +50,7 @@ export default function Reports() {
     }
   };
   const handleRouter = (reportName: string, id: number) => {
-    router.push(`/dashboard/reportes/${reportName}/${id}`);
+    router.push(`/reporteria/reportes/${reportName}/${id}`);
   };
 
   useEffect(() => {

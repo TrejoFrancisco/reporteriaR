@@ -50,7 +50,7 @@ export default function Dasboards() {
   };
 
   const handleRouter = (dashboardName: string) => {
-    router.push(`/dashboard/dashboards/${dashboardName}`);
+    router.push(`/reporteria/dashboards/${dashboardName}`);
   };
   useEffect(() => {
     if (session?.user.access_token) getDataDashboard(session.user.access_token);
@@ -141,7 +141,7 @@ export default function Dasboards() {
               {...{ timeout: index * 400 }}
             >
               <LinkGeneral
-                href={`/dashboard/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
+                href={`/reporteria/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
                 target="_blank"
               >
                 <Box
