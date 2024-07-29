@@ -40,6 +40,10 @@ export default function Reports() {
             "Content-Type": "application/x-www-form-urlencoded",
             Authorization: `Bearer ${token}`,
           },
+          params: {
+            PageNumber: 1,
+            RowsPerPage: 10,
+          },
         }
       );
       setDataReport(response.data.data.Reportes);

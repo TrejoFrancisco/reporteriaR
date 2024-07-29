@@ -1,40 +1,23 @@
 import React, { useEffect } from "react";
 import { AlertProps } from "./types";
-import { AlertDialog } from "../styles";
+import Alert from "@mui/material/Alert";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CircularProgress from "@mui/material/CircularProgress";
 
-export const Alert = ({ text, type, handleClose, ...styles }: AlertProps) => {
-  const styleTypeAlert = () => {
-    switch (type) {
-      case "error":
-        return {
-          backgroundolor: "rgb(80, 4, 4)",
-          color: "rgb(244, 199, 199)",
-        };
-      case "warning":
-        return {
-          backgroundolor: "rgb(81, 51, 4)",
-          color: "rgb(255, 226, 183)",
-        };
-      case "information":
-        return {
-          backgroundolor: "rgb(8, 57, 77)",
-          color: "rgb(184, 231, 251)",
-        };
-      case "success":
-        return {
-          backgroundolor: "rgb(8, 73, 18)",
-          color: "rgb(204, 232, 205)",
-        };
-      default:
-        break;
-    }
-  };
+import Snackbar, { SnackbarOrigin } from "@mui/material/Snackbar";
 
+export const AlertDialog = ({
+  text,
+  type,
+  handleClose,
+  loading,
+  ...styles
+}: AlertProps) => {
   const typeIcon = () => {
     switch (type) {
       case "error":
@@ -44,28 +27,38 @@ export const Alert = ({ text, type, handleClose, ...styles }: AlertProps) => {
       case "information":
         return <InfoOutlinedIcon color="info" />;
       case "success":
-        return <TaskAltOutlinedIcon color="success" />;
+        return <CheckCircleIcon color="success" />;
       default:
         break;
     }
   };
 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      handleClose(false);
-    }, 4000);
-    return () => clearTimeout(timeoutId);
-  }, []);
-
   return (
-    <AlertDialog {...styles} {...styleTypeAlert()}>
-      {typeIcon()} {text}
-      <CloseOutlinedIcon
-        onClick={() => {handleClose(false)}}
-        style={{
-          cursor: "pointer",
+    <Snackbar
+      open={loading}
+      autoHideDuration={3000}
+      anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      sx={{
+        backgroundColor: "rgb(255, 255, 255, 0.9)",
+        boxShadow:
+          "rgb(179, 181, 183, 0.2) 0px 2px 3px, rgb(179, 181, 183, 0.21) 0px 2px 5px, rgb(179, 181, 183, 0.22) 0px 5px 10px, rgb(179, 181, 183, 0.23) 0px 10px 20px, rgb(179, 181, 183, 0.24) 0px 18px 36px",
+        borderRadius: "8px",
+      }}
+      onClose={handleClose}
+    >
+      <Alert
+        sx={{
+          width: "100%",
+          backgroundColor: "transparent",
+          color: "rgb(97, 98, 98)",
+          fontSize: "1rem",
+          fontWeight: 500,
+          alignItems: "center",
         }}
-      />
-    </AlertDialog>
+        icon={<CircularProgress color="success" size={20} />}
+      >
+        This is a success Alert inside a Snackbar!
+      </Alert>
+    </Snackbar>
   );
 };

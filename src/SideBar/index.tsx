@@ -17,6 +17,7 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import { SideBarProps, Menu, Submenu } from "@/src/SideBar/types";
 import { useSession } from "next-auth/react";
 import { IconsSideBar } from "../utils/icons";
+import { getAllMenu } from "../services/api/menu";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const pathname = usePathname();
@@ -25,25 +26,13 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const [loading, setLoading] = useState(false);
   const [listSelectedMenusId, setListSelectedMenusId] = useState<number[]>([]);
 
-  const getDataMenu = async (token: string) => {
+  const getDataSideBarMenu = async () => {
     setLoading(true);
-    try {
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetMenus`,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-      setDataMenu(response.data.data.Menus);
-
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      return null;
+    const response = await getAllMenu(session?.user.access_token as string);
+    if (response) {
+      setDataMenu(response);
     }
+    setLoading(false);
   };
 
   const selectId = (id: number) => {
@@ -60,7 +49,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   };
 
   useEffect(() => {
-    if (session?.user.access_token) getDataMenu(session.user.access_token);
+    if (session?.user.access_token) getDataSideBarMenu();
   }, [session?.user.access_token]);
 
   return (
@@ -130,7 +119,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
               <Grow
                 key={item.IDMENU}
                 in={true}
-                style={{ transformOrigin: "0 0 0", maxWidth: "280px"}}
+                style={{ transformOrigin: "0 0 0", maxWidth: "280px" }}
                 {...{ timeout: index * 400 }}
               >
                 {item.Submenu.length > 0 ? (
@@ -218,7 +207,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                 style={{
                   width: "100%",
                   minHeight: "auto",
-                  maxWidth: "280px"
+                  maxWidth: "280px",
                 }}
               >
                 {item.Submenu.map((subItem) => (

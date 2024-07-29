@@ -1,16 +1,16 @@
-"use client";
+// "use client";
 
-import { Header } from "@/src/Header";
-import { SideBarMenu } from "@/src/SideBar";
+// import { Header } from "@/src/Header";
+// import { SideBarMenu } from "@/src/SideBar";
 import { Container } from "@/src/styles";
-import { useState } from "react";
+// import { useState } from "react";
 
 export default function HomeLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [openSideBar, setOpenSideBar] = useState(false);
+  // const [openSideBar, setOpenSideBar] = useState(false);
 
   return (
     <Container
@@ -19,9 +19,10 @@ export default function HomeLayout({
       columns="1fr"
       gridColumnsBp1="300px 1fr"
     >
-      <Header openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
-      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
+      {/* <Header openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
+      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} /> */}
       {children}
+      5
     </Container>
   );
 }

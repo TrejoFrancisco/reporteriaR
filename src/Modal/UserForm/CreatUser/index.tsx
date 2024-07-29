@@ -78,7 +78,7 @@ export const ModalForm = ({
       setLoading(false);
       setShowSucess({ success: true, message: "Usuario creado correctamente" });
       setOpenModal(false);
-      if (session?.user.access_token) getDataUsers(session.user.access_token);
+      getDataUsers();
       reset();
     } catch (error) {
       setLoading(false);
@@ -95,8 +95,7 @@ export const ModalForm = ({
             "Content-Type": "application/x-www-form-urlencoded",
             Authorization: `Bearer ${session?.user.access_token}`,
           },
-        },
-    
+        }
       );
       setLoading(false);
       setShowSucess({
@@ -105,7 +104,7 @@ export const ModalForm = ({
       });
       setOpenModal(false);
       reset();
-      if (session?.user.access_token) getDataUsers(session.user.access_token);
+      getDataUsers();
       reset();
     } catch (error) {
       setLoading(false);
@@ -186,6 +185,7 @@ export const ModalForm = ({
             name="Rol"
             render={({ field }) => (
               <InputSelect
+                width="45%"
                 label="Seleccione el rol"
                 errorMessage={errors.Rol?.message}
                 {...field}
@@ -202,6 +202,7 @@ export const ModalForm = ({
             name="Grupo"
             render={({ field }) => (
               <InputSelect
+                width="45%"
                 label="Seleccione el grupo"
                 {...field}
                 errorMessage={errors.Grupo?.message}
@@ -248,7 +249,7 @@ export const ModalForm = ({
                 reset();
                 setUserToEdit(null);
               }}
-              content="Cancelar"
+              text="Cancelar"
             />
 
             <ButtonPrimary

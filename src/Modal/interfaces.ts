@@ -11,7 +11,7 @@ export interface ModalFormProps {
       message: null | string;
     }>
   >;
-  getDataUsers: (token: string) => Promise<null | undefined>;
+  getDataUsers: () => Promise<void>;
   setUserToEdit: Dispatch<SetStateAction<User | null>>;
   userToEdit: User | null;
   typeRolData: TypeRol[];

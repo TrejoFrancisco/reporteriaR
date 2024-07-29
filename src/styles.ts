@@ -9,7 +9,6 @@ import Pagination from "@mui/material/Pagination";
 import Switch from "@mui/material/Switch";
 import Checkbox from "@mui/material/Checkbox";
 
-
 import {
   BoxProps,
   ContainerProps,
@@ -553,7 +552,7 @@ export const LoadingPrimaryMedium = styled.span`
     ${oaa3wk} 1.6s infinite linear;
 `;
 const customAni = keyframes`
-  0% {
+  /* 0% {
 	animation-timing-function: ease-out;
 	transform: scale(1);
 	transform-origin: center center;
@@ -577,7 +576,36 @@ const customAni = keyframes`
   45% {
 	animation-timing-function: ease-out;
 	transform: scale(1);
-  }
+  } */
+
+   0%{
+    opacity: 0;
+   }
+
+   5%{
+    opacity: 1;
+   }
+
+   10%{
+    opacity: 1;
+   }
+
+   50%{
+    opacity: 1;
+   }
+
+   90%{
+    opacity: 1;
+   }
+
+   95%{
+    opacity: 1;
+   }
+
+
+   100%{
+    opacity: 0;
+   }
 `;
 
 export const AlertDialog = styled.div<BoxProps>`
@@ -592,7 +620,8 @@ export const AlertDialog = styled.div<BoxProps>`
   position: ${(props) => props.position};
   border: ${(props) => props.border};
   padding: ${(props) => props.padding};
-  animation: ${customAni} 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none;
+  animation: ${customAni} 4s cubic-bezier(0.21, 1.02, 0.73, 1) 0s 1 normal
+    forwards;
   color: ${(props) => props.color};
   gap: ${(props) => props.gap};
   grid-template-columns: ${(props) => props.columns};
@@ -600,6 +629,7 @@ export const AlertDialog = styled.div<BoxProps>`
   max-width: ${(props) => props.maxwidth};
   align-self: ${(props) => props.alignself};
   justify-self: ${(props) => props.justifyself};
+  box-shadow: ${(props) => props.boxShadow};
 `;
 
 AlertDialog.defaultProps = {
@@ -670,14 +700,14 @@ export const SwitchGeneral = styled(Switch)({
   "& .MuiSwitch-thumb": {
     width: 18,
     height: 18,
-    backgroundColor: "#fff"
+    backgroundColor: "#fff",
   },
   "& .MuiSwitch-switchBase": {
     padding: 3,
   },
   "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
     backgroundColor: "rgb(91, 160, 195, 0.8)",
-    opacity: 1
+    opacity: 1,
   },
 });
 
