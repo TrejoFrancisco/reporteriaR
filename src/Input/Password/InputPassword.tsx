@@ -17,6 +17,7 @@ export const InputPassword = React.forwardRef<HTMLInputElement, InputTextProps>(
       disabled,
       showPassword,
       toggleShowPassword,
+      id,
       ...rest
     },
     ref
@@ -28,9 +29,9 @@ export const InputPassword = React.forwardRef<HTMLInputElement, InputTextProps>(
         error={errorMessage ? true : false}
         disabled={disabled}
       >
-        <InputLabel htmlFor="outlined-adornment-password">{label}</InputLabel>
+        <InputLabel htmlFor={id} >{label}</InputLabel>
         <OutlinedInput
-          id="outlined-adornment-password"
+          id={id}
           ref={ref}
           type={!showPassword ? "password" : "text"}
           {...rest}

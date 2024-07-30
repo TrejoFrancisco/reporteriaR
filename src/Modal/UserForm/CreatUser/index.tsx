@@ -8,7 +8,6 @@ import { ModalFormProps } from "../../interfaces";
 import {
   Box,
   Form,
-  LoadingPrimarySmall,
   Text,
   CheckboxGeneral,
 } from "@/src/styles";
@@ -20,27 +19,28 @@ import { DataFormCreatUser } from "../interfaces";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { creatUserSchema } from "../validationsYup";
 import { encriptedString } from "@/src/utils/encripted";
-import axios from "axios";
 import { useSession } from "next-auth/react";
 import { User } from "@/app/dashboard/users/interfaces";
 import { InputText } from "@/src/Input/Text/InputText";
 import { InputSelect } from "@/src/Input/Select/InputSelect";
 import { InputPassword } from "@/src/Input/Password/InputPassword";
+import { createUser, updateDataUser } from "@/src/services/api/users";
 
 export const ModalForm = ({
   openModal,
   setOpenModal,
-  setShowSucess,
   getDataUsers,
   setUserToEdit,
   userToEdit,
   typeRolData,
   typeGruopData,
+  setInfoResponseUpdateUser,
+  setLoadingAlert,
+  infoResponseUpdateUser,
+  disabledButton,
 }: ModalFormProps) => {
   const { data: session } = useSession();
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const {
     handleSubmit,
@@ -57,67 +57,78 @@ export const ModalForm = ({
     },
   });
 
-  const createUser = async (data: DataFormCreatUser) => {
+  const onSubmitCreateUser = async (data: DataFormCreatUser) => {
+    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Creando un nuevo ususario",
+    });
     const encriptedPassword = encriptedString(data?.Password as string);
     const updateData = {
       ...data,
       Password: encriptedPassword,
       ConfirmPassword: encriptedPassword,
     };
-    try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/InsertUser`,
-        updateData,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Authorization: `Bearer ${session?.user.access_token}`,
-          },
-        }
-      );
-      setLoading(false);
-      setShowSucess({ success: true, message: "Usuario creado correctamente" });
+    const response = await createUser(
+      session?.user.access_token as string,
+      updateData
+    );
+    if (response) {
       setOpenModal(false);
       getDataUsers();
       reset();
-    } catch (error) {
-      setLoading(false);
-    }
-  };
-
-  const updateUser = async (data: DataFormCreatUser) => {
-    try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/UpdateUser`,
-        data,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Authorization: `Bearer ${session?.user.access_token}`,
-          },
-        }
-      );
-      setLoading(false);
-      setShowSucess({
-        success: true,
-        message: "Usuario actualizado correctamente",
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        typeIcon: "success",
+        message: "Usuario creado correctamente",
       });
-      setOpenModal(false);
-      reset();
-      getDataUsers();
-      reset();
-    } catch (error) {
-      setLoading(false);
-    }
-  };
-
-  const onSubmitCreatUser: SubmitHandler<DataFormCreatUser> = (data) => {
-    setLoading(true);
-    if (data.IDUserMod) {
-      updateUser(data);
       return;
     }
-    createUser(data);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "error",
+      message: "Hubo un error. Inténtelo de nuevo",
+    });
+  };
+
+  const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
+    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Actualizando usuario",
+    });
+    const response = await updateDataUser(
+      session?.user.access_token as string,
+      data
+    );
+
+    if (response) {
+      setOpenModal(false);
+      reset();
+      getDataUsers();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        typeIcon: "success",
+        message: "Usuario actualizado correctamente",
+      });
+      setUserToEdit(null);
+      return;
+    }
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "error",
+      message: "Hubo un error. Inténtelo de nuevo",
+    });
+  };
+
+  const onSubmitUser: SubmitHandler<DataFormCreatUser> = (data) => {
+    if (data.IDUserMod) {
+      onSubmitUpdateUser(data);
+      return;
+    }
+    onSubmitCreateUser(data);
   };
 
   const saveDataToForm = (user: User) => {
@@ -132,7 +143,7 @@ export const ModalForm = ({
   useEffect(() => {
     if (userToEdit) saveDataToForm(userToEdit);
   }, [userToEdit]);
-
+  
   return (
     <>
       <Modal
@@ -153,7 +164,7 @@ export const ModalForm = ({
           justify="space-between"
           maxheight="600px"
           flexwrap="wrap"
-          onSubmit={handleSubmit(onSubmitCreatUser)}
+          onSubmit={handleSubmit(onSubmitUser)}
         >
           <Text
             fontWeight="600"
@@ -167,6 +178,7 @@ export const ModalForm = ({
           </Text>
           <InputText
             label="Nombres"
+            id="outlined-adornment-name"
             errorMessage={errors.Nombre?.message}
             icon={<PortraitIcon />}
             {...register("Nombre")}
@@ -175,6 +187,7 @@ export const ModalForm = ({
           {!userToEdit && (
             <InputText
               label="Usuario"
+              id="outlined-adornment-username"
               errorMessage={errors.Usuario?.message}
               icon={<AccountCircleIcon />}
               {...register("Usuario")}
@@ -232,6 +245,7 @@ export const ModalForm = ({
             errorMessage={errors.Password?.message}
             {...register("Password")}
             disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
+            id="outlined-adornment-password"
           />
 
           <InputPassword
@@ -240,6 +254,7 @@ export const ModalForm = ({
             disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
             {...register("ConfirmPassword")}
             showPassword={showPassword}
+            id="outlined-adornment-confirmpassword"
           />
 
           <Box height="auto" width="100%" gap="1rem">
@@ -250,12 +265,13 @@ export const ModalForm = ({
                 setUserToEdit(null);
               }}
               text="Cancelar"
+              disabled={disabledButton}
             />
 
             <ButtonPrimary
               type="submit"
-              disabled={loading}
-              text={loading ? <LoadingPrimarySmall /> : "Guardar usuario"}
+              disabled={disabledButton}
+              text={"Guardar usuario"}
               width="150px"
             />
           </Box>

@@ -11,23 +11,23 @@ import InputLabel from "@mui/material/InputLabel";
 import InputAdornment from "@mui/material/InputAdornment";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 
 import {
   Figure,
   ImageGeneral,
   FormControlGeneral,
-  ButtonPrimary,
   SeparatorSpan,
   Text,
   ButtonSeconady,
   Form,
-  LoadingPrimarySmall,
 } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficial.png";
-import { signIn, useSession } from "next-auth/react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { loginDataSchema } from "./validationsLogin";
-import { Alert } from "@/src/Alert";
+import { AlertDialog } from "@/src/Alert";
+import { InfoResponseLogin } from "./interfaces";
 
 type Inputs = {
   user: string;
@@ -37,17 +37,27 @@ type Inputs = {
 export default function LoginAdmin() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [showAlert, setShowAlert] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const { data: session } = useSession();
-  
+  const [loadingAlert, setLoadingAlert] = useState(false);
+  const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
+    useState<InfoResponseLogin>({
+      typeIcon: null,
+      message: null,
+      timeMessage: 0,
+    });
+
   const { register, handleSubmit } = useForm<Inputs>({
     resolver: yupResolver(loginDataSchema),
   });
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
-    setLoading(true);
+    const start = performance.now();
+    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Ingresando...",
+    });
     const responseNextAuth = await signIn("credentials", {
       user: data.user,
       userSecret: data.password,
@@ -55,14 +65,33 @@ export default function LoginAdmin() {
     });
 
     if (responseNextAuth?.error) {
-      
-      setLoading(false);
-      setShowAlert(true);
+      const end = performance.now();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        message: "El usuario no existe. Verifique su información",
+        typeIcon: "error",
+        timeMessage: end - start,
+      });
       return;
     }
-    
-    setLoading(false);
-    router.push("reporteria");
+    const end = performance.now();
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      message: "Usuario autenticado correctamente",
+      typeIcon: "success",
+      timeMessage: end - start,
+    });
+    router.push("/reporteria");
+  };
+
+  const handleClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setLoadingAlert(false);
   };
 
   return (
@@ -137,22 +166,19 @@ export default function LoginAdmin() {
         Recupera tu contraseña
       </ButtonSeconady>
       <ButtonPrimary
-        variant="contained"
-        fullWidth
         type="submit"
-        disabled={loading}
-      >
-        {loading ? <LoadingPrimarySmall /> : "Ingresar"}
-      </ButtonPrimary>
-      {showAlert && (
-        <Alert
-          text="Usuario no encontrado"
-          type="error"
-          handleClose={setShowAlert}
-          top="-15px"
-        />
-      )}
+        disabled={loadingAlert}
+        text={"Ingresar"}
+        fullWidth
+      />
+
+      <AlertDialog
+        open={loadingAlert}
+        text={infoResponseUpdateUser.message ?? ""}
+        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        handleClose={handleClose}
+        timeMessage={infoResponseUpdateUser.timeMessage}
+      />
     </Form>
   );
 }
-

@@ -1,20 +1,19 @@
 import axios from "axios";
+import { webServicesUrls } from "./urls";
+import { DataFormCreatUser } from "@/src/Modal/UserForm/interfaces";
 
 export const getDataUsers = async (
   token: string,
   dataPaginator: { PageNumber: number; RowsPerPage: number }
 ) => {
   try {
-    const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/GetUsers`,
-      {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          Authorization: `Bearer ${token}`,
-        },
-        params: dataPaginator,
-      }
-    );
+    const response = await axios.get(webServicesUrls.users.all, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${token}`,
+      },
+      params: dataPaginator,
+    });
     return response.data.data;
   } catch (error) {
     return null;
@@ -26,16 +25,47 @@ export const updateUserStatus = async (
   dataUser: { IDUserMod: number; Activo: number }
 ) => {
   try {
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/UpdateUser`,
-      dataUser,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await axios.post(webServicesUrls.users.update, dataUser, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const createUser = async (
+  token: string,
+  userData: DataFormCreatUser
+) => {
+  try {
+    const response = await axios.post(webServicesUrls.users.create, userData, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateDataUser = async (
+  token: string,
+  userData: DataFormCreatUser
+) => {
+  try {
+    const response = await axios.post(webServicesUrls.users.update, userData, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
     return response.data;
   } catch (error) {
     return null;

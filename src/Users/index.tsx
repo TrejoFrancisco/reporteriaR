@@ -26,7 +26,7 @@ import {
   SwitchGeneral,
 } from "@/src/styles";
 import { TableUsers } from "@/src/Tables/Users";
-import { DataUsersResponse, User } from "./interfaces";
+import { DataUsersResponse, InfoResponseUpdateUser, User } from "./interfaces";
 import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
 import { AlertDialog } from "@/src/Alert";
 import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
@@ -38,7 +38,6 @@ export const ListUsers = () => {
   const { data: session } = useSession();
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-  const [loadingUpdateStatus, setLoadingUpdateStatus] = useState(false);
   const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
   const [userToEdit, setUserToEdit] = useState<User | null>(null);
   const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
@@ -47,8 +46,14 @@ export const ListUsers = () => {
     PageNumber: 1,
     RowsPerPage: 10,
   });
-
-  
+  const [loadingAlert, setLoadingAlert] = useState(false);
+  const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
+    useState<InfoResponseUpdateUser>({
+      dataResponse: null,
+      typeIcon: null,
+      message: null,
+      timeMessage: 0,
+    });
 
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
     setDataPaginator({ ...dataPaginator, PageNumber: value });
@@ -58,8 +63,13 @@ export const ListUsers = () => {
     event: React.ChangeEvent<HTMLInputElement>,
     idUser: number
   ) => {
-    const inicio = performance.now();
-    setLoadingUpdateStatus(true);
+    const start = performance.now();
+    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Actualizando usuario",
+    });
     const dataUser = {
       IDUserMod: idUser,
       Activo: event.target.checked ? 1 : 0,
@@ -71,16 +81,25 @@ export const ListUsers = () => {
     );
     if (response) {
       getListUsers();
-      //   setShowSucess({
-      //     ...showSuccess,
-      //     success: true,
-      //     message: "Se actualizó de manera correcta",
-      //   });
+      const end = performance.now();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        message: event.target.checked
+          ? "Usuario desactivado correctamente"
+          : "Usuario activado correctamente",
+        typeIcon: "success",
+        timeMessage: end - start,
+      });
+
+      return;
     }
-
-    const fin = performance.now();
-
-    console.log(`Tiempo de ejecución: ${fin - inicio} milisegundos`);
+    const end = performance.now();
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      message: "Hubo un error inténtelo de nuevo",
+      typeIcon: "error",
+      timeMessage: end - start,
+    });
   };
 
   const getListGrop = async () => {
@@ -105,8 +124,9 @@ export const ListUsers = () => {
     );
     if (response) {
       setDataUsers(response);
+      setLoading(false);
     }
-    setLoading(true);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -117,14 +137,6 @@ export const ListUsers = () => {
     }
   }, [dataPaginator, session?.user.access_token]);
 
-  //   const hiddenSuccessMessage = (showMessage: boolean) => {
-  //     setShowSucess({
-  //       success: showMessage,
-  //       message: null,
-  //       loading: showMessage,
-  //     });
-  //   };
-
   const handleClose = (
     event: React.SyntheticEvent | Event,
     reason?: string
@@ -132,7 +144,7 @@ export const ListUsers = () => {
     if (reason === "clickaway") {
       return;
     }
-    setLoadingUpdateStatus(false);
+    setLoadingAlert(false);
   };
 
   return (
@@ -250,7 +262,13 @@ export const ListUsers = () => {
                       {user.FCNOMBREROL}
                     </Text>
 
-                    <IconButton aria-label="toggle password visibility">
+                    <IconButton
+                      aria-label="toggle password visibility"
+                      onClick={() => {
+                        setOpenModal(true);
+                        setUserToEdit(user);
+                      }}
+                    >
                       <EditIcon />
                     </IconButton>
                   </Box>
@@ -354,6 +372,7 @@ export const ListUsers = () => {
               setOpenModal={setOpenModal}
               setUserToEdit={setUserToEdit}
               updateUserStatus={handleSwitch}
+              disabledSwitch={loadingAlert}
             />
           )}
         </Container>
@@ -383,24 +402,26 @@ export const ListUsers = () => {
           <AddIcon />
         </Fab>
       </Tooltip>
-      {/* <ModalForm
+      <ModalForm
         openModal={openModal}
         setOpenModal={setOpenModal}
-        setShowSucess={setShowSucess}
+        setInfoResponseUpdateUser={setInfoResponseUpdateUser}
         getDataUsers={getListUsers}
         setUserToEdit={setUserToEdit}
         userToEdit={userToEdit}
         typeRolData={typeRolData}
         typeGruopData={typeGruopData}
-      /> */}
+        setLoadingAlert={setLoadingAlert}
+        infoResponseUpdateUser={infoResponseUpdateUser}
+        disabledButton={loadingAlert}
+      />
 
       <AlertDialog
-        top="10%"
-        justifyself="center"
-        text={"Actualizando"}
-        type="success"
+        text={infoResponseUpdateUser.message ?? ""}
+        type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-        loading={loadingUpdateStatus}
+        open={loadingAlert}
+        timeMessage={infoResponseUpdateUser.timeMessage}
       />
     </>
   );

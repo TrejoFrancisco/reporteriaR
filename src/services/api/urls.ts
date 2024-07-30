@@ -9,6 +9,8 @@ export const webServicesUrls = {
   },
   users: {
     all: `${env.BASE_URL}Admin/GetUsers`,
+    update: `${env.BASE_URL}Admin/UpdateUser`,
+    create: `${env.BASE_URL}Admin/InsertUser`,
   },
   role: {
     all: `${env.BASE_URL}Admin/GetRoles`,

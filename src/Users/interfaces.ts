@@ -22,3 +22,10 @@ export interface User {
     TotalRecords:       number;
     TotalPages:         number;
 }
+
+export interface InfoResponseUpdateUser{
+    dataResponse: DataUsersResponse | null,
+    typeIcon:     "loading" | "error" | "success" | null,
+    message:      null | string,
+    timeMessage:  number
+}

@@ -55,7 +55,8 @@ export const TableUsers = ({
   dataUsers,
   setUserToEdit,
   setOpenModal,
-  updateUserStatus
+  updateUserStatus,
+  disabledSwitch
 }: TableUsersProps) => {
   return (
     <StyledTableContainer>
@@ -160,6 +161,7 @@ export const TableUsers = ({
                     checked={user.FIACTIVO === 1}
                     value={user.FIACTIVO}
                     onChange={(e) => updateUserStatus(e, user.FIIDUSUARIO)}
+                    disabled={disabledSwitch}
                   />
                 </StyledTableCell>
 

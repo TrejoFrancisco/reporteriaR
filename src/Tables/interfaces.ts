@@ -49,4 +49,5 @@ export interface TableUsersProps{
   setOpenModal:     Dispatch<SetStateAction<boolean>>
   setUserToEdit:    Dispatch<SetStateAction<User | null>>
   updateUserStatus: (event: React.ChangeEvent<HTMLInputElement>, idUser: number) => Promise<void>
+  disabledSwitch:   boolean;
 }

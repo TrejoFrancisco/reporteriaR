@@ -15,11 +15,14 @@ export const AlertDialog = ({
   text,
   type,
   handleClose,
-  loading,
+  open,
+  timeMessage,
   ...styles
 }: AlertProps) => {
   const typeIcon = () => {
     switch (type) {
+      case "loading":
+        return <CircularProgress color="success" size={20} />;
       case "error":
         return <ErrorOutlineIcon color="error" />;
       case "warning":
@@ -35,8 +38,8 @@ export const AlertDialog = ({
 
   return (
     <Snackbar
-      open={loading}
-      autoHideDuration={3000}
+      open={open}
+      autoHideDuration={3000 + timeMessage}
       anchorOrigin={{ vertical: "top", horizontal: "right" }}
       sx={{
         backgroundColor: "rgb(255, 255, 255, 0.9)",
@@ -55,9 +58,9 @@ export const AlertDialog = ({
           fontWeight: 500,
           alignItems: "center",
         }}
-        icon={<CircularProgress color="success" size={20} />}
+        icon={typeIcon()}
       >
-        This is a success Alert inside a Snackbar!
+        {text}
       </Alert>
     </Snackbar>
   );
