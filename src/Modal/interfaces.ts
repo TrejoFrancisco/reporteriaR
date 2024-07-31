@@ -1,7 +1,8 @@
-import { User } from "@/app/dashboard/users/interfaces";
+
 import { Dispatch, SetStateAction } from "react";
 import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
 import { InfoResponseUpdateUser } from "../Users/interfaces";
+import { User } from "@/app/reporteria/users/interfaces";
 export interface ModalFormProps {
   openModal: boolean;
   setOpenModal: Dispatch<SetStateAction<boolean>>;

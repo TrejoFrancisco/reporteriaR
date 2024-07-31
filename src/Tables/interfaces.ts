@@ -1,7 +1,7 @@
-import { Dashboard } from "@/app/dashboard/dashboards/interfaces";
-import { ReportsFoundData } from "@/app/dashboard/reportes/[...reportData]/interfaces";
-import { Report } from "@/app/dashboard/reportes/interfaces"; 
-import { User } from "@/app/dashboard/users/interfaces";
+import { Dashboard } from "@/app/reporteria/dashboards/interfaces";
+import { ReportsFoundData } from "@/app/reporteria/reportes/[...reportData]/interfaces";
+import { Report } from "@/app/reporteria/reportes/interfaces"; 
+import { User } from "@/app/reporteria/users/interfaces";
 import { Dispatch, SetStateAction } from "react";
 
 export interface StyledCellProps {
