@@ -20,11 +20,11 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { creatUserSchema } from "../validationsYup";
 import { encriptedString } from "@/src/utils/encripted";
 import { useSession } from "next-auth/react";
-import { User } from "@/app/dashboard/users/interfaces";
 import { InputText } from "@/src/Input/Text/InputText";
 import { InputSelect } from "@/src/Input/Select/InputSelect";
 import { InputPassword } from "@/src/Input/Password/InputPassword";
 import { createUser, updateDataUser } from "@/src/services/api/users";
+import { User } from "@/src/Users/interfaces";
 
 export const ModalForm = ({
   openModal,

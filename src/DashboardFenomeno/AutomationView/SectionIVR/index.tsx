@@ -61,7 +61,7 @@ export const SectionIVR = () => {
               <LabelInput>Minimo de llamadas</LabelInput>
 
               {editInfoIVR ? (
-                <InputText value={0} height="40px" />
+                <InputText value={0} height="40px" id="min-calls-ivr"/>
               ) : (
                 <ContainerValue>0</ContainerValue>
               )}
@@ -69,7 +69,7 @@ export const SectionIVR = () => {
             <ContainerInput>
               <LabelInput>Maximo de llamadas</LabelInput>
               {editInfoIVR ? (
-                <InputText value={50} height="40px" />
+                <InputText value={50} height="40px" id="max-calls-ivr"/>
               ) : (
                 <ContainerValue>50</ContainerValue>
               )}

@@ -23,6 +23,7 @@ export const ModalCreateMessage = ({ openModal, setOpenaModal }: PropsModal) => 
           multiline
           rows={4}
           label="Si tu llamada esta relacionada con:"
+          id="add-message"
         />
         
         <ButtonSecondary text="Cancelar" width="40%" onClick={() => setOpenaModal(false)}/>

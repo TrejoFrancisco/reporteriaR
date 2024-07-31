@@ -63,7 +63,7 @@ export const SectionAlternatesFlows = () => {
               <LabelInput>Minimo de llamadas</LabelInput>
 
               {editInfoAlternate ? (
-                <InputText value={50} height="40px" />
+                <InputText value={50} height="40px" id="min-calls"/>
               ) : (
                 <ContainerValue>50</ContainerValue>
               )}
@@ -71,7 +71,7 @@ export const SectionAlternatesFlows = () => {
             <ContainerInput>
               <LabelInput>Maximo de llamadas</LabelInput>
               {editInfoAlternate ? (
-                <InputText value={100} height="40px" />
+                <InputText value={100} height="40px" id="max-calls"/>
               ) : (
                 <ContainerValue>100</ContainerValue>
               )}

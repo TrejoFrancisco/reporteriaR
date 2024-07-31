@@ -63,7 +63,7 @@ export const SectionPhenomenon = () => {
               <LabelInput>Minimo de llamadas</LabelInput>
 
               {editInfoPhenomenon ? (
-                <InputText value={110} height="40px" />
+                <InputText value={110} height="40px" id="min-calls-phenomenom"/>
               ) : (
                 <ContainerValue>110</ContainerValue>
               )}
@@ -71,7 +71,7 @@ export const SectionPhenomenon = () => {
             <ContainerInput>
               <LabelInput>Maximo de llamadas</LabelInput>
               {editInfoPhenomenon ? (
-                <InputText value={150} height="40px" />
+                <InputText value={150} height="40px" id="max-calls-phenomenom"/>
               ) : (
                 <ContainerValue>150</ContainerValue>
               )}

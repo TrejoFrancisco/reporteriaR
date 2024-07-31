@@ -18,7 +18,7 @@ export const ModalAddLada = ({ openModal, setOpenaModal }: PropsModal) => {
     >
       <FormMessage>
         <TitleNewMessage>Agrega una Lada</TitleNewMessage>
-        <InputText placeholder="Lada" label="Ingresa una lada:" />
+        <InputText placeholder="Lada" label="Ingresa una lada:" id="add-lada"/>
         <InputSelect width="100%" label="Seleccione una CAR" />
         <ButtonSecondary
           text="Cancelar"
