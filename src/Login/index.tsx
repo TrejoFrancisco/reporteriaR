@@ -63,12 +63,12 @@ export default function LoginAdmin() {
       userSecret: data.password,
       redirect: false,
     });
-
+    
     if (responseNextAuth?.error) {
       const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
-        message: "El usuario no existe. Verifique su información",
+        message: responseNextAuth.error,
         typeIcon: "error",
         timeMessage: end - start,
       });

@@ -19,6 +19,6 @@ export const authenticationUser = async (encryptedData: {
     return user;
   } catch (error) {
     const errorAxios = error as AxiosError;
-    return null;
+    return errorAxios.response?.data;
   }
 };
