@@ -36,7 +36,7 @@ import { getDataRol } from "../services/api/role";
 
 export const ListUsers = () => {
   const { data: session } = useSession();
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [openModal, setOpenModal] = useState(false);
   const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
   const [userToEdit, setUserToEdit] = useState<User | null>(null);
@@ -362,11 +362,19 @@ export const ListUsers = () => {
           boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
           backgroundolor="#fff"
           radius="6px"
+          gridRows="1fr 80px"
           columns="1fr"
           justifyitems="center"
         >
           {loading && !dataUsers && <LoadingPrimarySmall />}
-          {dataUsers && dataUsers?.Users.length > 0 && (
+          {!loading && !dataUsers && (
+            <Text>Hubo un error. Inténtelo de nuevo.</Text>
+          )}
+
+          {!loading && dataUsers && dataUsers.NumRegistros < 1 && (
+            <Text>Sin resultados</Text>
+          )}
+          {dataUsers && dataUsers.NumRegistros > 0 && (
             <TableUsers
               dataUsers={dataUsers?.Users}
               setOpenModal={setOpenModal}
@@ -375,13 +383,17 @@ export const ListUsers = () => {
               disabledSwitch={loadingAlert}
             />
           )}
+
+          {dataUsers && dataUsers?.NumRegistros > 0 && (
+            <PaginiationGeneral
+              sx={{
+                order: 2,
+              }}
+              count={dataUsers.TotalPages}
+              onChange={handleChange}
+            />
+          )}
         </Container>
-        {dataUsers && dataUsers?.NumRegistros > 0 && (
-          <PaginiationGeneral
-            count={dataUsers.TotalPages}
-            onChange={handleChange}
-          />
-        )}
       </Container>
       <Tooltip title="Agregar un nuevo usuario" placement="top" arrow>
         <Fab

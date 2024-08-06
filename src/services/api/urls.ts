@@ -7,15 +7,18 @@ export const webServicesUrls = {
   menu: {
     all: `${env.BASE_URL}Users/GetMenus`,
   },
-  users: {
-    all: `${env.BASE_URL}Admin/GetUsers`,
-    update: `${env.BASE_URL}Admin/UpdateUser`,
-    create: `${env.BASE_URL}Admin/InsertUser`,
+  group: {
+    all: `${env.BASE_URL}Admin/GetGrupos`,
+  },
+  report: {
+    all: `${env.BASE_URL}Users/GetReportes`,
   },
   role: {
     all: `${env.BASE_URL}Admin/GetRoles`,
   },
-  group: {
-    all: `${env.BASE_URL}Admin/GetGrupos`,
+  users: {
+    all: `${env.BASE_URL}Admin/GetUsers`,
+    update: `${env.BASE_URL}Admin/UpdateUser`,
+    create: `${env.BASE_URL}Admin/InsertUser`,
   },
 };

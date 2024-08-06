@@ -1,9 +1,10 @@
 import axios from "axios";
+import { webServicesUrls } from "./urls";
 
 export const getDataRol = async (token: string) => {
   try {
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_WEB_SERVICES}Admin/GetRoles`,
+      webServicesUrls.role.all,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
