@@ -3,8 +3,7 @@ import { webServicesUrls } from "./urls";
 
 export const getDataReport = async (
   token: string,
-  pageNumber: number,
-  filterData:  string 
+  dataFilter: { PageNumber: number; RowsPerPage: number; Search: string }
 ) => {
   try {
     const response = await axios.get(webServicesUrls.report.all, {
@@ -12,11 +11,7 @@ export const getDataReport = async (
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,
       },
-      params: {
-        PageNumber: pageNumber,
-        RowsPerPage: 10,
-        Search: filterData
-      },
+      params: dataFilter,
     });
     return response.data.data;
   } catch (error) {

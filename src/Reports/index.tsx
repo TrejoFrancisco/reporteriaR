@@ -31,14 +31,17 @@ export const ListReports = () => {
   const { data: session } = useSession();
   const [loading, setLoading] = useState(true);
   const [dataReport, setDataReport] = useState<DataReportResponse | null>(null);
-  const [searchUser, setSearchUser] = useState("");
+  const [paramsToGetData, setParamsToGetData] = useState({
+    PageNumber: 1,
+    RowsPerPage: 10,
+    Search: "",
+  });
 
   const getListReport = async () => {
     setLoading(true);
     const response = await getDataReport(
       session?.user.access_token as string,
-      1,
-      searchUser
+      paramsToGetData
     );
     if (response) {
       setDataReport(response);
@@ -115,9 +118,12 @@ export const ListReports = () => {
             <OutlinedInput
               id="outlined-adornment-text"
               type="search"
-              value={searchUser}
+              value={paramsToGetData.Search}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                setSearchUser(event.target.value);
+                setParamsToGetData({
+                  ...paramsToGetData,
+                  Search: event.target.value,
+                });
               }}
               endAdornment={
                 <InputAdornment position="end">
@@ -284,7 +290,7 @@ export const ListReports = () => {
           )}
 
           {dataReport && dataReport.TotalRecords > 0 && (
-            <PaginiationGeneral count={dataReport?.TotalPages} />
+            <PaginiationGeneral count={dataReport?.TotalPages} page={paramsToGetData.PageNumber} />
           )}
         </Container>
       </Container>
