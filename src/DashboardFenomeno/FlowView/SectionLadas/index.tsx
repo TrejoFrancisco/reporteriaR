@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  ContainerAutomation,
   HeaderSection,
   SectionMessages,
   TextDropDown,
@@ -42,9 +43,11 @@ export const SectionLadas = () => {
   const deleteLada = () => {};
 
   return (
-    <>
+    <ContainerAutomation>
       <HeaderSection>
-        <TitleSeccion width="60%" widthBp2="65%">Ladas</TitleSeccion>
+        <TitleSeccion width="60%" widthBp2="65%">
+          Ladas
+        </TitleSeccion>
         <DropDownMenu
           text={
             <>
@@ -99,6 +102,6 @@ export const SectionLadas = () => {
         onClickConfirm={deleteLada}
         text="¿Desea eliminar la lada?"
       />
-    </>
+    </ContainerAutomation>
   );
 };

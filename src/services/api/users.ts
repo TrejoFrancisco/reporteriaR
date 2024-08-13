@@ -4,7 +4,7 @@ import { DataFormCreatUser } from "@/src/Modal/UserForm/interfaces";
 
 export const getDataUsers = async (
   token: string,
-  dataPaginator: { PageNumber: number; RowsPerPage: number }
+  dataPaginator: { PageNumber: number; RowsPerPage: number, Search: string }
 ) => {
   try {
     const response = await axios.get(webServicesUrls.users.all, {

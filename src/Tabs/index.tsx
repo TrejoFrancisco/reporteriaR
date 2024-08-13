@@ -12,8 +12,7 @@ const StyledTabs = styled((props: TabsOwnProps) => (
   />
 ))({
   "& .MuiTabs-indicator": {
-    display: "flex",
-    justifyContent: "center",
+
     backgroundColor: "#4479B4",
     borderRadius: 6,
     height: "100%",

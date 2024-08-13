@@ -55,6 +55,10 @@ export const ListReports = () => {
     router.push(`/reporteria/reportes/${reportName}/${id}`);
   };
 
+  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
+    setParamsToGetData({ ...paramsToGetData, PageNumber: value });
+  };
+
   useEffect(() => {
     if (session?.user.access_token) {
       getListReport();
@@ -66,7 +70,7 @@ export const ListReports = () => {
       <Container
         justify="center"
         display="grid"
-        gridRows="auto 1fr"
+        gridRows="auto 1fr 60px"
         columns="1fr"
         overflow="auto"
         placeitems="center"
@@ -145,7 +149,6 @@ export const ListReports = () => {
           gridautorows="min-content"
           displayBp1="none"
           placeitems="center"
-          overflow="auto"
           padding="1.5rem"
         >
           {loading && <LoadingPrimarySmall />}
@@ -158,7 +161,7 @@ export const ListReports = () => {
 
           {!loading &&
             dataReport &&
-            dataReport.Reportes?.length >= 1 &&
+            dataReport.Reportes?.length > 0 &&
             dataReport.Reportes.map((report, index) => (
               <Grow
                 key={report.FIIDREPORTE}
@@ -254,10 +257,19 @@ export const ListReports = () => {
                 </Box>
               </Grow>
             ))}
-          {!loading && dataReport && dataReport.TotalRecords > 0 && (
-            <PaginiationGeneral count={dataReport?.TotalPages} />
-          )}
         </Container>
+
+        {dataReport && dataReport.TotalRecords > 0 && (
+          <PaginiationGeneral
+            count={dataReport?.TotalPages}
+            sx={{
+              order: 2,
+              display: { xs: "flex", md: "none" },
+            }}
+            onChange={handleChange}
+            page={paramsToGetData.PageNumber}
+          />
+        )}
 
         <Container
           padding="1.5rem 1.5rem 0 1.5rem"
@@ -290,7 +302,10 @@ export const ListReports = () => {
           )}
 
           {dataReport && dataReport.TotalRecords > 0 && (
-            <PaginiationGeneral count={dataReport?.TotalPages} page={paramsToGetData.PageNumber} />
+            <PaginiationGeneral
+              count={dataReport?.TotalPages}
+              page={paramsToGetData.PageNumber}
+            />
           )}
         </Container>
       </Container>

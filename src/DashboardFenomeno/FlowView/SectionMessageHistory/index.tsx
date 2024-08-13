@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  ContainerAutomation,
   HeaderSection,
   SectionMessages,
   TextDropDown,
@@ -117,7 +118,7 @@ export const SectionMessageHistory = () => {
 
   const deleteMessage = () => {};
   return (
-    <>
+    <ContainerAutomation>
       <HeaderSection>
         <TitleSeccion width="60%" widthBp2="65%">Historico de mensajes</TitleSeccion>
         <DropDownMenu
@@ -171,6 +172,6 @@ export const SectionMessageHistory = () => {
         onClickConfirm={deleteMessage}
         text="¿Desea eliminar el mensaje?"
       />
-    </>
+    </ContainerAutomation>
   );
 };

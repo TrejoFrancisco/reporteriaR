@@ -42,10 +42,12 @@ export const ListUsers = () => {
   const [userToEdit, setUserToEdit] = useState<User | null>(null);
   const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
   const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
-  const [dataPaginator, setDataPaginator] = useState({
+  const [paramsToGetData, setParamsToGetData] = useState({
     PageNumber: 1,
     RowsPerPage: 10,
+    Search: "",
   });
+
   const [loadingAlert, setLoadingAlert] = useState(false);
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<InfoResponseUpdateUser>({
@@ -56,7 +58,7 @@ export const ListUsers = () => {
     });
 
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setDataPaginator({ ...dataPaginator, PageNumber: value });
+    setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   };
 
   const handleSwitch = async (
@@ -80,7 +82,13 @@ export const ListUsers = () => {
       dataUser
     );
     if (response) {
-      getListUsers();
+      const responseDataUsers = await getDataUsers(
+        session?.user.access_token as string,
+        paramsToGetData
+      );
+      if (responseDataUsers) {
+        setDataUsers(responseDataUsers);
+      }
       const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
@@ -120,7 +128,7 @@ export const ListUsers = () => {
     setLoading(true);
     const response = await getDataUsers(
       session?.user.access_token as string,
-      dataPaginator
+      paramsToGetData
     );
     if (response) {
       setDataUsers(response);
@@ -135,7 +143,7 @@ export const ListUsers = () => {
       getListGrop();
       getListRoles();
     }
-  }, [dataPaginator, session?.user.access_token]);
+  }, [session?.user.access_token, paramsToGetData.PageNumber]);
 
   const handleClose = (
     event: React.SyntheticEvent | Event,
@@ -204,9 +212,20 @@ export const ListUsers = () => {
             <OutlinedInput
               id="outlined-adornment-text"
               type="search"
+              value={paramsToGetData.Search}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                setParamsToGetData({
+                  ...paramsToGetData,
+                  Search: event.target.value,
+                });
+              }}
               endAdornment={
                 <InputAdornment position="end">
-                  <SearchIcon />
+                  <Tooltip title="Buscar" placement="top" arrow>
+                    <IconButton onClick={() => getListUsers()}>
+                      <SearchIcon />
+                    </IconButton>
+                  </Tooltip>
                 </InputAdornment>
               }
               label="Buscar usuarios"
@@ -220,12 +239,14 @@ export const ListUsers = () => {
           gridautorows="min-content"
           displayBp1="none"
           placeitems="center"
-          overflow="auto"
           padding="1.5rem"
           justifyitems="center"
         >
+          {loading && <LoadingPrimarySmall />}
+
           {!loading &&
             dataUsers &&
+            dataUsers.NumRegistros > 0 &&
             dataUsers?.Users.map((user, index) => (
               <Grow
                 key={user.FIIDUSUARIO}
@@ -351,6 +372,18 @@ export const ListUsers = () => {
             ))}
         </Container>
 
+        {dataUsers && dataUsers?.NumRegistros > 0 && (
+          <PaginiationGeneral
+            sx={{
+              order: 2,
+              display: { xs: "flex", md: "none" },
+            }}
+            count={dataUsers.TotalPages}
+            onChange={handleChange}
+            page={paramsToGetData.PageNumber}
+          />
+        )}
+
         <Container
           padding="1.5rem 1.5rem 0 1.5rem"
           width="98%"
@@ -366,7 +399,7 @@ export const ListUsers = () => {
           columns="1fr"
           justifyitems="center"
         >
-          {loading && !dataUsers && <LoadingPrimarySmall />}
+          {loading && <LoadingPrimarySmall />}
           {!loading && !dataUsers && (
             <Text>Hubo un error. Inténtelo de nuevo.</Text>
           )}
@@ -374,7 +407,7 @@ export const ListUsers = () => {
           {!loading && dataUsers && dataUsers.NumRegistros < 1 && (
             <Text>Sin resultados</Text>
           )}
-          {dataUsers && dataUsers.NumRegistros > 0 && (
+          {!loading && dataUsers && dataUsers.NumRegistros > 0 && (
             <TableUsers
               dataUsers={dataUsers?.Users}
               setOpenModal={setOpenModal}
@@ -391,6 +424,7 @@ export const ListUsers = () => {
               }}
               count={dataUsers.TotalPages}
               onChange={handleChange}
+              page={paramsToGetData.PageNumber}
             />
           )}
         </Container>

@@ -1,6 +1,6 @@
 "use client";
 
-import {  useState } from "react";
+import { useState } from "react";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
 import { Box, Text } from "@/src/styles";
 import { InputSelect } from "../Input/Select/InputSelect";
@@ -11,6 +11,8 @@ import { SelectChangeEvent } from "@mui/material/Select";
 import { AutomationView } from "./AutomationView/AutomationView";
 import { LogsView } from "./LogsView/LogsView";
 import { TabsGeneral } from "../Tabs";
+import { SectionMessageHistory } from "./FlowView/SectionMessageHistory";
+import { SectionLadas } from "./FlowView/SectionLadas";
 
 export const DashboardFenomeno = () => {
   const [numberView, setNumberView] = useState<number>(0);
@@ -22,6 +24,10 @@ export const DashboardFenomeno = () => {
       case 1:
         return <AutomationView />;
       case 2:
+        return <SectionMessageHistory />;
+      case 3:
+        return <SectionLadas />;
+      case 4:
         return <LogsView />;
       default:
         return <FlowView />;
