@@ -59,17 +59,18 @@ export const ModalForm = ({
 
   const onSubmitCreateUser = async (data: DataFormCreatUser) => {
     setLoadingAlert(true);
-    setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
-      typeIcon: "loading",
-      message: "Creando un nuevo ususario",
-    });
     const encriptedPassword = encriptedString(data?.Password as string);
     const updateData = {
       ...data,
       Password: encriptedPassword,
       ConfirmPassword: encriptedPassword,
     };
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Creando un nuevo ususario",
+    });
+
     const response = await createUser(
       session?.user.access_token as string,
       updateData
@@ -94,6 +95,12 @@ export const ModalForm = ({
 
   const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
     setLoadingAlert(true);
+    const encriptedPassword = encriptedString(data?.Password as string);
+    const updateData = {
+      ...data,
+      Password: encriptedPassword,
+      ConfirmPassword: encriptedPassword,
+    };
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
       typeIcon: "loading",
@@ -101,7 +108,7 @@ export const ModalForm = ({
     });
     const response = await updateDataUser(
       session?.user.access_token as string,
-      data
+      updateData
     );
 
     if (response) {
@@ -143,6 +150,9 @@ export const ModalForm = ({
   useEffect(() => {
     if (userToEdit) saveDataToForm(userToEdit);
   }, [userToEdit]);
+
+  console.log(watch("isChangePassword"));
+  
   
   return (
     <>
@@ -230,7 +240,6 @@ export const ModalForm = ({
           {userToEdit && (
             <Box height="auto" justify="end">
               <FormControlLabel
-                value="end"
                 control={<CheckboxGeneral {...register("isChangePassword")} />}
                 label="¿Cambiar contraseña?"
                 labelPlacement="end"
