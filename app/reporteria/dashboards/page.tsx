@@ -33,7 +33,7 @@ export default function Dasboards() {
     setLoading(true);
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetDashboard`,
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetDashboard?PageNumber=1&RowsPerPage=2`,
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
@@ -141,7 +141,7 @@ export default function Dasboards() {
               {...{ timeout: index * 400 }}
             >
               <LinkGeneral
-                href={`/reporteria/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
+                href={`/dashboards/${dashboard.FIIDDASHBOARD}`}
                 target="_blank"
               >
                 <Box
