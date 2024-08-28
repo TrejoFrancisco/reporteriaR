@@ -1,6 +1,6 @@
 module.exports = {
     apps: [{
-      name: 'RetoReporteria',
+      name: 'RetoReporteria-Portal',
       script: 'C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js',
       args: 'run dev',
       instances: '5',       // Usa 'max' para usar todos los núcleos disponibles
@@ -8,4 +8,3 @@ module.exports = {
       interpreter: 'node',    // Especificamos el intérprete como Node.js
     }],
   };
-  
