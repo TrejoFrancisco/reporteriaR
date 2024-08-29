@@ -9,3 +9,9 @@ export interface Dashboard {
     FDFECHAULTIMAACTUALIZACION:     null;
     PATH:                           string;
 }
+
+export interface ResponseDataDashboard {
+    Dashboards: Dashboard[];
+    TotalPages: number;
+    TotalRecords: number;
+}

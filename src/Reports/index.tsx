@@ -305,6 +305,7 @@ export const ListReports = () => {
             <PaginiationGeneral
               count={dataReport?.TotalPages}
               page={paramsToGetData.PageNumber}
+              onChange={handleChange}
             />
           )}
         </Container>

@@ -42,6 +42,8 @@ export type ContainerProps = {
   rowgap?: string;
   widthBp1?: string;
   overflowy?: string;
+  top?: string;
+  bottom?: string;
 };
 
 export type BoxProps = {

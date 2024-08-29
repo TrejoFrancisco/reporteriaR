@@ -162,7 +162,7 @@ export const ListUsers = () => {
         display="grid"
         gridRows="auto 1fr 60px"
         columns="1fr"
-        overflow="auto"
+        // overflow="auto"
         placeitems="center"
         position="relative"
       >

@@ -1,27 +1,30 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { ButtonPrimary, Container } from "@/src//styles";
-import { HeaderProps } from "@/src/Header/types";
 import MenuIcon from "@mui/icons-material/Menu";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-export const Header = ({ openSideBar, setOpenSideBar }: HeaderProps) => {
+import { SideBarMenu } from "@/src/SideBar";
+import { ContainerHeader } from "./styles";
+
+export const Header = () => {
   const router = useRouter();
+  const [openSideBar, setOpenSideBar] = useState(false);
+
   return (
-    <Container
-      gridAreaBp1="1 / 2 / 2 / 3"
-      boxShadow="rgba(137, 140, 142, 0.06) 0px 4px 3px, rgba(114, 117, 120, 0.07) 0px 2px 5px"
-      justify="space-between"
-      padding="0 10px"
-      svgDisplayBp1="none"
-      justifyContentBp1="flex-end"
-      backgroundolor="rgb(255, 255, 255, 0.9)"
-      zindex="1"
-    >
+    <ContainerHeader>
       <MenuIcon
         style={{ color: "#2b4b8c", cursor: "pointer" }}
         fontSize="large"
         onClick={() => setOpenSideBar(true)}
+        sx={{
+          display: { xs: "flex", xl: "none" },
+        }}
       />
+
+      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
+
       <ButtonPrimary
         variant="contained"
         onClick={() =>
@@ -30,6 +33,6 @@ export const Header = ({ openSideBar, setOpenSideBar }: HeaderProps) => {
       >
         Cerrar sesión
       </ButtonPrimary>
-    </Container>
+    </ContainerHeader>
   );
 };

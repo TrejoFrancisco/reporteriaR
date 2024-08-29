@@ -1,23 +1,28 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import Grow from "@mui/material/Grow";
 import Collapse from "@mui/material/Collapse";
 import { usePathname } from "next/navigation";
 
-import {
-  CircleSpan,
-  Container,
-  LinkGeneral,
-  LoadingSecondarySmall,
-  SeparatorSpan,
-} from "@/src/styles";
-import { Figure, ImageGeneral, Box } from "@/src/styles";
+import { LoadingSecondarySmall } from "@/src/styles";
+import { Box } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficialBlanco.png";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import { SideBarProps, Menu, Submenu } from "@/src/SideBar/types";
 import { useSession } from "next-auth/react";
 import { IconsSideBar } from "../utils/icons";
 import { getAllMenu } from "../services/api/menu";
+import {
+  ContainerLogo,
+  ContainerSideBar,
+  SeparatorSpan,
+  SideBarBody,
+  SideBarHeader,
+  SideBarItem,
+  SideBarLink,
+  CircleSpan,
+  SideBarSubItemLink,
+} from "./styles";
+import Image from "next/image";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const pathname = usePathname();
@@ -44,7 +49,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
     setListSelectedMenusId(updateListId);
   };
 
-  const isSelectChilMenu = (submenu: Submenu[]) => {
+  const isSelectChildMenu = (submenu: Submenu[]) => {
     return submenu.some((menu) => pathname.includes(menu.RUTA));
   };
 
@@ -53,30 +58,10 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   }, [session?.user.access_token]);
 
   return (
-    <Container
-      backgroundolor="#1B2F6B"
-      gridAreaBp1="1 / 1 / 3 / 2"
-      position="absolute"
-      padding="20px"
-      flexDirection="column"
-      alignitems="center"
-      justify="start"
-      left={openSideBar ? "0" : "-100%"}
-      transition={"left 0.4s ease-in-out"}
-      positionBp1="relative"
-      transitionBp1="none"
-      leftB1="0"
-      zindex="3"
-    >
-      <Box
-        height="auto"
-        justify="space-between"
-        marginBottom="24px"
-        svgDisplayBp1="none"
-        justifyContentBp1="center"
-      >
-        <Figure width="180px" height="auto">
-          <ImageGeneral
+    <ContainerSideBar left={openSideBar ? "0" : "-100%"}>
+      <SideBarHeader>
+        <ContainerLogo>
+          <Image
             src={RetoLogo}
             alt="reto-company"
             style={{
@@ -84,10 +69,10 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
               width: "100%",
             }}
           />
-        </Figure>
+        </ContainerLogo>
         <CloseOutlinedIcon
           onClick={() => {
-            setOpenSideBar(false);
+            setOpenSideBar(!openSideBar);
           }}
           style={{
             cursor: "pointer",
@@ -95,63 +80,43 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
             color: "#fff",
             fontSize: "32px",
           }}
+          sx={{
+            display: { xs: "flex", xl: "none" },
+          }}
         />
-      </Box>
-      <SeparatorSpan
-        marginBottom="12px"
-        width="100%"
-        borderTop="1px solid rgb(231, 232, 232)"
-      />
+      </SideBarHeader>
+      <SeparatorSpan />
 
-      {loading ? (
-        <Box height="calc(100% - 60px)">
+      <SideBarBody justifycontent={loading ? "center" : "start"}>
+        {loading ? (
           <LoadingSecondarySmall />
-        </Box>
-      ) : (
-        <Container
-          height="calc(100% - 61px)"
-          flexDirection="column"
-          justify="start"
-          overflow="auto"
-        >
-          {dataMenu.map((item, index) => (
+        ) : (
+          dataMenu.map((item, index) => (
             <>
               <Grow
                 key={item.IDMENU}
                 in={true}
-                style={{ transformOrigin: "0 0 0", maxWidth: "280px" }}
-                {...{ timeout: index * 400 }}
+                style={{ transformOrigin: "0 0 0", width: "260px" }}
+                {...{ timeout: index * 200 }}
               >
                 {item.Submenu.length > 0 ? (
-                  <Box
+                  <SideBarItem
                     onClick={() => selectId(item.IDMENU)}
-                    cursor="pointer"
-                    display="grid"
-                    height="48px"
-                    minh="48px"
-                    justify="space-between"
-                    radius="6px"
-                    padding="8px 16px"
-                    columns="10% 65% 10%"
                     color={
-                      isSelectChilMenu(item.Submenu)
+                      isSelectChildMenu(item.Submenu)
                         ? "rgb(245, 245, 246)"
                         : "#fff"
                     }
-                    fontWeight="500"
                     border={
-                      isSelectChilMenu(item.Submenu)
+                      isSelectChildMenu(item.Submenu)
                         ? "1px solid rgba(114, 117, 120, 0.336)"
                         : "1px solid transparent"
                     }
-                    backgroundolor={
-                      isSelectChilMenu(item.Submenu)
+                    backgroundcolor={
+                      isSelectChildMenu(item.Submenu)
                         ? "rgba(179, 181, 183, 0.153)"
                         : ""
                     }
-                    hovercolor="rgb(238, 238, 239)"
-                    hoverbackground="rgba(114, 117, 120, 0.163)"
-                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
                   >
                     <IconsSideBar nameIcon={item.ICONO} />
                     {item.NOMBREMENU}
@@ -163,43 +128,32 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                           : "0deg"
                       }
                     />
-                  </Box>
+                  </SideBarItem>
                 ) : (
-                  <LinkGeneral
+                  <SideBarLink
                     href={`/reporteria${item.RUTA}`}
                     onClick={() => {
                       setOpenSideBar(false);
                     }}
-                    display="grid"
-                    height="48px"
-                    minh="48px"
-                    justify="space-between"
-                    radius="6px"
-                    padding="8px 16px"
-                    columns="10% 65% 10%"
                     color={
                       pathname === `/reporteria${item.RUTA}`
                         ? "rgb(245, 245, 246)"
                         : "#fff"
                     }
-                    fontWeight="500"
                     border={
                       pathname === `/reporteria${item.RUTA}`
                         ? "1px solid rgba(114, 117, 120, 0.336)"
                         : "1px solid transparent"
                     }
-                    backgroundolor={
+                    backgroundcolor={
                       pathname === `/reporteria${item.RUTA}`
                         ? "rgba(179, 181, 183, 0.153)"
                         : ""
                     }
-                    hovercolor="rgb(238, 238, 239)"
-                    hoverbackground="rgba(114, 117, 120, 0.163)"
-                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
                   >
                     <IconsSideBar nameIcon={item.ICONO} />
                     {item.NOMBREMENU}
-                  </LinkGeneral>
+                  </SideBarLink>
                 )}
               </Grow>
               <Collapse
@@ -211,37 +165,25 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                 }}
               >
                 {item.Submenu.map((subItem) => (
-                  <LinkGeneral
+                  <SideBarSubItemLink
                     key={subItem.IDMENU}
                     href={`reporteria${subItem.RUTA}`}
                     onClick={() => setOpenSideBar(false)}
-                    display="grid"
-                    height="48px"
-                    minh="48px"
-                    justify="space-between"
-                    radius="6px"
-                    columns="10% 65% 10%"
-                    padding="8px 16px"
-                    width="100%"
                     color={
                       pathname === `/reporteria${subItem.RUTA}`
                         ? "rgb(245, 245, 246)"
                         : "#fff"
                     }
-                    fontWeight="500"
                     border={
                       pathname === `/reporteria${subItem.RUTA}`
                         ? "1px solid rgba(114, 117, 120, 0.336)"
                         : "1px solid transparent"
                     }
-                    backgroundolor={
+                    backgroundcolor={
                       pathname === `/reporteria${subItem.RUTA}`
                         ? "rgba(179, 181, 183, 0.153)"
                         : ""
                     }
-                    hovercolor="rgb(238, 238, 239)"
-                    hoverbackground="rgba(114, 117, 120, 0.163)"
-                    hoverbordercolor="rgba(137, 140, 142, 0.112)"
                   >
                     <CircleSpan
                       scale={
@@ -249,13 +191,13 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                       }
                     />
                     {subItem.NOMBREMENU}
-                  </LinkGeneral>
+                  </SideBarSubItemLink>
                 ))}
               </Collapse>
             </>
-          ))}
-        </Container>
-      )}
-    </Container>
+          ))
+        )}
+      </SideBarBody>
+    </ContainerSideBar>
   );
 };

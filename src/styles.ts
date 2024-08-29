@@ -23,9 +23,10 @@ import {
 } from "./interfacesStyles";
 import Link from "next/link";
 
-const breakpoints = [280, 769, 1200];
+const breakpoints = [320, 480, 768, 976, 1440];
 
 const mq = breakpoints.map((bp) => `@media (min-width: ${bp}px)`);
+
 
 export const Container = styled.div<ContainerProps>`
   width: ${(props) => props.width};
@@ -57,8 +58,10 @@ export const Container = styled.div<ContainerProps>`
   border: ${(props) => props.border};
   row-gap: ${(props) => props.rowgap};
   overflow-y: ${(props) => props.overflowy};
+  top: ${(props) => props.top};
+  bottom: ${(props) => props.bottom};
 
-  ${mq[1]} {
+  ${mq[0]} {
     grid-template-columns: ${(props) => props.gridColumnsBp1};
     grid-area: ${(props) => props.gridAreaBp1};
     position: ${(props) => props.positionBp1};

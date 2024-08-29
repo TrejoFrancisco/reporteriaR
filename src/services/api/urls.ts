@@ -5,6 +5,7 @@ export const webServicesUrls = {
     login: `${env.BASE_URL}auth/login`,
   },
   dashboard: {
+    all: `${env.BASE_URL}Users/GetDashboard`,
     infoAll: `${env.BASE_URL}dashboards/getdashRT`,
   },
   menu: {
