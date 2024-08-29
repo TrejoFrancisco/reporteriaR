@@ -4,7 +4,6 @@ import Collapse from "@mui/material/Collapse";
 import { usePathname } from "next/navigation";
 
 import { LoadingSecondarySmall } from "@/src/styles";
-import { Box } from "@/src/styles";
 import RetoLogo from "@/src/images/logoRetoOficialBlanco.png";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import { SideBarProps, Menu, Submenu } from "@/src/SideBar/types";
