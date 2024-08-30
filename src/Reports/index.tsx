@@ -72,7 +72,6 @@ export const ListReports = () => {
         display="grid"
         gridRows="auto 1fr 60px"
         columns="1fr"
-        overflow="auto"
         placeitems="center"
         position="relative"
       >

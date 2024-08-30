@@ -151,9 +151,6 @@ export const ModalForm = ({
     if (userToEdit) saveDataToForm(userToEdit);
   }, [userToEdit]);
 
-  console.log(watch("isChangePassword"));
-  
-  
   return (
     <>
       <Modal

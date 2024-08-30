@@ -10,7 +10,7 @@ export default function HomeLayout({
     <div className="w-full h-full overflow-auto">
       <Header />
       <div className="h-16 w-5"></div>
-      <div className="w-full xl:pl-[300px]">
+      <div className="w-full h-full xl:pl-[300px]">
         {children}
       </div>
     </div>
