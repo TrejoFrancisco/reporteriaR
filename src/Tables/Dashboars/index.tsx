@@ -105,7 +105,7 @@ export const TableDashboars = ({
                   <LinkGeneral
                     fontWeight="500"
                     color="#5290C4"
-                    href={`reporteria/dashboards/${dashboard.FCNOMBREDASHBOARD}`}
+                    href={`dashboards/${dashboard.FIIDDASHBOARD}`}
                     target="_blank"
                     cursor="pointer"
                   >

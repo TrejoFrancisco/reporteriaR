@@ -50,6 +50,14 @@
     "eslint-config-next": "14.1.4",
     "postcss": "^8.4.41",
     "tailwindcss": "^3.4.10",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4",
+
+  },
+  "description": "This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).",
+  "main": "ecosystem.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
