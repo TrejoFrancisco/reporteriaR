@@ -12,7 +12,6 @@ const StyledTabs = styled((props: TabsOwnProps) => (
   />
 ))({
   "& .MuiTabs-indicator": {
-
     backgroundColor: "#4479B4",
     borderRadius: 6,
     height: "100%",

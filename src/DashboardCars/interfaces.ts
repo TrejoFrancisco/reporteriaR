@@ -1,49 +1,54 @@
-export interface Dashboard {
-  Fecha: string;
-  TotalRecibidasIVR: number;
-  TRANSFERIDASIVR: number;
-  AUTOATENDIDAS_IVR: number;
-  ABANDONADAS_IVR: number;
-  ILLAIVR: string;
-  ILLATOTAL: string;
-  AgentesNoDisponibles: number;
-  AgentesEnLlamada: number;
-  AgentesDisponibles: number;
+export interface DataIVR {
+  id: number;
+  text: string;
+  value: number | string;
+}
+
+interface Agentes {
+  id: number;
+  tiulo: string;
+  valor: number;
+  porcentaje: number;
+}
+
+interface InfoACD {
+  id: number;
+  title: string;
+  valor: number;
+}
+
+export interface LlamadasPorSkills {
+  id: number;
+  Title: string;
+  value: number | null;
+  percent: number;
+}
+
+interface InfoLLamadas {
+  id: number;
+  title: string;
+  valor: number | string;
+}
+
+interface IndicatorsON {
+  id: number;
+  text: string;
+  on: boolean;
+}
+
+export interface IVRData {
+  fecha: string;
+  dataIVR: DataIVR[];
+  protocolo: string;
   TotalDeAgentesConectados: number;
-  AgentesRRSS: number;
-  LlamadasEnHold: number;
-  Afect_al_Suministro: number;
-  SeguimientoSolicitud: number;
-  Riesgo_Peligros: number;
-  Sin_Informacion_WS: number;
-  Afectacion_SinLuzTot: number;
-  Hotline: number;
-  Solicitud_Serv_Gral: number;
-  Afectacion_Intermite: number;
-  Saldos_y_Pagos: number;
-  Contingencia: number;
-  Contrataciones: number;
-  Ejecutivo_Directo: number;
-  ClientesDistinguidos: number;
-  Sin_Info_Skill: number;
-  NULAS: number;
-  ATENDIDAS_ACD: number;
-  ABANDONADAS_ACD: number;
-  LlamadasEnCola: number;
-  TiempoMaximoDeLlamadasEnCola: string;
-  DuracionPromedioDeLlamada: string;
-  TransEncuesta: number;
-  NivelServicio: number;
-  ILLAACD: string;
-  Ocupacion: number;
   Disponibilidad: number;
-  Protocolo: string;
-  FlujoEmergencia: string;
-  FLujoDemanda: string;
-  FlujoFenomeno: string;
-  Q01Directo: string;
-  FlujoSeguimientoDirecto: string;
-  ID: number;
+  agentes: Agentes[];
+  illaACD: number;
+  infoACD: InfoACD[];
+  llamadasPorSkills: LlamadasPorSkills[];
+  infoLLamadas: InfoLLamadas[];
+  nivelServicio: number;
+  indicatorsON: IndicatorsON[];
 }
 
 export interface PropsGeneralIndicatorsSection {

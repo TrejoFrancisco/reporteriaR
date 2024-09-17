@@ -1,11 +1,10 @@
-"use client"
-
 import { Header } from "@/src/Header";
 export default function HomeLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+
   return (
     <div className="w-full h-full overflow-auto">
       <Header />

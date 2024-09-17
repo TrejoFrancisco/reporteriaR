@@ -1,8 +1,6 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { DateTime } from "luxon";
-
 import {
   Box,
   Container,
@@ -18,99 +16,32 @@ import { useEffect, useState } from "react";
 import Gauge from "@/src/Gauge";
 import Image from "next/image";
 import logoCfe from "@/src/images/logoCFE.png";
-import { Dashboard } from "./interfaces";
+import { IVRData } from "./interfaces";
 import { getDataDashboard } from "../services/api/dashboards";
 import { GeneralIndicatorSection } from "./GeneralIndicatorSection";
+import { backgroundACD, colorAgentes, llamadaColor } from "./utils";
+import { formatNumberWithCommas } from "../utils/formatNumber";
 
 export default function DashboardCars() {
   const { data: session } = useSession();
 
-  const [dataDashboard, setDataDashboard] = useState<Dashboard | null>(null);
-  const [protocol, setProtocol] = useState("Contingencia");
+  const [dataDashboard, setDataDashboard] = useState<IVRData | null>(null);
 
-  const dataDashboardIVR = {
-    dataIVR: [
-      { id: 1, text: "Total recibidas", value: 59533 },
-      { id: 2, text: "Transferidas a ACD", value: 50130 },
-      { id: 3, text: "Atendidas en IVR", value: 50130 },
-      { id: 4, text: "Abandonadas en IVR", value: 2860 },
-      { id: 5, text: "% ILLA IVR", value: "83.32%" },
-      { id: 6, text: "% ILLA Total", value: "90.42%" },
-    ],
-
-    protocolo: "NORMAL",
-
-    TotalDeAgentesConectados: 602,
-
-    Disponibilidad: 85.27,
-
-    agentes: [
-      { id: 1, tiulo: "Agentes en llamada", valor: 460, porcentaje: 80 },
-      { id: 2, tiulo: "Agentes Disponibles", valor: 120, porcentaje: 15 },
-      { id: 3, tiulo: "Agentes no disponibles", valor: 60, porcentaje: 8 },
-      { id: 4, tiulo: "Agentes no disponibles", valor: 60, porcentaje: 8 },
-      { id: 5, tiulo: "Agentes Out/RRSS", valor: 0, porcentaje: 0 },
-      { id: 6, tiulo: "LLamadas en Hold", valor: 0, porcentaje: 0 },
-    ],
-
-    illaACD: 80,
-
-    infoACD: [
-      { id: 1, title: "Atendidas ACD", valor: 29231 },
-      { id: 2, title: "Abandonadas ACD", valor: 1714 },
-      { id: 3, title: "Tranferidas a encuestas", valor: 26231 },
-    ],
-
-    llamadasPorSkills: [
-      { id: 1, Title: "Seguimiento Solicitud", value: 3248, percent: 100 },
-      { id: 2, Title: "Afectación al suministro", value: 3169, percent: 95 },
-      { id: 3, Title: "Afectación Sin Luz total", value: 2034, percent: 90 },
-      { id: 4, Title: "Saldos y pagos", value: 1543, percent: 49 },
-      { id: 5, Title: "Ejectutivo directo", value: 1262, percent: 45 },
-      { id: 6, Title: "Contrataciones", value: 1219, percent: 39 },
-      { id: 7, Title: "Hotline", value: 1092, percent: 30 },
-      { id: 8, Title: "Riesgos peligros", value: 980, percent: 28 },
-      { id: 9, Title: "Solicitud Serv Gral", value: 722, percent: 25 },
-      { id: 10, Title: "Afectación intermitente", value: 596, percent: 15 },
-      { id: 11, Title: "Contigencia", value: 108, percent: 3 },
-      { id: 12, Title: "Sin información WS", value: 26, percent: 2 },
-      { id: 13, Title: "Sin info skill", value: 0, percent: 0 },
-      { id: 14, Title: "Clientes Distinguidos", value: 0, percent: 0 },
-    ],
-
-    infoLLamadas: [
-      {id: 1, title: "Llamadas en cola", valor: "0"},
-      {id: 2, title: "Tiempo maximo de llamadas en cola", valor: "00:07"},
-      {id: 3, title: "Duracion de llamdas (Promedio)", valor: "03:40"},
-
-    ],
-
-    nivelServicio: 81.56,
-    
-    indicatorsON: [
-      { id: 1, text: "Flujos alternos", on: false },
-      { id: 2, text: "Ejecutivo Directo", on: false },
-      { id: 3, text: "Fenómeno natural", on: false },
-      { id: 4, text: "Q01 Directo", on: true },
-      { id: 5, text: "Seguimiento solicitudes directo", on: false },
-      { id: 6, text: "Automatización 1", on: true },
-      { id: 7, text: "Automatización 2", on: false },
-    ],
-  };
-
-  const getAllInfoReport = async () => {
+  const getAllInfoDashboard = async () => {
     const response = await getDataDashboard(
       session?.user.access_token as string
     );
+
     if (response) {
       setDataDashboard(response);
       return;
     }
   };
+
   useEffect(() => {
     if (session?.user.access_token) {
-      getAllInfoReport();
-      const interval = setInterval(getAllInfoReport, 300000);
+      getAllInfoDashboard();
+      const interval = setInterval(getAllInfoDashboard, 300000);
       return () => clearInterval(interval);
     }
   }, [session?.user.access_token]);
@@ -121,7 +52,7 @@ export default function DashboardCars() {
         overflow="auto"
         flexDirection="column"
         justify="start"
-        backgroundolor="rgb(245, 245, 246)"
+         backgroundcolor="rgb(245, 245, 246)"
         gap="1rem"
         padding="0 1rem"
       >
@@ -167,9 +98,7 @@ export default function DashboardCars() {
             padding="0 1rem"
             borderradius="6px"
           >
-            {DateTime.fromISO(dataDashboard?.Fecha as string, { zone: "utc" })
-              .setLocale("es")
-              .toFormat("cccc d 'de' LLLL yyyy HH:mm:ss")}
+            {dataDashboard?.fecha}
           </Text>
         </Box>
 
@@ -180,14 +109,9 @@ export default function DashboardCars() {
           gap="1rem"
           justify="center"
         >
-          <GeneralIndicatorSection
-            ABANDONADAS_IVR={dataDashboard?.ABANDONADAS_IVR}
-            AUTOATENDIDAS_IVR={dataDashboard?.AUTOATENDIDAS_IVR}
-            ILLAIVR={dataDashboard?.ILLAIVR}
-            ILLATOTAL={dataDashboard?.ILLATOTAL}
-            TRANSFERIDASIVR={dataDashboard?.TRANSFERIDASIVR}
-            TotalRecibidasIVR={dataDashboard?.TotalRecibidasIVR}
-          />
+          {dataDashboard?.dataIVR.map((ivr) => (
+            <GeneralIndicatorSection key={ivr.id} {...ivr} />
+          ))}
         </Container>
 
         <Container
@@ -200,7 +124,7 @@ export default function DashboardCars() {
         >
           <Container
             height="auto"
-            backgroundolor="#fff"
+             backgroundcolor="#fff"
             boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
             radius="6px"
             padding="16px"
@@ -223,7 +147,7 @@ export default function DashboardCars() {
                 padding="1rem 0"
                 height="auto"
                 backgroundcolor={
-                  protocol === "Contingencia"
+                  dataDashboard?.protocolo === "CONTINGENCIA"
                     ? "rgb(241, 57, 59)"
                     : "rgb(0, 154, 68)"
                 }
@@ -231,10 +155,12 @@ export default function DashboardCars() {
                 color="#fff"
                 fontWeight="600"
                 fontSize="1.5rem"
-                animationName={protocol === "Contingencia" ? TextPulse : ""}
+                animationName={
+                  dataDashboard?.protocolo === "CONTINGENCIA" ? TextPulse : ""
+                }
                 animationControl="5s ease 0s infinite normal none"
               >
-                {protocol}
+                {dataDashboard?.protocolo}
               </Text>
             </Box>
             <Box height="auto" gap="12px" width="160px" flexDirection="column">
@@ -245,63 +171,26 @@ export default function DashboardCars() {
                 width="72px"
                 radius="50%"
                 aspectratio="1 / 1"
-                backgroundolor="#009A44"
+                backgroundcolor="#009A44"
                 color="#fff"
                 fontWeight="600"
                 fontsize="1.25rem"
               >
-                650
+                {dataDashboard?.TotalDeAgentesConectados}
               </Indicator>
             </Box>
-            <ProgressCircle
-              color="rgb(12, 116, 228)"
-              width="160px"
-              progress={75}
-              size={72}
-              title="Agentes en llamada"
-              text="480"
-              backgroundcolor="rgba(12, 116, 228, 0.2)"
-            />
 
-            <ProgressCircle
-              width="160px"
-              color="rgb(0, 154, 68)"
-              progress={20}
-              size={72}
-              title="Agentes Disponibles"
-              text="120"
-              backgroundcolor="rgba(0, 154, 67, 0.2)"
-            />
-
-            <ProgressCircle
-              width="160px"
-              color="rgb(241, 57, 59)"
-              progress={15}
-              size={72}
-              title="Agentes no disponibles"
-              text="80"
-              backgroundcolor="rgba(241, 57, 60, 0.2)"
-            />
-            <ProgressCircle
-              width="160px"
-              color="rgb(142, 58, 128)"
-              progress={0}
-              size={72}
-              title="Agentes Out/RRSS"
-              text="0"
-              backgroundcolor="rgba(142, 58, 128, 0.2)"
-            />
-
-            <ProgressCircle
-              width="160px"
-              color="rgb(0, 178, 169)"
-              progress={0}
-              size={72}
-              title="Llamadas en Hold"
-              text="0"
-              backgroundcolor="rgba(0, 178, 169, 0.2)"
-            />
-
+            {dataDashboard?.agentes.map((agente) => (
+              <ProgressCircle
+                key={agente.id}
+                width="160px"
+                progress={agente.porcentaje}
+                size={72}
+                title={agente.tiulo}
+                text={`${agente.valor}`}
+                {...colorAgentes(agente.id)}
+              />
+            ))}
             <Box
               flexDirection="column"
               gap="0.875rem"
@@ -323,7 +212,7 @@ export default function DashboardCars() {
                 fontWeight="600"
                 fontSize="1.25rem"
               >
-                80.56%
+                {dataDashboard?.Disponibilidad}%
               </Text>
             </Box>
           </Container>
@@ -331,7 +220,7 @@ export default function DashboardCars() {
           <Container
             radius="6px"
             height="auto"
-            backgroundolor="#fff"
+             backgroundcolor="#fff"
             padding="1.5rem"
             boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
             flexWrap="wrap"
@@ -341,59 +230,33 @@ export default function DashboardCars() {
             <Container widthBp1="195px" flexWrap="wrap" gap="1rem">
               <ProgressCircle
                 color="rgb(0, 154, 68)"
-                progress={80}
+                progress={dataDashboard?.illaACD ?? 0}
                 size={100}
                 title="ILLA ACD"
-                text="80%"
+                text={`${dataDashboard?.illaACD}%`}
                 backgroundcolor="rgba(0, 154, 67, 0.2)"
-                fontSize="1.75rem"
+                fontSize="1.5rem"
                 titleFontSize="1.25rem"
               />
 
-              <Box
-                height="auto"
-                backgroundolor="rgb(0, 154, 68)"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-              >
-                <Text color="#fff">Atendidas ACD</Text>
-                <Text color="#fff" fontSize="2.5rem" fontWeight="600">
-                  29,231
-                </Text>
-              </Box>
-
-              <Box
-                height="auto"
-                backgroundolor="rgb(241, 57, 59)"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-              >
-                <Text color="#fff">Abandonados ACD</Text>
-                <Text color="#fff" fontSize="2.5rem" fontWeight="600">
-                  1,714
-                </Text>
-              </Box>
-              <Box
-                height="auto"
-                backgroundolor="rgb(142, 58, 128)"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-              >
-                <Text color="#fff" textAlign="center">
-                  Transferidas a encuesta
-                </Text>
-                <Text color="#fff" fontSize="2.5rem" fontWeight="600">
-                  26,231
-                </Text>
-              </Box>
+              {dataDashboard?.infoACD.map((acd) => (
+                <Box
+                  key={acd.id}
+                  height="auto"
+                  gap="0.5rem"
+                  radius="6px"
+                  padding="0.5rem"
+                  flexDirection="column"
+                  {...backgroundACD(acd.id)}
+                >
+                  <Text color="#fff">{acd.title}</Text>
+                  <Text color="#fff" fontSize="2.5rem" fontWeight="600">
+                    {formatNumberWithCommas(acd.valor)}
+                  </Text>
+                </Box>
+              ))}
             </Container>
-            <ListProgress />
+            <ListProgress data={dataDashboard?.llamadasPorSkills} />
           </Container>
 
           <Container
@@ -404,92 +267,45 @@ export default function DashboardCars() {
           >
             <Box
               maxwidth="220px"
-              backgroundolor="#fff"
+              backgroundcolor="#fff"
               radius="6px"
               boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
               flexwrap="wrap"
               padding="1rem"
               gap="1rem"
             >
-              <Box
-                height="auto"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-                border="1px solid rgb(12, 116, 228)"
-              >
-                <Text
-                  color="rgb(12, 116, 228)"
-                  fontWeight="600"
-                  fontSize="0.875rem"
+              {dataDashboard?.infoLLamadas.map((llamada) => (
+                <Box
+                  key={llamada.id}
+                  height="auto"
+                  gap="0.5rem"
+                  radius="6px"
+                  padding="0.5rem"
+                  flexDirection="column"
+                  border={`1px solid ${llamadaColor(llamada.id)}`}
                 >
-                  Llamadas en cola
-                </Text>
-                <Text
-                  color="rgb(12, 116, 228)"
-                  fontSize="2.25rem"
-                  fontWeight="600"
-                >
-                  0
-                </Text>
-              </Box>
-
-              <Box
-                height="auto"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-                border="1px solid rgb(0, 154, 68)"
-              >
-                <Text
-                  color="rgb(0, 154, 68)"
-                  fontWeight="600"
-                  textAlign="center"
-                  fontSize="0.875rem"
-                >
-                  Tiempo máximo de llamadas en cola
-                </Text>
-                <Text
-                  color="rgb(0, 154, 68)"
-                  fontSize="2.25rem"
-                  fontWeight="600"
-                >
-                  00:07
-                </Text>
-              </Box>
-
-              <Box
-                height="auto"
-                gap="0.5rem"
-                radius="6px"
-                padding="0.5rem"
-                flexDirection="column"
-                border="1px solid rgb(142, 58, 128)"
-              >
-                <Text
-                  color="rgb(142, 58, 128)"
-                  fontWeight="600"
-                  textAlign="center"
-                  fontSize="0.875rem"
-                >
-                  Duración de llamada (Promedio)
-                </Text>
-                <Text
-                  color="rgb(142, 58, 128)"
-                  fontSize="2.25rem"
-                  fontWeight="600"
-                >
-                  03:40
-                </Text>
-              </Box>
-
-              <Gauge value={81.56} />
+                  <Text
+                    color={llamadaColor(llamada.id)}
+                    fontWeight="600"
+                    fontSize="0.875rem"
+                    textAlign="center"
+                  >
+                    {llamada.title}
+                  </Text>
+                  <Text
+                    color={llamadaColor(llamada.id)}
+                    fontSize="2.25rem"
+                    fontWeight="600"
+                  >
+                    {llamada.valor}
+                  </Text>
+                </Box>
+              ))}
+              <Gauge value={dataDashboard?.nivelServicio ?? 0} />
             </Box>
             <Box
               maxwidth="180px"
-              backgroundolor="#fff"
+              backgroundcolor="#fff"
               border="6px"
               boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
               gap="1rem"
@@ -497,7 +313,7 @@ export default function DashboardCars() {
               radius="6px"
               padding="1rem"
             >
-              {/* {dataDashboard.indicatorsON.map((indicator) => (
+              {dataDashboard?.indicatorsON.map((indicator) => (
                 <Text
                   key={indicator.id}
                   width="136px"
@@ -513,7 +329,7 @@ export default function DashboardCars() {
                 >
                   {indicator.text}
                 </Text>
-              ))} */}
+              ))}
             </Box>
           </Container>
         </Container>

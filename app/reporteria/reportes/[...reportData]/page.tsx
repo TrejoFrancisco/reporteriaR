@@ -28,7 +28,7 @@ import { schemaFilteredReport } from "./validationsReport";
 import { TableReportDetail } from "@/src/Tables/ReportsDetails";
 
 export default function Report({ params }: ReportProps) {
-  const { data: session } = useSession();
+
   const [filteredDataReport, setFilteredDataReport] = useState<ReportsFoundData[]>(
     []
   );
@@ -42,6 +42,8 @@ export default function Report({ params }: ReportProps) {
   } = useForm<DateDataReport>({
     resolver: yupResolver(schemaFilteredReport),
   });
+  const { data: session } = useSession();
+
   const { startDate, typeDate } = watch();
 
   const TypeDate = [
@@ -100,6 +102,7 @@ export default function Report({ params }: ReportProps) {
         message: "La fecha final no puede ser antes que la inicial",
       });
     }
+    
   };
 
   return (
@@ -247,7 +250,7 @@ export default function Report({ params }: ReportProps) {
           <Box
             flexDirection="column"
             height="100%"
-            backgroundolor="#fff"
+            backgroundcolor="#fff"
             radius="6px"
             boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
             padding="0 30px"

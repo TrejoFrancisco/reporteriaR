@@ -26,7 +26,7 @@ export const CardsView = ({ filteredDataReport }: PropsCardReports) => {
         >
           <Box
             padding="8px"
-            backgroundolor="#fff"
+             backgroundcolor="#fff"
             width="100%"
             height="100%"
             radius="6px"

@@ -5,8 +5,6 @@ import { SectionAlternatingFlow } from "./SectionAlternatingFlow";
 import { SectionActiveQ01 } from "./SectionActiveQ01";
 import { SectionActiveExecutive } from "./SectionActiveExecutive";
 import { SectionRequestTracking } from "./SectionRequestTracking";
-import { SectionMessageHistory } from "./SectionMessageHistory";
-import { SectionLadas } from "./SectionLadas";
 
 export const FlowView = () => {
   return (

@@ -5,7 +5,7 @@ export type CircularProgressProps = {
   height?: string;
   progress: number;
   title?: string;
-  text?: string;
+  text?: string | number;
   size?: number;
   fontSize?: string;
   titleFontSize?: string;

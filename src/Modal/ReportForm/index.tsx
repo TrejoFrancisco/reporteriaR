@@ -56,7 +56,7 @@ export const ModalReportForm = ({
       <Container
         width="100%"
         height="80%"
-        backgroundolor="#fff"
+         backgroundcolor="#fff"
         radius="1.5rem"
         flexDirection="column"
         padding="1.5rem"

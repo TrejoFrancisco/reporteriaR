@@ -11,7 +11,7 @@ export type ContainerProps = {
   margin?: string;
   position?: string;
   flexWrap?: string;
-  backgroundolor?: string;
+   backgroundcolor?: string;
   columns?: string;
   gridRows?: string;
   gridColumnsBp1?: string;
@@ -60,7 +60,7 @@ export type BoxProps = {
   widthBp1?: string;
   widthBp2?: string;
   heightBp2?: string;
-  backgroundolor?: string;
+  backgroundcolor?: string;
   radius?: string;
   border?: string;
   maxwidth?: string;
@@ -115,7 +115,7 @@ export type FromProps = {
   widthBp1?: string;
   widthBp2?: string;
   heightBp2?: string;
-  backgroundolor?: string;
+   backgroundcolor?: string;
   radius?: string;
   border?: string;
   maxwidth?: string;
@@ -178,6 +178,7 @@ export type TextProps = {
   animationName?: Keyframes | string;
   animationControl?: string;
   maxwidth?: string;
+  right?: string;
 };
 
 export type ImageProps = {

@@ -127,7 +127,7 @@ export const DashboardFenomeno = () => {
       justify="start"
       flexDirection="column"
       boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-      backgroundolor="#fff"
+       backgroundcolor="#fff"
       radius="6px"
       gridRows="1fr 80px"
       columns="1fr"

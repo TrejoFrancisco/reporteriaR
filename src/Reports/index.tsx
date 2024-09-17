@@ -25,10 +25,17 @@ import {
 import { DataReportResponse } from "./interfaces";
 import { TableReports } from "@/src/Tables/Reports";
 import { getDataReport } from "../services/api/reports";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../lib/authOptions";
 
-export const ListReports = () => {
-  const router = useRouter();
+export const ListReports = async() => {
+
+  // const data = await getServerSession(authOptions);
+  
+  // console.log(data?.user.access_token);
   const { data: session } = useSession();
+  
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [dataReport, setDataReport] = useState<DataReportResponse | null>(null);
   const [paramsToGetData, setParamsToGetData] = useState({
@@ -64,16 +71,13 @@ export const ListReports = () => {
       getListReport();
     }
   }, [session?.user.access_token]);
-
+  // console.log("render desde el server");
   return (
+
+
+    
     <>
-      <Container
-        justify="center"
-        display="grid"
-        gridRows="auto 1fr 60px"
-        columns="1fr"
-        placeitems="center"
-        position="relative"
+      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 place-items-center relative w-full h-full"
       >
         <Box
           height="auto"
@@ -170,7 +174,7 @@ export const ListReports = () => {
               >
                 <Box
                   padding="8px"
-                  backgroundolor="#fff"
+                  backgroundcolor="#fff"
                   width="100%"
                   height="100%"
                   radius="6px"
@@ -279,7 +283,7 @@ export const ListReports = () => {
           justify="start"
           flexDirection="column"
           boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          backgroundolor="#fff"
+           backgroundcolor="#fff"
           radius="6px"
           gridRows="1fr 80px"
           columns="1fr"
@@ -308,7 +312,7 @@ export const ListReports = () => {
             />
           )}
         </Container>
-      </Container>
+      </div>
       <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
           color="primary"

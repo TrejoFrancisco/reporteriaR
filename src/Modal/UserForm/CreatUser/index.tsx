@@ -164,7 +164,7 @@ export const ModalForm = ({
         <Form
           width="100%"
           height="80%"
-          backgroundolor="#fff"
+           backgroundcolor="#fff"
           radius="1.5rem"
           padding="1.5rem"
           maxwidth="600px"
