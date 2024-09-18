@@ -43,7 +43,7 @@ export const DashboardFenomeno = () => {
   };
 
   return (
-    <ContainerMain>
+    <div className="w-full h-full grid-cols-1 content-start relative">
       <Box
         height="auto"
         justify="center"
@@ -106,35 +106,6 @@ export const DashboardFenomeno = () => {
       </Box>
 
       <OptionView />
-      {/* <Container
-      display="grid"
-      columns="repeat(auto-fit, minmax(230px, 320px))"
-      gap="16px"
-      gridautorows="min-content"
-      displayBp1="none"
-      placeitems="center"
-      overflow="auto"
-      padding="1.5rem"
-    >
-    </Container> */}
-
-      {/* <Container
-      padding="1.5rem 1.5rem 0 1.5rem"
-      width="98%"
-      height="97%"
-      display="none"
-      displayBp1="grid"
-      justify="start"
-      flexDirection="column"
-      boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-       backgroundcolor="#fff"
-      radius="6px"
-      gridRows="1fr 80px"
-      columns="1fr"
-      justifyitems="center"
-    >
-
-    </Container> */}
-    </ContainerMain>
+    </div>
   );
 };

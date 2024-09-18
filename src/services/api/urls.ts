@@ -14,6 +14,14 @@ export const webServicesUrls = {
   group: {
     all: `${env.BASE_URL}Admin/GetGrupos`,
   },
+  naturalPhonomenon:{
+    messages: {
+      all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
+      create: `${env.BASE_URL}`,
+      delete: `${env.BASE_URL}`,
+      update: `${env.BASE_URL}`,
+    }
+  },
   report: {
     all: `${env.BASE_URL}Users/GetReportes`,
   },

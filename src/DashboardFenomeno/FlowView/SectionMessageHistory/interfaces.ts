@@ -3,15 +3,22 @@ export interface itemSelected {
   label: string;
 }
 
-export interface InfoMessage {
-  id: number;
-  usuario: string;
-  fecha: string;
-  text: string;
-  active: boolean;
-  status: string;
-}
 export interface PropsContainerGrid{
   dataListMessage: InfoMessage[];
   setOpenModalConfirm: React.Dispatch<React.SetStateAction<boolean>>
+}
+
+interface InfoMessage {
+  ID: number;
+  FECHAINSERTADO: string;
+  USUARIO: string;
+  MENSAJE: string;
+  ESTATUS: boolean;
+}
+
+export interface MensajesData {
+  Mensajes: InfoMessage[];
+  rt: number;
+  pt: number;
+  pa: number;
 }

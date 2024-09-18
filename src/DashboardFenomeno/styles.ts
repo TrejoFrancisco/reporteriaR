@@ -15,7 +15,6 @@ export const ContainerMain = styled.div`
   width: 100%;
   height: 100%;
   display: grid;
-  overflow: auto;
   grid-template-columns: 1fr;
   align-content: start;
   position: relative;
@@ -23,7 +22,7 @@ export const ContainerMain = styled.div`
 
 export const ContainerAutomation = styled.div`
   width: 100%;
-  height: auto;
+  height: 100%;
   display: flex;
   flex-direction: column;
   row-gap: 20px;
@@ -134,10 +133,14 @@ export const Label = styled.label<PropsTextColor>`
 
 export const SectionMessages = styled.div`
   width: 100%;
-  height: auto;
-  display: flex;
+  display: grid;
+  /* height: 100%; */
+  justify-items: center;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+  grid-template-rows: 1fr 80px;
+  grid-template-columns: 1fr;
   border-radius: 6px;
   box-shadow: rgba(114, 117, 120, 0.14) 0px 9px 16px,
     rgba(179, 181, 183, 0.38) 0px 2px 2px;

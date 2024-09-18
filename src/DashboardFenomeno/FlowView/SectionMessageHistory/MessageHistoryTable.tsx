@@ -71,7 +71,7 @@ export default function MessageHistoryTable({
         <TableBody>
           {dataListMessage.map((message, index) => (
             <Grow
-              key={message.id}
+              key={message.ID}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
               {...{ timeout: index * 400 }}
@@ -90,7 +90,7 @@ export default function MessageHistoryTable({
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {message.id}
+                  {message.ID}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -99,7 +99,7 @@ export default function MessageHistoryTable({
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {message.usuario}
+                  {message.USUARIO}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -108,7 +108,7 @@ export default function MessageHistoryTable({
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {message.fecha}
+                  {message.FECHAINSERTADO}
                 </StyledTableCell>
                 <StyledTableCell
                   fontWeight="500"
@@ -117,7 +117,7 @@ export default function MessageHistoryTable({
                   bordertop="1px solid rgb(231, 232, 232)"
                   textalign="center"
                 >
-                  {message.text}
+                  {message.MENSAJE}
                 </StyledTableCell>
 
                 <StyledTableCell
@@ -128,7 +128,7 @@ export default function MessageHistoryTable({
                   textalign="center"
                 >
                   <SwitchGeneral
-                    checked={message.active}
+                    checked={message.ESTATUS}
                     // value={message.FIACTIVO}
                     // onChange={(e) => updateUserStatus(e, user.FIIDUSUARIO)}
                   />
