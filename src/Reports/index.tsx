@@ -1,94 +1,103 @@
-"use client";
+// "use client";
 
-import { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-import Grow from "@mui/material/Grow";
-import SearchIcon from "@mui/icons-material/Search";
+// import { useEffect, useState } from "react";
+// import { useSession } from "next-auth/react";
+// import { useRouter } from "next/navigation";
+// import OutlinedInput from "@mui/material/OutlinedInput";
+// import InputLabel from "@mui/material/InputLabel";
+// import InputAdornment from "@mui/material/InputAdornment";
+// import Grow from "@mui/material/Grow";
+// import SearchIcon from "@mui/icons-material/Search";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
-import Fab from "@mui/material/Fab";
-import AddIcon from "@mui/icons-material/Add";
-import Tooltip from "@mui/material/Tooltip";
-import IconButton from "@mui/material/IconButton";
+// import Fab from "@mui/material/Fab";
+// import AddIcon from "@mui/icons-material/Add";
+// import Tooltip from "@mui/material/Tooltip";
+// import IconButton from "@mui/material/IconButton";
 
-import {
-  Container,
-  Box,
-  Text,
-  FormControlGeneral,
-  PaginiationGeneral,
-  LoadingPrimarySmall,
-} from "@/src/styles";
-import { DataReportResponse } from "./interfaces";
-import { TableReports } from "@/src/Tables/Reports";
+// import {
+//   Container,
+//   Box,
+//   Text,
+//   FormControlGeneral,
+//   PaginiationGeneral,
+//   LoadingPrimarySmall,
+// } from "@/src/styles";
+// import { DataReportResponse } from "./interfaces";
+// import { TableReports } from "@/src/Tables/Reports";
 import { getDataReport } from "../services/api/reports";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
+import { ListResportsProps } from "./interfaces";
+import { SearchGeneral } from "../Search";
 
-export const ListReports = async() => {
-
-  // const data = await getServerSession(authOptions);
-  
-  // console.log(data?.user.access_token);
-  const { data: session } = useSession();
-  
-  const router = useRouter();
-  const [loading, setLoading] = useState(true);
-  const [dataReport, setDataReport] = useState<DataReportResponse | null>(null);
-  const [paramsToGetData, setParamsToGetData] = useState({
-    PageNumber: 1,
+export const ListReports = async ({
+  pageNumber,
+  search,
+}: ListResportsProps) => {
+  const paramsToGetData = {
+    PageNumber: pageNumber,
     RowsPerPage: 10,
-    Search: "",
-  });
-
-  const getListReport = async () => {
-    setLoading(true);
-    const response = await getDataReport(
-      session?.user.access_token as string,
-      paramsToGetData
-    );
-    if (response) {
-      setDataReport(response);
-      setLoading(false);
-      return;
-    }
-    setLoading(false);
+    Search: search,
   };
 
-  const handleRouter = (reportName: string, id: number) => {
-    router.push(`/reporteria/reportes/${reportName}/${id}`);
-  };
+  const data = await getServerSession(authOptions);
+  const listReports = await getDataReport(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+  console.log(listReports);
 
-  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setParamsToGetData({ ...paramsToGetData, PageNumber: value });
-  };
+  // const router = useRouter();
+  // const [loading, setLoading] = useState(true);
+  // const [dataReport, setDataReport] = useState<DataReportResponse | null>(null);
+  // const [paramsToGetData, setParamsToGetData] = useState({
+  //   PageNumber: 1,
+  //   RowsPerPage: 10,
+  //   Search: "",
+  // });
 
-  useEffect(() => {
-    if (session?.user.access_token) {
-      getListReport();
-    }
-  }, [session?.user.access_token]);
-  // console.log("render desde el server");
+  // const getListReport = async () => {
+  //   setLoading(true);
+  //   const response = await getDataReport(
+  //     session?.user.access_token as string,
+  //     paramsToGetData
+  //   );
+  //   if (response) {
+  //     setDataReport(response);
+  //     setLoading(false);
+  //     return;
+  //   }
+  //   setLoading(false);
+  // };
+
+  // const handleRouter = (reportName: string, id: number) => {
+  //   router.push(`/reporteria/reportes/${reportName}/${id}`);
+  // };
+
+  // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
+  //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
+  // };
+
+  // useEffect(() => {
+  //   if (session?.user.access_token) {
+  //     getListReport();
+  //   }
+  // }, [session?.user.access_token]);
+  console.log("render desde el server");
   return (
-
-
-    
     <>
-      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 place-items-center relative w-full h-full"
-      >
-        <Box
-          height="auto"
-          justify="center"
-          flexwrap="wrap"
-          gap="1rem"
-          display="grid"
-          columnsBp2="70px 50% 40%"
-          padding="1.5rem 2rem"
-          justifyitems="center"
-          justifyitemsBp2="start"
+      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 place-items-center relative w-full h-full">
+        <div
+          className="grid p-6 w-full grid-rows-3 h-64 bg-red-600 place-items-center"
+          // height="auto"
+          // justify="center"
+          // flexwrap="wrap"
+          // gap="1rem"
+          // display="grid"
+          // columnsBp2="70px 50% 40%"
+          // padding="1.5rem 2rem"
+          // justifyitems="center"
+          // justifyitemsBp2="start"
         >
           <InsertChartIcon
             sx={{
@@ -100,51 +109,30 @@ export const ListReports = async() => {
               color: "rgb(91, 160, 195)",
             }}
           />
-          <Box
-            width="auto"
-            height="auto"
-            gap="0.5rem"
-            flexDirection="column"
-            alignitems="center"
-            widthBp2="100%"
-            alignitemsBp2="start"
+          <div
+            className="flex flex-col items-center"
+
+            // width="auto"
+            // height="auto"
+            // gap="0.5rem"
+            // flexDirection="column"
+            // alignitems="center"
+            // widthBp2="100%"
+            // alignitemsBp2="start"
           >
-            <Text fontSize="1.5rem" maxwidth="500px" fontWeight="600">
+            <h2 className="text-2xl font-bold">
               Reportes
-            </Text>
+            </h2>
 
-            <Text fontSize="1rem" textAlign="start" color="rgb(114, 117, 120)">
+            <h3 className="text-rgb(114, 117, 120)">
               Se muestran todos los reportes
-            </Text>
-          </Box>
+            </h3>
+          </div>
+          <SearchGeneral />
+        </div>
 
-          <FormControlGeneral variant="outlined" style={{ width: "100%" }}>
-            <InputLabel htmlFor="outlined-adornment-text">
-              Buscar reportes
-            </InputLabel>
-            <OutlinedInput
-              id="outlined-adornment-text"
-              type="search"
-              value={paramsToGetData.Search}
-              onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                setParamsToGetData({
-                  ...paramsToGetData,
-                  Search: event.target.value,
-                });
-              }}
-              endAdornment={
-                <InputAdornment position="end">
-                  <Tooltip title="Buscar" placement="top" arrow>
-                    <IconButton onClick={() => getListReport()}>
-                      <SearchIcon />
-                    </IconButton>
-                  </Tooltip>
-                </InputAdornment>
-              }
-              label="Buscar reportes"
-            />
-          </FormControlGeneral>
-        </Box>
+
+        {/* </Box>
         <Container
           display="grid"
           columns="repeat(auto-fit, minmax(230px, 320px))"
@@ -260,9 +248,9 @@ export const ListReports = async() => {
                 </Box>
               </Grow>
             ))}
-        </Container>
+        </Container> */}
 
-        {dataReport && dataReport.TotalRecords > 0 && (
+        {/* {dataReport && dataReport.TotalRecords > 0 && (
           <PaginiationGeneral
             count={dataReport?.TotalPages}
             sx={{
@@ -311,9 +299,9 @@ export const ListReports = async() => {
               onChange={handleChange}
             />
           )}
-        </Container>
+        </Container> */}
       </div>
-      <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
+      {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
           color="primary"
           aria-label="add"
@@ -330,7 +318,7 @@ export const ListReports = async() => {
         >
           <AddIcon />
         </Fab>
-      </Tooltip>
+      </Tooltip> */}
     </>
   );
 };

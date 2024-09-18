@@ -130,7 +130,10 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                   </SideBarItem>
                 ) : (
                   <SideBarLink
-                    href={`/reporteria${item.RUTA}`}
+                    href={{
+                      pathname: `/reporteria${item.RUTA}`,
+                      query: { currentPage: 1, search: "" },
+                    }}
                     onClick={() => {
                       setOpenSideBar(false);
                     }}
