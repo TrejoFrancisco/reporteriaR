@@ -18,3 +18,20 @@ export const getDataNaturalPhonomenon = async (
       return null;
     }
   };
+
+  export const createMessagePhonomenon = async (
+    token: string,
+    message: { mensaje: string }
+  ) => {
+    try {
+      const response = await axios.post(webServicesUrls.naturalPhonomenon.messages.create, message, {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return response.data.data;
+    } catch (error) {
+      return null;
+    }
+  };

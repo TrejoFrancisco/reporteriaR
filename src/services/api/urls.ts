@@ -17,7 +17,7 @@ export const webServicesUrls = {
   naturalPhonomenon:{
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
-      create: `${env.BASE_URL}`,
+      create: `${env.BASE_URL}PortalContingencias/registraMensaje`,
       delete: `${env.BASE_URL}`,
       update: `${env.BASE_URL}`,
     }

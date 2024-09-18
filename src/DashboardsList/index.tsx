@@ -47,6 +47,9 @@ export const DashboardList = () => {
       paramsToGetData
     );
 
+    console.log(response);
+    
+
     if (response) {
       setDataDashboard(response);
       setLoading(false);
