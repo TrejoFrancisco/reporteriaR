@@ -22,7 +22,7 @@ import InsertChartIcon from "@mui/icons-material/InsertChart";
 //   PaginiationGeneral,
 //   LoadingPrimarySmall,
 // } from "@/src/styles";
-// import { DataReportResponse } from "./interfaces";
+import { DataReportResponse } from "./interfaces";
 // import { TableReports } from "@/src/Tables/Reports";
 import { getDataReport } from "../services/api/reports";
 import { getServerSession } from "next-auth";
@@ -41,7 +41,7 @@ export const ListReports = async ({
   };
 
   const data = await getServerSession(authOptions);
-  const listReports = await getDataReport(
+  const listReports: DataReportResponse = await getDataReport(
     data?.user.access_token as string,
     paramsToGetData
   );
@@ -130,6 +130,10 @@ export const ListReports = async ({
           </div>
           <SearchGeneral />
         </div>
+
+        {listReports.Reportes.map((report, index) => (
+          <div key={index}>{report.FCNOMBREGRUPO}</div>
+        ))}
 
 
         {/* </Box>
