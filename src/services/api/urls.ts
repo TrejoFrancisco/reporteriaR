@@ -18,7 +18,7 @@ export const webServicesUrls = {
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
       create: `${env.BASE_URL}PortalContingencias/registraMensaje`,
-      delete: `${env.BASE_URL}`,
+      delete: `${env.BASE_URL}/PortalContingencias/eliminaMensaje`,
       update: `${env.BASE_URL}`,
     }
   },

@@ -10,7 +10,7 @@ export interface PropsTextColor {
   width?: string;
 }
 
-export interface PropsMessageCard{
+export interface PropsMessageCard {
   bordercolor?: string;
   boxshadow?: string;
 }
@@ -25,14 +25,26 @@ export interface PropsTitleSeccion {
   widthBp2?: string;
 }
 
-export interface PropsModal{
+export interface PropsModal {
   openModal: boolean;
-  setOpenaModal: React.Dispatch<React.SetStateAction<boolean>>
+  setOpenaModal: React.Dispatch<React.SetStateAction<boolean>>;
+  updateListMessage: () => Promise<void>;
 }
 
-export interface PropsModalConfirm extends PropsModal {
-  onClickConfirm: () => void;
+export interface PropsModalConfirm {
+  openModalConfirm: {
+    status: boolean;
+    messageId: number;
+}
+  setOpenModalConfirm: React.Dispatch<
+    React.SetStateAction<{
+      status: boolean;
+      messageId: number;
+    }>
+  >;
   text: string;
+  updateListMessage: () => Promise<void>;
+
 }
 
 export interface itemSelected {

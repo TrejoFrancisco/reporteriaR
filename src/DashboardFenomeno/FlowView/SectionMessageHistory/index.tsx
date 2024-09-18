@@ -26,7 +26,10 @@ export const SectionMessageHistory = () => {
   const { data: session } = useSession();
   const [itemSelected, setItemSelected] = useState<itemSelected | null>(null);
   const [openModal, setOpenaModal] = useState(false);
-  const [openModalConfirm, setOpenModalConfirm] = useState(false);
+  const [openModalConfirm, setOpenModalConfirm] = useState({
+    status: false,
+    messageId: 0,
+  });
   const [loading, setLoading] = useState(true);
   const [paramsToGetData, setParamsToGetData] = useState({
     PageNumber: 1,
@@ -56,11 +59,26 @@ export const SectionMessageHistory = () => {
     }
   }, [session?.user.access_token, paramsToGetData.PageNumber]);
 
-  const deleteMessage = () => {};
+  const deleteMessage = async () => {
+    setLoading(true);
+    const response = await getDataNaturalPhonomenon(
+      session?.user.access_token as string,
+      paramsToGetData
+    );
+    if (response) {
+      console.log(response);
+      setDataMessages(response);
+      setLoading(false);
+    }
+    setLoading(false);
+  };
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
     setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   };
 
+  const openModalConfirmDeleteMessage = (id: number, open: boolean) => {
+    setOpenModalConfirm({ status: open, messageId: id });
+  };
   return (
     <ContainerAutomation>
       <HeaderSection>
@@ -106,11 +124,11 @@ export const SectionMessageHistory = () => {
           <>
             <ContainerGrid
               dataListMessage={dataMessages?.Mensajes}
-              setOpenModalConfirm={setOpenModalConfirm}
+              openModalConfirmDeleteMessage={openModalConfirmDeleteMessage}
             />
             <MessageHistoryTable
               dataListMessage={dataMessages?.Mensajes}
-              setOpenModalConfirm={setOpenModalConfirm}
+              openModalConfirmDeleteMessage={openModalConfirmDeleteMessage}
             />
           </>
         )}
@@ -126,12 +144,17 @@ export const SectionMessageHistory = () => {
           />
         )}
       </SectionMessages>
-      <ModalCreateMessage openModal={openModal} setOpenaModal={setOpenaModal} />
+      <ModalCreateMessage
+        openModal={openModal}
+        setOpenaModal={setOpenaModal}
+        updateListMessage={getListMessages}
+      />
       <ModalConfirmDelete
-        openModal={openModalConfirm}
-        setOpenaModal={setOpenModalConfirm}
-        onClickConfirm={deleteMessage}
+        openModalConfirm={openModalConfirm}
+        setOpenModalConfirm={setOpenModalConfirm}
         text="¿Desea eliminar el mensaje?"
+        updateListMessage={getListMessages}
+
       />
     </ContainerAutomation>
   );

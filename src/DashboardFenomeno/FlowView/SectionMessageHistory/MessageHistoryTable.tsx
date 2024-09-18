@@ -15,7 +15,7 @@ import { DeleteIcon } from "../../DeleteIcon";
 
 export default function MessageHistoryTable({
   dataListMessage,
-  setOpenModalConfirm,
+  openModalConfirmDeleteMessage,
 }: PropsContainerGrid) {
   const dataHeader = [
     {
@@ -143,7 +143,7 @@ export default function MessageHistoryTable({
                 >
                   <Tooltip title="Eliminar usuario" placement="top" arrow>
                     <DeleteIcon
-                      onClickDelete={() => setOpenModalConfirm(true)}
+                      onClickDelete={() => openModalConfirmDeleteMessage(message.ID, true)}
                     />
                   </Tooltip>
                 </StyledTableCell>

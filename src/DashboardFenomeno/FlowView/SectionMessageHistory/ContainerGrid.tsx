@@ -12,7 +12,7 @@ import { DeleteIcon } from "../../DeleteIcon";
 
 export const ContainerGrid = ({
   dataListMessage,
-  setOpenModalConfirm,
+  openModalConfirmDeleteMessage
 }: PropsContainerGrid) => {
   return (
     <ContainerCardsMessages className='className="MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3"'>
@@ -35,7 +35,7 @@ export const ContainerGrid = ({
           <TitleCardProtocolo color={"rgb(175, 177, 178)"}>
             {message.USUARIO}
           </TitleCardProtocolo>
-          <DeleteIcon onClickDelete={() => setOpenModalConfirm(true)} />
+          <DeleteIcon onClickDelete={() => openModalConfirmDeleteMessage(message.ID, true)} />
         </CardMessage>
       ))}
     </ContainerCardsMessages>

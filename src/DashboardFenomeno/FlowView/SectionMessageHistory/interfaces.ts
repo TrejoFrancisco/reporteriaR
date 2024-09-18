@@ -5,7 +5,7 @@ export interface itemSelected {
 
 export interface PropsContainerGrid{
   dataListMessage: InfoMessage[];
-  setOpenModalConfirm: React.Dispatch<React.SetStateAction<boolean>>
+  openModalConfirmDeleteMessage: (id: number, open: boolean) => void
 }
 
 interface InfoMessage {

@@ -21,6 +21,7 @@ type FormMessage = {
 export const ModalCreateMessage = ({
   openModal,
   setOpenaModal,
+  updateListMessage
 }: PropsModal) => {
   const { data: session } = useSession();
   const [loadingAlert, setLoadingAlert] = useState(false);
@@ -70,6 +71,7 @@ export const ModalCreateMessage = ({
       typeIcon: "success",
       timeMessage: end - start,
     });
+    updateListMessage();
   };
 
   const handleClose = (
