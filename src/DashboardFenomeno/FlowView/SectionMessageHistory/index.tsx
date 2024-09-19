@@ -19,14 +19,29 @@ import { ContainerGrid } from "./ContainerGrid";
 import { LoadingPrimarySmall, PaginiationGeneral, Text } from "@/src/styles";
 import { ModalConfirmDelete } from "../../Modal/ConfirmDelete";
 import MessageHistoryTable from "./MessageHistoryTable";
-import { getDataNaturalPhonomenon } from "@/src/services/api/phenomenon";
+import {
+  getDataNaturalPhonomenon,
+  updateMessagePhonomenon,
+} from "@/src/services/api/phenomenon";
 import { useSession } from "next-auth/react";
+import { InfoResponseCreateMessage } from "../../Modal/CreateMessage/interfaces";
+import { AlertDialog } from "@/src/Alert";
 
 export const SectionMessageHistory = () => {
   const { data: session } = useSession();
   const [itemSelected, setItemSelected] = useState<itemSelected | null>(null);
   const [openModal, setOpenaModal] = useState(false);
-  const [openModalConfirm, setOpenModalConfirm] = useState(false);
+  const [loadingAlert, setLoadingAlert] = useState(false);
+  const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
+    useState<InfoResponseCreateMessage>({
+      typeIcon: null,
+      message: null,
+      timeMessage: 0,
+    });
+  const [openModalConfirm, setOpenModalConfirm] = useState({
+    status: false,
+    messageId: 0,
+  });
   const [loading, setLoading] = useState(true);
   const [paramsToGetData, setParamsToGetData] = useState({
     PageNumber: 1,
@@ -56,9 +71,78 @@ export const SectionMessageHistory = () => {
     }
   }, [session?.user.access_token, paramsToGetData.PageNumber]);
 
-  const deleteMessage = () => {};
+  const deleteMessage = async () => {
+    setLoading(true);
+    const response = await getDataNaturalPhonomenon(
+      session?.user.access_token as string,
+      paramsToGetData
+    );
+    if (response) {
+      console.log(response);
+      setDataMessages(response);
+      setLoading(false);
+    }
+    setLoading(false);
+  };
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
     setParamsToGetData({ ...paramsToGetData, PageNumber: value });
+  };
+
+  const openModalConfirmDeleteMessage = (id: number, open: boolean) => {
+    setOpenModalConfirm({ status: open, messageId: id });
+  };
+
+  const updateStatusMessage = async (
+    idMessage: number,
+    statusMessage: number
+  ) => {
+    console.log(statusMessage);
+    
+    const start = performance.now();
+    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Actualizando mensaje...",
+    });
+    const responseNextAuth = await updateMessagePhonomenon(
+      session?.user.access_token as string,
+      { id: idMessage, estado: statusMessage}
+    );
+
+    if (!responseNextAuth) {
+      const end = performance.now();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        message: "No se pudo actualizar el mensaje",
+        typeIcon: "error",
+        timeMessage: end - start,
+      });
+      return;
+    }
+    setOpenModalConfirm({ messageId: 0, status: false });
+    const end = performance.now();
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      message: "Mensaje actualizado correctamente",
+      typeIcon: "success",
+      timeMessage: end - start,
+    });
+    const response = await getDataNaturalPhonomenon(
+      session?.user.access_token as string,
+      paramsToGetData
+    );
+    setDataMessages(response);
+  };
+
+  const handleClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setLoadingAlert(false);
   };
 
   return (
@@ -106,11 +190,13 @@ export const SectionMessageHistory = () => {
           <>
             <ContainerGrid
               dataListMessage={dataMessages?.Mensajes}
-              setOpenModalConfirm={setOpenModalConfirm}
+              openModalConfirmDeleteMessage={openModalConfirmDeleteMessage}
+              updateStatusMessage={updateStatusMessage}
             />
             <MessageHistoryTable
               dataListMessage={dataMessages?.Mensajes}
-              setOpenModalConfirm={setOpenModalConfirm}
+              openModalConfirmDeleteMessage={openModalConfirmDeleteMessage}
+              updateStatusMessage={updateStatusMessage}
             />
           </>
         )}
@@ -126,12 +212,23 @@ export const SectionMessageHistory = () => {
           />
         )}
       </SectionMessages>
-      <ModalCreateMessage openModal={openModal} setOpenaModal={setOpenaModal} />
+      <ModalCreateMessage
+        openModal={openModal}
+        setOpenaModal={setOpenaModal}
+        updateListMessage={getListMessages}
+      />
       <ModalConfirmDelete
-        openModal={openModalConfirm}
-        setOpenaModal={setOpenModalConfirm}
-        onClickConfirm={deleteMessage}
+        openModalConfirm={openModalConfirm}
+        setOpenModalConfirm={setOpenModalConfirm}
         text="¿Desea eliminar el mensaje?"
+        updateListMessage={getListMessages}
+      />
+      <AlertDialog
+        open={loadingAlert}
+        text={infoResponseUpdateUser.message ?? ""}
+        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        handleClose={handleClose}
+        timeMessage={infoResponseUpdateUser.timeMessage}
       />
     </ContainerAutomation>
   );

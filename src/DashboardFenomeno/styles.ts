@@ -157,7 +157,7 @@ export const SectionMessages = styled.div`
   }
 `;
 
-export const FormMessage = styled.div`
+export const FormMessage = styled.form`
   width: 90%;
   display: flex;
   gap: 1rem;

@@ -2,19 +2,90 @@ import axios from "axios";
 import { webServicesUrls } from "./urls";
 
 export const getDataNaturalPhonomenon = async (
-    token: string,
-    dataPaginator: { PageNumber: number; RowsPerPage: number, Order: number }
-  ) => {
-    try {
-      const response = await axios.get(webServicesUrls.naturalPhonomenon.messages.all, {
+  token: string,
+  dataPaginator: { PageNumber: number; RowsPerPage: number; Order: number }
+) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.messages.all,
+      {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
           Authorization: `Bearer ${token}`,
         },
         params: dataPaginator,
-      });
-      return response.data.data;
-    } catch (error) {
-      return null;
-    }
-  };
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const createMessagePhonomenon = async (
+  token: string,
+  message: { mensaje: string }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.messages.create,
+      message,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const deleteMessagePhonomenon = async (
+  token: string,
+  id: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.messages.delete,
+      id,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateMessagePhonomenon = async (
+  token: string,
+  data: {
+    id: number;
+    estado: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.messages.update,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};

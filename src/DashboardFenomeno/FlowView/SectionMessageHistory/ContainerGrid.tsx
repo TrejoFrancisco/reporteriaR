@@ -12,7 +12,8 @@ import { DeleteIcon } from "../../DeleteIcon";
 
 export const ContainerGrid = ({
   dataListMessage,
-  setOpenModalConfirm,
+  openModalConfirmDeleteMessage,
+  updateStatusMessage
 }: PropsContainerGrid) => {
   return (
     <ContainerCardsMessages className='className="MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3"'>
@@ -29,13 +30,21 @@ export const ContainerGrid = ({
           <TitleCardProtocolo color={"#000"}>
             {message.ESTATUS ? "Activo" : "Inactivo"}
           </TitleCardProtocolo>
-          <SwitchGeneral checked={message.ESTATUS} />
+          <SwitchGeneral
+            checked={message.ESTATUS}
+            value={message.ESTATUS}
+            onChange={(e) => updateStatusMessage(message.ID, message.ESTATUS ? 0 : 1)}
+          />
           <ContainerMessage>{message.MENSAJE}</ContainerMessage>
           <DateMessageText>{message.FECHAINSERTADO}</DateMessageText>
           <TitleCardProtocolo color={"rgb(175, 177, 178)"}>
             {message.USUARIO}
           </TitleCardProtocolo>
-          <DeleteIcon onClickDelete={() => setOpenModalConfirm(true)} />
+          <DeleteIcon
+            onClickDelete={() =>
+              openModalConfirmDeleteMessage(message.ID, true)
+            }
+          />
         </CardMessage>
       ))}
     </ContainerCardsMessages>
