@@ -29,6 +29,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
 import { ListResportsProps } from "./interfaces";
 import { SearchGeneral } from "../Search";
+import { ContainerGrid } from "./ContainerGrid";
 
 export const ListReports = async ({
   pageNumber,
@@ -86,7 +87,7 @@ export const ListReports = async ({
   console.log("render desde el server");
   return (
     <>
-      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 place-items-center relative w-full h-full">
+      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full">
         <div
           className="grid p-6 w-full grid-rows-3 h-64 bg-red-600 place-items-center"
           // height="auto"
@@ -131,9 +132,12 @@ export const ListReports = async ({
           <SearchGeneral />
         </div>
 
-        {listReports.Reportes.map((report, index) => (
+        <ContainerGrid />
+
+
+        {/* {listReports.Reportes.map((report, index) => (
           <div key={index}>{report.FCNOMBREGRUPO}</div>
-        ))}
+        ))} */}
 
 
         {/* </Box>

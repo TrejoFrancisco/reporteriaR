@@ -10,6 +10,8 @@ import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
 
 export const SearchGeneral = () => {
+
+  
   return (
     <FormControlGeneral variant="outlined" style={{ width: "100%" }}>
     <InputLabel htmlFor="outlined-adornment-text">
