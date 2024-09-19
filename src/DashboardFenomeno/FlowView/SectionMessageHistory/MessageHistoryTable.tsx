@@ -16,6 +16,7 @@ import { DeleteIcon } from "../../DeleteIcon";
 export default function MessageHistoryTable({
   dataListMessage,
   openModalConfirmDeleteMessage,
+  updateStatusMessage
 }: PropsContainerGrid) {
   const dataHeader = [
     {
@@ -129,8 +130,8 @@ export default function MessageHistoryTable({
                 >
                   <SwitchGeneral
                     checked={message.ESTATUS}
-                    // value={message.FIACTIVO}
-                    // onChange={(e) => updateUserStatus(e, user.FIIDUSUARIO)}
+                    value={message.ESTATUS}
+                    onChange={(e) => updateStatusMessage(message.ID, message ? 0 : 1)}
                   />
                 </StyledTableCell>
 

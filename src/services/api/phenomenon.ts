@@ -65,3 +65,27 @@ export const deleteMessagePhonomenon = async (
     return null;
   }
 };
+
+export const updateMessagePhonomenon = async (
+  token: string,
+  data: {
+    id: number;
+    estado: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.messages.update,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
