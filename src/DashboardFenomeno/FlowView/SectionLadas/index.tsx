@@ -95,13 +95,13 @@ export const SectionLadas = () => {
           // onChange={handleChange}
         />
       </SectionMessages>
-      <ModalAddLada openModal={openModal} setOpenaModal={setOpenaModal} />
+      {/* <ModalAddLada openModal={openModal} setOpenaModal={setOpenaModal} />
       <ModalConfirmDelete
         openModal={openModalConfirm}
         setOpenaModal={setOpenModalConfirm}
         onClickConfirm={deleteLada}
         text="¿Desea eliminar la lada?"
-      />
+      /> */}
     </ContainerAutomation>
   );
 };
