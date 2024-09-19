@@ -96,6 +96,8 @@ export const SectionMessageHistory = () => {
     idMessage: number,
     statusMessage: number
   ) => {
+    console.log(statusMessage);
+    
     const start = performance.now();
     setLoadingAlert(true);
     setInfoResponseUpdateUser({
@@ -105,7 +107,7 @@ export const SectionMessageHistory = () => {
     });
     const responseNextAuth = await updateMessagePhonomenon(
       session?.user.access_token as string,
-      { id: idMessage, estado: 0 }
+      { id: idMessage, estado: statusMessage}
     );
 
     if (!responseNextAuth) {

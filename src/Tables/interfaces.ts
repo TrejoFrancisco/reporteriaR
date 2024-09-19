@@ -41,7 +41,7 @@ export interface TableDashboardProps {
 }
 
 export interface TableReportDetailsProps{
-  filteredDataReport: ReportsFoundData[]
+  filteredDataReport: ReportsFoundData;
 }
 
 export interface TableUsersProps{

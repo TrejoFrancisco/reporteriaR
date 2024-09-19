@@ -28,10 +28,8 @@ import { schemaFilteredReport } from "./validationsReport";
 import { TableReportDetail } from "@/src/Tables/ReportsDetails";
 
 export default function Report({ params }: ReportProps) {
-
-  const [filteredDataReport, setFilteredDataReport] = useState<ReportsFoundData[]>(
-    []
-  );
+  const [filteredDataReport, setFilteredDataReport] =
+    useState<ReportsFoundData | null>(null);
   const [loading, setLoading] = useState(false);
   const {
     handleSubmit,
@@ -63,7 +61,8 @@ export default function Report({ params }: ReportProps) {
     setLoading(true);
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetInfoReportes`, {
+        `${process.env.NEXT_PUBLIC_WEB_SERVICES}Users/GetInfoReportes`,
+        {
           idReporte: params.reportData[1],
           param1: data.startDate,
           param2: data.endDate,
@@ -83,7 +82,9 @@ export default function Report({ params }: ReportProps) {
           },
         }
       );
-      setFilteredDataReport(response.data.data);
+      setFilteredDataReport(response.data);
+      console.log(response.data);
+
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -102,7 +103,6 @@ export default function Report({ params }: ReportProps) {
         message: "La fecha final no puede ser antes que la inicial",
       });
     }
-    
   };
 
   return (
@@ -218,12 +218,15 @@ export default function Report({ params }: ReportProps) {
           Buscar
         </ButtonPrimary>
       </Box>
-      <Backdrop open={loading} sx={{ color: "#fff", zIndex: 1 }}>
+      <Backdrop open={loading} sx={{ color: "#fff", zIndex: 5 }}>
         <CircularProgress color="inherit" />
       </Backdrop>
-      <CardsView filteredDataReport={filteredDataReport} />
 
-      {!loading && filteredDataReport.length < 1 && (
+      {filteredDataReport && (
+        <CardsView filteredDataReport={filteredDataReport} />
+      )}
+
+      {!loading && !filteredDataReport && (
         <Text
           color="rgb(186, 186, 186)"
           fontWeight="500"
@@ -246,7 +249,7 @@ export default function Report({ params }: ReportProps) {
         flexDirection="column"
         height="auto"
       >
-        {!loading && filteredDataReport.length > 1 && (
+        {!loading && filteredDataReport && filteredDataReport?.valores.length > 1 && (
           <Box
             flexDirection="column"
             height="100%"

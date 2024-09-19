@@ -17,7 +17,7 @@ export const CardsView = ({ filteredDataReport }: PropsCardReports) => {
       placeitems="center"
       height="auto"
     >
-      {filteredDataReport?.map((report, index) => (
+      {/* {filteredDataReport?.map((report, index) => (
         <Grow
           key={index}
           in={true}
@@ -120,7 +120,7 @@ export const CardsView = ({ filteredDataReport }: PropsCardReports) => {
             </Box>
           </Box>
         </Grow>
-      ))}
+      ))} */}
     </Container>
   );
 };

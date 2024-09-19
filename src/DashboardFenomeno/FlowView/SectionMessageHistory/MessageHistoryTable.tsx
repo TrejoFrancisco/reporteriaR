@@ -131,7 +131,7 @@ export default function MessageHistoryTable({
                   <SwitchGeneral
                     checked={message.ESTATUS}
                     value={message.ESTATUS}
-                    onChange={(e) => updateStatusMessage(message.ID, message ? 0 : 1)}
+                    onChange={(e) => updateStatusMessage(message.ID, message.ESTATUS ? 0 : 1)}
                   />
                 </StyledTableCell>
 

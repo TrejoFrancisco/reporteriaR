@@ -1,4 +1,3 @@
-
 import React from "react";
 import Table from "@mui/material/Table";
 import Grow from "@mui/material/Grow";
@@ -55,7 +54,9 @@ const dataHeader = [
   },
 ];
 
-export const TableReportDetail = ({ filteredDataReport }: TableReportDetailsProps) => {
+export const TableReportDetail = ({
+  filteredDataReport,
+}: TableReportDetailsProps) => {
   return (
     <StyledTableContainer>
       <Table
@@ -64,23 +65,23 @@ export const TableReportDetail = ({ filteredDataReport }: TableReportDetailsProp
       >
         <TableHead>
           <StyledTableRow>
-            {dataHeader.map((cell) => (
+            {filteredDataReport.atributos.map((cell, index) => (
               <StyledTableCell
-                key={cell.id}
+                key={index}
                 fontSize="1rem"
                 fontWeight="400"
                 color="rgb(114, 117, 120)"
                 style={{ padding: "0 16px" }}
                 textalign="center"
               >
-                {cell.title}
+                {cell}
               </StyledTableCell>
             ))}
           </StyledTableRow>
         </TableHead>
 
         <TableBody>
-          {filteredDataReport.map((report, index) => (
+          {filteredDataReport.valores.map((valor, index) => (
             <Grow
               key={index}
               in={true}
@@ -94,96 +95,18 @@ export const TableReportDetail = ({ filteredDataReport }: TableReportDetailsProp
                 cursor="pointer"
                 hoverbackground="rgba(0, 0, 0, 0.04)"
               >
-                <StyledTableCell
-                  fontWeight="500"
-                  color="#5290C4"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.DIA}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.AUTOATENDIDAS_IVR}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ABANDONADAS_IVR}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.RECIBIDAS_VDN}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ABANDONO_EN_VDN}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.TRANSFERIDAS_A_SKILL ?? "sin dato"}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ATENDIDAS_POR_AGENTE ?? "sin dato"}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ABANDONO_EN_SKILL}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ABANDONO_EN_AGENTE}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {report.ABANDONO_TOTAL_EN_ACD}
-                </StyledTableCell>
+                {valor.map((valorCell, index) => (
+                  <StyledTableCell
+                    key={index}
+                    fontWeight="500"
+                    color="#5290C4"
+                    borderbottom="1px solid rgb(231, 232, 232)"
+                    bordertop="1px solid rgb(231, 232, 232)"
+                    textalign="center"
+                  >
+                    {valorCell}
+                  </StyledTableCell>
+                ))}
               </StyledTableRow>
             </Grow>
           ))}
@@ -192,4 +115,3 @@ export const TableReportDetail = ({ filteredDataReport }: TableReportDetailsProp
     </StyledTableContainer>
   );
 };
-
