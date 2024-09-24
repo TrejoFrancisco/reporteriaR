@@ -1,3 +1,5 @@
+"use client"
+
 import React from "react";
 import Table from "@mui/material/Table";
 import Grow from "@mui/material/Grow";
@@ -84,7 +86,7 @@ export const TableReports = ({ dataRepors, handleRouter }: TableReportProps) => 
                 borderradius="6px"
                 cursor="pointer"
                 hoverbackground="rgba(0, 0, 0, 0.04)"
-                onClick={() => handleRouter(report.FCNOMBREREPORTE, report.FIIDREPORTE,)}
+                // onClick={() => handleRouter(report.FCNOMBREREPORTE, report.FIIDREPORTE,)}
               >
                 <StyledTableCell
                   fontWeight="500"

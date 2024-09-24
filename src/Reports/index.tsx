@@ -1,6 +1,3 @@
-// "use client";
-
-// import { useEffect, useState } from "react";
 // import { useSession } from "next-auth/react";
 // import { useRouter } from "next/navigation";
 // import OutlinedInput from "@mui/material/OutlinedInput";
@@ -9,6 +6,8 @@
 // import Grow from "@mui/material/Grow";
 // import SearchIcon from "@mui/icons-material/Search";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
+import Pagination from "@mui/material/Pagination";
+
 // import Fab from "@mui/material/Fab";
 // import AddIcon from "@mui/icons-material/Add";
 // import Tooltip from "@mui/material/Tooltip";
@@ -23,13 +22,15 @@ import InsertChartIcon from "@mui/icons-material/InsertChart";
 //   LoadingPrimarySmall,
 // } from "@/src/styles";
 import { DataReportResponse } from "./interfaces";
-// import { TableReports } from "@/src/Tables/Reports";
+import { TableReports } from "@/src/Tables/Reports";
 import { getDataReport } from "../services/api/reports";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
 import { ListResportsProps } from "./interfaces";
-import { SearchGeneral } from "../Search";
 import { ContainerGrid } from "./ContainerGrid";
+import { SearchReport } from "./SearchReport";
+import { Suspense } from "react";
+import LoadingSekeleton from "@/app/reporteria/reportes/loading";
 
 export const ListReports = async ({
   pageNumber,
@@ -46,7 +47,6 @@ export const ListReports = async ({
     data?.user.access_token as string,
     paramsToGetData
   );
-  console.log(listReports);
 
   // const router = useRouter();
   // const [loading, setLoading] = useState(true);
@@ -84,22 +84,11 @@ export const ListReports = async ({
   //     getListReport();
   //   }
   // }, [session?.user.access_token]);
-  console.log("render desde el server");
+
   return (
     <>
       <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full">
-        <div
-          className="grid p-6 w-full grid-rows-3 h-64 bg-red-600 place-items-center"
-          // height="auto"
-          // justify="center"
-          // flexwrap="wrap"
-          // gap="1rem"
-          // display="grid"
-          // columnsBp2="70px 50% 40%"
-          // padding="1.5rem 2rem"
-          // justifyitems="center"
-          // justifyitemsBp2="start"
-        >
+        <div className="grid p-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-7 md:h-32">
           <InsertChartIcon
             sx={{
               backgroundColor: "rgb(91, 160, 195, 0.2)",
@@ -110,36 +99,31 @@ export const ListReports = async ({
               color: "rgb(91, 160, 195)",
             }}
           />
-          <div
-            className="flex flex-col items-center"
-
-            // width="auto"
-            // height="auto"
-            // gap="0.5rem"
-            // flexDirection="column"
-            // alignitems="center"
-            // widthBp2="100%"
-            // alignitemsBp2="start"
-          >
-            <h2 className="text-2xl font-bold">
-              Reportes
-            </h2>
+          <div className="flex flex-col items-center md:col-span-3 md:items-start content-start w-full">
+            <h2 className="text-2xl font-bold">Reportes</h2>
 
             <h3 className="text-rgb(114, 117, 120)">
               Se muestran todos los reportes
             </h3>
           </div>
-          <SearchGeneral />
+          <SearchReport />
         </div>
 
-        <ContainerGrid />
+        <Suspense fallback={<LoadingSekeleton />}>
+          <ContainerGrid reports={listReports?.Reportes} />
+          <TableReports
+              dataRepors={listReports?.Reportes}
+              // handleRouter={handleRouter}
+            />
+        </Suspense>
 
-
-        {/* {listReports.Reportes.map((report, index) => (
-          <div key={index}>{report.FCNOMBREGRUPO}</div>
-        ))} */}
-
-
+        <div className="w-full h-full flex justify-center items-center">
+          <Pagination
+            count={listReports?.TotalPages}
+            // onChange={handleChange}
+            page={Number(pageNumber)}
+          />
+        </div>
         {/* </Box>
         <Container
           display="grid"
@@ -294,10 +278,7 @@ export const ListReports = async ({
           )}
 
           {!loading && dataReport && dataReport.TotalRecords > 0 && (
-            <TableReports
-              dataRepors={dataReport.Reportes}
-              handleRouter={handleRouter}
-            />
+ 
           )}
 
           {dataReport && dataReport.TotalRecords > 0 && (

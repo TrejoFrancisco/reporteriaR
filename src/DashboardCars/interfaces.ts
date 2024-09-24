@@ -21,7 +21,7 @@ export interface LlamadasPorSkills {
   id: number;
   Title: string;
   value: number | null;
-  percent: number;
+  porcentaje: number;
 }
 
 interface InfoLLamadas {

@@ -28,7 +28,7 @@ export const ListProgress = ({data}: {data?: LlamadasPorSkills[]}) => {
             position="relative"
             key={report.id}
           >
-            <ProgressBar variant="determinate" value={report.percent} />
+            <ProgressBar variant="determinate" value={Number(report.porcentaje)} />
             <Text
               textAlign="start"
               position="absolute"

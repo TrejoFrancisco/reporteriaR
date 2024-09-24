@@ -58,7 +58,6 @@ export const SectionMessageHistory = () => {
       paramsToGetData
     );
     if (response) {
-      console.log(response);
       setDataMessages(response);
       setLoading(false);
     }
@@ -78,7 +77,6 @@ export const SectionMessageHistory = () => {
       paramsToGetData
     );
     if (response) {
-      console.log(response);
       setDataMessages(response);
       setLoading(false);
     }
@@ -95,9 +93,7 @@ export const SectionMessageHistory = () => {
   const updateStatusMessage = async (
     idMessage: number,
     statusMessage: number
-  ) => {
-    console.log(statusMessage);
-    
+  ) => {    
     const start = performance.now();
     setLoadingAlert(true);
     setInfoResponseUpdateUser({

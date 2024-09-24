@@ -83,7 +83,6 @@ export default function Report({ params }: ReportProps) {
         }
       );
       setFilteredDataReport(response.data);
-      console.log(response.data);
 
       setLoading(false);
     } catch (error) {

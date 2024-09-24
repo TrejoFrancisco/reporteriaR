@@ -26,8 +26,13 @@ export default function DashboardCars() {
   const { data: session } = useSession();
 
   const [dataDashboard, setDataDashboard] = useState<IVRData | null>(null);
+  const [isFetching, setIsFetching] = useState(false);
 
   const getAllInfoDashboard = async () => {
+
+    if (isFetching) return;
+
+    setIsFetching(true);
     const response = await getDataDashboard(
       session?.user.access_token as string
     );
@@ -36,12 +41,14 @@ export default function DashboardCars() {
       setDataDashboard(response);
       return;
     }
+
+    setIsFetching(false);
   };
 
   useEffect(() => {
     if (session?.user.access_token) {
       getAllInfoDashboard();
-      const interval = setInterval(getAllInfoDashboard, 300000);
+      const interval = setInterval(getAllInfoDashboard, 100000);
       return () => clearInterval(interval);
     }
   }, [session?.user.access_token]);
