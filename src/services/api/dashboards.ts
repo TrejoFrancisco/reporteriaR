@@ -9,7 +9,6 @@ export const getDataDashboard = async (token: string) => {
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log(response);
     
     return response.data.data;
   } catch (error) {

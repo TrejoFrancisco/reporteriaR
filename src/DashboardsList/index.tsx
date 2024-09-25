@@ -45,10 +45,7 @@ export const DashboardList = () => {
     const response = await getDashboardList(
       session?.user.access_token as string,
       paramsToGetData
-    );
-
-    console.log(response);
-    
+    );    
 
     if (response) {
       setDataDashboard(response);

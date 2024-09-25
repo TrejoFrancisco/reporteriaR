@@ -14,3 +14,13 @@ export interface DataReportResponse {
   TotalPages: number;
   TotalRecords: number;
 }
+
+export interface ListResportsProps {
+  pageNumber: string;
+  search: string;
+}
+
+export interface ReportDetailLinkProps {
+  reportName: string;
+  id: number;
+}

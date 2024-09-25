@@ -31,7 +31,6 @@ export interface StyledRowProps {
 
 export interface TableReportProps {
   dataRepors: Report[];
-  handleRouter: (reportName: string, id: number, ) => void;
 }
 
 export interface TableDashboardProps {
