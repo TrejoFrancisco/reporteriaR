@@ -1,5 +1,6 @@
 import { Report } from "./interfaces";
 import Grow from "@mui/material/Grow";
+import { ReportDetailLink } from "./ReportDetailLink";
 
 export const ContainerGrid = ({ reports }: { reports: Report[] }) => {
   return (
@@ -12,7 +13,7 @@ export const ContainerGrid = ({ reports }: { reports: Report[] }) => {
           {...{ timeout: index * 100 }}
         >
           <div
-            className="w-80 h-72 bg-white p-4 border-t-[#5BA0C3] rounded-md border-t-2 shadow-[rgba(114,_117,_120,_0.14)_0px_9px_16px,_rgba(179,_181,_183,_0.38)_0px_2px_2px] flex flex-col gap-2 items-center"
+            className="w-80 h-80 bg-white p-4 border-t-[#5BA0C3] rounded-md border-t-2 shadow-[rgba(114,_117,_120,_0.14)_0px_9px_16px,_rgba(179,_181,_183,_0.38)_0px_2px_2px] flex flex-col gap-2 items-center justify-around"
           >
             <h3 className="w-8 h-8 bg-[#5BA0C3] text-white rounded-full flex items-center justify-center">
               {report.FIIDREPORTE}
@@ -48,6 +49,8 @@ export const ContainerGrid = ({ reports }: { reports: Report[] }) => {
                 {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
               </span>
             </div>
+
+            <ReportDetailLink id={report.FIIDREPORTE} reportName={report.FCNOMBREREPORTE}/>
           </div>
         </Grow>
       ))}

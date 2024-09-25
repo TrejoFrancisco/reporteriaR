@@ -1,10 +1,5 @@
-// import { useSession } from "next-auth/react";
-// import { useRouter } from "next/navigation";
-// import OutlinedInput from "@mui/material/OutlinedInput";
-// import InputLabel from "@mui/material/InputLabel";
-// import InputAdornment from "@mui/material/InputAdornment";
-// import Grow from "@mui/material/Grow";
-// import SearchIcon from "@mui/icons-material/Search";
+
+
 import InsertChartIcon from "@mui/icons-material/InsertChart";
 import Pagination from "@mui/material/Pagination";
 
@@ -13,14 +8,6 @@ import Pagination from "@mui/material/Pagination";
 // import Tooltip from "@mui/material/Tooltip";
 // import IconButton from "@mui/material/IconButton";
 
-// import {
-//   Container,
-//   Box,
-//   Text,
-//   FormControlGeneral,
-//   PaginiationGeneral,
-//   LoadingPrimarySmall,
-// } from "@/src/styles";
 import { DataReportResponse } from "./interfaces";
 import { TableReports } from "@/src/Tables/Reports";
 import { getDataReport } from "../services/api/reports";
@@ -48,47 +35,14 @@ export const ListReports = async ({
     paramsToGetData
   );
 
-  // const router = useRouter();
-  // const [loading, setLoading] = useState(true);
-  // const [dataReport, setDataReport] = useState<DataReportResponse | null>(null);
-  // const [paramsToGetData, setParamsToGetData] = useState({
-  //   PageNumber: 1,
-  //   RowsPerPage: 10,
-  //   Search: "",
-  // });
-
-  // const getListReport = async () => {
-  //   setLoading(true);
-  //   const response = await getDataReport(
-  //     session?.user.access_token as string,
-  //     paramsToGetData
-  //   );
-  //   if (response) {
-  //     setDataReport(response);
-  //     setLoading(false);
-  //     return;
-  //   }
-  //   setLoading(false);
-  // };
-
-  // const handleRouter = (reportName: string, id: number) => {
-  //   router.push(`/reporteria/reportes/${reportName}/${id}`);
-  // };
-
   // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
   //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   // };
 
-  // useEffect(() => {
-  //   if (session?.user.access_token) {
-  //     getListReport();
-  //   }
-  // }, [session?.user.access_token]);
-
   return (
     <>
-      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full">
-        <div className="grid p-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-7 md:h-32">
+      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full p-6">
+        <div className="grid px-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10  md:h-28 md:justify-items-start">
           <InsertChartIcon
             sx={{
               backgroundColor: "rgb(91, 160, 195, 0.2)",
@@ -99,7 +53,7 @@ export const ListReports = async ({
               color: "rgb(91, 160, 195)",
             }}
           />
-          <div className="flex flex-col items-center md:col-span-3 md:items-start content-start w-full">
+          <div className="flex flex-col items-center md:col-span-6 md:items-start content-start w-full">
             <h2 className="text-2xl font-bold">Reportes</h2>
 
             <h3 className="text-rgb(114, 117, 120)">
@@ -111,10 +65,7 @@ export const ListReports = async ({
 
         <Suspense fallback={<LoadingSekeleton />}>
           <ContainerGrid reports={listReports?.Reportes} />
-          <TableReports
-              dataRepors={listReports?.Reportes}
-              // handleRouter={handleRouter}
-            />
+          <TableReports dataRepors={listReports?.Reportes} />
         </Suspense>
 
         <div className="w-full h-full flex justify-center items-center">
@@ -122,173 +73,9 @@ export const ListReports = async ({
             count={listReports?.TotalPages}
             // onChange={handleChange}
             page={Number(pageNumber)}
+            color="secondary"
           />
         </div>
-        {/* </Box>
-        <Container
-          display="grid"
-          columns="repeat(auto-fit, minmax(230px, 320px))"
-          gap="16px"
-          gridautorows="min-content"
-          displayBp1="none"
-          placeitems="center"
-          padding="1.5rem"
-        >
-          {loading && <LoadingPrimarySmall />}
-          {!loading && !dataReport && (
-            <Text>Hubo un error. Inténtelo de nuevo.</Text>
-          )}
-          {!loading && dataReport && dataReport.Reportes?.length < 1 && (
-            <Text>Sin resultados</Text>
-          )}
-
-          {!loading &&
-            dataReport &&
-            dataReport.Reportes?.length > 0 &&
-            dataReport.Reportes.map((report, index) => (
-              <Grow
-                key={report.FIIDREPORTE}
-                in={true}
-                style={{ transformOrigin: "0 0 0" }}
-                {...{ timeout: index * 400 }}
-              >
-                <Box
-                  padding="8px"
-                  backgroundcolor="#fff"
-                  width="100%"
-                  height="100%"
-                  radius="6px"
-                  boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-                  bordertop="3px solid #5BA0C3"
-                  flexDirection="column"
-                  gap="10px"
-                  onClick={() =>
-                    handleRouter(report.FCNOMBREREPORTE, report.FIIDREPORTE)
-                  }
-                >
-                  <Text
-                    fontSize="0.875rem"
-                    width="28px"
-                    height="28px"
-                    backgroundcolor="#5BA0C3"
-                    color="#fff"
-                    borderradius="50%"
-                    aligntems="center"
-                    display="flex"
-                    justify="center"
-                  >
-                    {report.FIIDREPORTE}
-                  </Text>
-                  <Text
-                    textAlign="center"
-                    fontWeight="600"
-                    fontSize="0.875rem"
-                    color="#5BA0C3"
-                    width="100%"
-                    textoverflow="ellipsis"
-                    overflow="hidden"
-                    wspace="nowrap"
-                  >
-                    {report.FCNOMBREREPORTE}
-                  </Text>
-
-                  <Box height="auto" flexwrap="wrap" justify="space-between">
-                    <Text fontSize="0.75rem" color="#b5b5b5">
-                      Usuario creador:
-                    </Text>
-                    <Text fontSize="0.75rem">{report.FIIDUSUARIOCREADOR}</Text>
-                  </Box>
-                  <Box height="auto" flexwrap="wrap" justify="space-between">
-                    <Text fontSize="0.75rem" color="#b5b5b5">
-                      Nombre de grupo:
-                    </Text>
-                    <Text fontSize="0.75rem">{report.FCNOMBREGRUPO}</Text>
-                  </Box>
-                  <Box height="auto" flexwrap="wrap" justify="space-between">
-                    <Text fontSize="0.75rem" color="#b5b5b5">
-                      Fecha de creación:
-                    </Text>
-                    <Text fontSize="0.75rem">{report.FDFECHACREACION}</Text>
-                  </Box>
-                  <Box height="auto" flexwrap="wrap" justify="space-between">
-                    <Text fontSize="0.75rem" color="#b5b5b5">
-                      Fecha de ultima actualización:
-                    </Text>
-                    <Text fontSize="0.75rem">
-                      {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
-                    </Text>
-                  </Box>
-                  <Box height="auto" flexwrap="wrap" justify="space-between">
-                    <Text fontSize="0.75rem" color="#b5b5b5">
-                      Usuario ultima actualización:
-                    </Text>
-                    <Text fontSize="0.75rem">
-                      {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
-                    </Text>
-                  </Box>
-
-                  <Text
-                    fontSize="0.75rem"
-                    textAlign="center"
-                    wspace="nprmal"
-                    height="auto"
-                    color="#5290C4"
-                    fontWeight="600"
-                  >
-                    {report.FCDESCRIPCION}
-                  </Text>
-                </Box>
-              </Grow>
-            ))}
-        </Container> */}
-
-        {/* {dataReport && dataReport.TotalRecords > 0 && (
-          <PaginiationGeneral
-            count={dataReport?.TotalPages}
-            sx={{
-              order: 2,
-              display: { xs: "flex", md: "none" },
-            }}
-            onChange={handleChange}
-            page={paramsToGetData.PageNumber}
-          />
-        )}
-
-        <Container
-          padding="1.5rem 1.5rem 0 1.5rem"
-          width="98%"
-          height="97%"
-          display="none"
-          displayBp1="grid"
-          justify="start"
-          flexDirection="column"
-          boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-           backgroundcolor="#fff"
-          radius="6px"
-          gridRows="1fr 80px"
-          columns="1fr"
-          justifyitems="center"
-        >
-          {loading && <LoadingPrimarySmall />}
-          {!loading && !dataReport && (
-            <Text>Hubo un error. Inténtelo de nuevo.</Text>
-          )}
-          {!loading && dataReport && dataReport.TotalRecords < 1 && (
-            <Text>Sin resultados</Text>
-          )}
-
-          {!loading && dataReport && dataReport.TotalRecords > 0 && (
- 
-          )}
-
-          {dataReport && dataReport.TotalRecords > 0 && (
-            <PaginiationGeneral
-              count={dataReport?.TotalPages}
-              page={paramsToGetData.PageNumber}
-              onChange={handleChange}
-            />
-          )}
-        </Container> */}
       </div>
       {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
