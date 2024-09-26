@@ -1,17 +1,22 @@
 export interface Dashboard {
-    FIIDDASHBOARD:                  number;
-    FIIDUSUARIOCREADOR:             string;
-    FCNOMBREGRUPO:                  string;
-    FDFECHACREACION:                string;
-    FCNOMBREDASHBOARD:              string;
-    FCDESCRIPCION:                  string;
-    FIIDUSUARIOULTIMAACTUALIZACION: null;
-    FDFECHAULTIMAACTUALIZACION:     null;
-    PATH:                           string;
+  FIIDDASHBOARD: number;
+  FIIDUSUARIOCREADOR: string;
+  FCNOMBREGRUPO: string;
+  FDFECHACREACION: string;
+  FCNOMBREDASHBOARD: string;
+  FCDESCRIPCION: string;
+  FIIDUSUARIOULTIMAACTUALIZACION: null;
+  FDFECHAULTIMAACTUALIZACION: null;
+  PATH: string;
 }
 
 export interface ResponseDataDashboard {
-    Dashboards: Dashboard[];
-    TotalPages: number;
-    TotalRecords: number;
+  Dashboards: Dashboard[];
+  TotalPages: number;
+  TotalRecords: number;
+}
+
+export interface ListDashboardsProps {
+  pageNumber: string;
+  search: string;
 }

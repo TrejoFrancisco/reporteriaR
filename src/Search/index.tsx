@@ -26,13 +26,6 @@ export const SearchGeneral = React.forwardRef<
         type="search"
         ref={ref}
         {...rest}
-        //   value={paramsToGetData.Search}
-        //   onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-        //     setParamsToGetData({
-        //       ...paramsToGetData,
-        //       Search: event.target.value,
-        //     });
-        //   }}
         endAdornment={
           <InputAdornment position="end">
             <Tooltip title="Buscar" placement="top" arrow>

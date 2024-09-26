@@ -5,7 +5,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 
 export default function Loading() {
   return (
-    <Backdrop open={true} sx={{ color: "#fff", zIndex: 1 }}>
+    <Backdrop open={true} sx={{ color: "#fff", zIndex: 5 }}>
       <CircularProgress color="inherit" />
     </Backdrop>
   );

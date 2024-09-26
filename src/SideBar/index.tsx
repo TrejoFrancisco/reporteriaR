@@ -38,6 +38,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
     }
     setLoading(false);
   };
+console.log(session);
 
   const selectId = (id: number) => {
     if (!listSelectedMenusId.some((value) => value === id)) {
@@ -55,6 +56,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   useEffect(() => {
     if (session?.user.access_token) getDataSideBarMenu();
   }, [session?.user.access_token]);
+  
 
   return (
     <ContainerSideBar left={openSideBar ? "0" : "-100%"}>

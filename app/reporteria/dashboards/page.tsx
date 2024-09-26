@@ -1,13 +1,15 @@
-
 import { DashboardList } from "@/src/DashboardsList";
-import { Session } from "next-auth";
 
-
-export default async function Dasboards() {
- 
+export default async function Dasboards({
+  params,
+  searchParams,
+}: {
+  params: { slug: string };
+  searchParams: { [key: string]: string | undefined };
+}) {
+  const currentPage = searchParams?.currentPage || "";
+  const search = searchParams?.search || "";
   return (
-    <>
-      <DashboardList/>
-    </>
+      <DashboardList pageNumber={currentPage} search={search} />
   );
 }

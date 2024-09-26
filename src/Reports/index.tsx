@@ -17,7 +17,7 @@ import { ListResportsProps } from "./interfaces";
 import { ContainerGrid } from "./ContainerGrid";
 import { SearchReport } from "./SearchReport";
 import { Suspense } from "react";
-import LoadingSekeleton from "@/app/reporteria/reportes/loading";
+import { Sekeleton } from "../Skeleton";
 
 export const ListReports = async ({
   pageNumber,
@@ -63,7 +63,7 @@ export const ListReports = async ({
           <SearchReport />
         </div>
 
-        <Suspense fallback={<LoadingSekeleton />}>
+        <Suspense fallback={<Sekeleton />}>
           <ContainerGrid reports={listReports?.Reportes} />
           <TableReports dataRepors={listReports?.Reportes} />
         </Suspense>
