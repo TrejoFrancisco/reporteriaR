@@ -18,7 +18,7 @@ export const getDataDashboard = async (token: string) => {
 
 export const getDashboardList = async (
   token: string,
-  dataFilter: { PageNumber: number; RowsPerPage: number; Search: string }
+  dataFilter: { PageNumber: string; RowsPerPage: number; Search: string }
 ) => {
   try {
     const response = await axios.get(webServicesUrls.dashboard.all, {

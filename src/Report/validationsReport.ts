@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import { ObjectSchema } from "yup";
-import { DateDataReport } from "./interfaces";
+import { DateDataReport } from "../../app/reporteria/reportes/[{...reportesData}]/interfaces";
 
 export const schemaFilteredReport: ObjectSchema<DateDataReport> = yup
   .object({

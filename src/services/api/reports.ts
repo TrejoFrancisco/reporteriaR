@@ -33,6 +33,8 @@ export const getFilterReportData = async (
     param8: string;
     param9: string;
     param10: string;
+    page: string;
+    pageSize: string;
   }
 ) => {
   try {

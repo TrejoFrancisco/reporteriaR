@@ -1,7 +1,6 @@
 export interface ReportProps {
-  params: {
-    reportData: string[];
-  };
+  params: { reportData: string[] };
+  searchParams: { [key: string]: string | undefined };
 }
 
 export type DateDataReport = {

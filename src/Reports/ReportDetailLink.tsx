@@ -4,7 +4,12 @@ import LaunchIcon from "@mui/icons-material/Launch";
 
 export const ReportDetailLink = ({ reportName, id }: ReportDetailLinkProps) => {
   return (
-    <Link href={`/reporteria/reportes/${reportName}/${id}`}>
+    <Link
+      href={{
+        pathname: `/reporteria/reportes/reporte`,
+        query: { reportName: reportName, id: id },
+      }}
+    >
       <LaunchIcon sx={{ color: "rgb(91, 160, 195)", width: 24, height: 24 }} />
     </Link>
   );
