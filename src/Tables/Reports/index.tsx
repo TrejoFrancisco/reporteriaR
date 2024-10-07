@@ -4,9 +4,17 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
+import Pagination from "@mui/material/Pagination";
 
 import { TableReportProps } from "../interfaces";
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
+import {
+  DataReportResponse,
+  ListResportsProps,
+} from "@/src/Reports/interfaces";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/src/lib/authOptions";
+import { getDataReport } from "@/src/services/api/reports";
 
 const dataHeader = [
   { id: 1, title: "Id" },
@@ -20,11 +28,23 @@ const dataHeader = [
   { id: 9, title: "Ir" },
 ];
 
-export const TableReports = ({
-  dataRepors,
-}: TableReportProps) => {
+export const TableReports = async ({
+  pageNumber,
+  search,
+}: ListResportsProps) => {
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: 10,
+    Search: search,
+  };
+  const listReports: DataReportResponse = await getDataReport(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+
   return (
-    <div className="w-full self-start p-6  rounded-xl hidden lg:flex h-auto bg-white shadow-md">
+    <div className="w-full self-start px-6 pt-6 rounded-xl hidden lg:grid h-auto bg-white shadow-md grid-rows-[auto_1fr]">
       <Table
         aria-label="customized table"
         className="border-separate"
@@ -51,7 +71,7 @@ export const TableReports = ({
             },
           }}
         >
-          {dataRepors?.map((report, index) => (
+          {listReports?.Reportes?.map((report, index) => (
             <Grow
               key={report.FIIDREPORTE}
               in={true}
@@ -86,12 +106,26 @@ export const TableReports = ({
                   {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
                 </TableCell>
                 <TableCell>{report.FCDESCRIPCION}</TableCell>
-                <TableCell><ReportDetailLink id={report.FIIDREPORTE} reportName={report.FCNOMBREREPORTE}/></TableCell>
+                <TableCell>
+                  <ReportDetailLink
+                    id={report.FIIDREPORTE}
+                    reportName={report.FCNOMBREREPORTE}
+                  />
+                </TableCell>
               </TableRow>
             </Grow>
           ))}
         </TableBody>
       </Table>
+
+      <div className="w-full h-20 flex justify-center items-center">
+        <Pagination
+          count={listReports?.TotalPages}
+          // onChange={handleChange}
+          page={Number(pageNumber)}
+          color="secondary"
+        />
+      </div>
     </div>
   );
 };

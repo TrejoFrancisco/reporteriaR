@@ -4,15 +4,8 @@ export interface ReportProps {
 }
 
 export type DateDataReport = {
-  typeDate: number;
+  typeDate: string;
   startDate?: string;
   endDate?: string;
 };
 
-export interface ReportsFoundData {
-  status: boolean;
-  status_code: number;
-  status_message: string;
-  atributos: string[];
-  valores: (string | number)[][];
-}

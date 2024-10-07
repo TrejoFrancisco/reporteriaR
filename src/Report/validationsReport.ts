@@ -4,12 +4,12 @@ import { DateDataReport } from "../../app/reporteria/reportes/[{...reportesData}
 
 export const schemaFilteredReport: ObjectSchema<DateDataReport> = yup
   .object({
-    typeDate: yup.number().required("La selección de fecha es obligatoria"),
+    typeDate: yup.string().required("La selección de fecha es obligatoria"),
     startDate: yup
       .string()
       .optional()
       .when("typeDate", ([typeDate], schema) => {
-        return typeDate === 1
+        return typeDate === "1"
           ? schema.required("La fecha inicial es obligatoria")
           : schema.notRequired();
       }),
@@ -17,7 +17,7 @@ export const schemaFilteredReport: ObjectSchema<DateDataReport> = yup
       .string()
       .optional()
       .when("typeDate", ([typeDate], schema) => {
-        return typeDate === 1
+        return typeDate === "1"
           ? schema.required("La fecha final es obligatoria")
           : schema.notRequired();
       }),

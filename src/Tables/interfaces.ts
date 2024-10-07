@@ -1,5 +1,4 @@
 import { Dashboard } from "@/app/reporteria/dashboards/interfaces";
-import { ReportsFoundData } from "@/app/reporteria/reportes/[...reportData]/interfaces";
 import { Report } from "@/app/reporteria/reportes/interfaces"; 
 import { User } from "@/app/reporteria/users/interfaces";
 import { Dispatch, SetStateAction } from "react";
@@ -39,9 +38,7 @@ export interface TableDashboardProps {
 
 }
 
-export interface TableReportDetailsProps{
-  filteredDataReport: ReportsFoundData;
-}
+
 
 export interface TableUsersProps{
   dataUsers:        User[]

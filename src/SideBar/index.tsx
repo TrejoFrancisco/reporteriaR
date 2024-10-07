@@ -38,7 +38,6 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
     }
     setLoading(false);
   };
-console.log(session);
 
   const selectId = (id: number) => {
     if (!listSelectedMenusId.some((value) => value === id)) {

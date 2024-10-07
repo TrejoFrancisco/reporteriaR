@@ -1,7 +1,4 @@
-
-
 import InsertChartIcon from "@mui/icons-material/InsertChart";
-import Pagination from "@mui/material/Pagination";
 
 // import Fab from "@mui/material/Fab";
 // import AddIcon from "@mui/icons-material/Add";
@@ -23,25 +20,13 @@ export const ListReports = async ({
   pageNumber,
   search,
 }: ListResportsProps) => {
-  const paramsToGetData = {
-    PageNumber: pageNumber,
-    RowsPerPage: 10,
-    Search: search,
-  };
-
-  const data = await getServerSession(authOptions);
-  const listReports: DataReportResponse = await getDataReport(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
-
   // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
   //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   // };
 
   return (
     <>
-      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full p-6">
+      <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
         <div className="grid px-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10  md:h-28 md:justify-items-start">
           <InsertChartIcon
             sx={{
@@ -64,18 +49,9 @@ export const ListReports = async ({
         </div>
 
         <Suspense fallback={<Sekeleton />}>
-          <ContainerGrid reports={listReports?.Reportes} />
-          <TableReports dataRepors={listReports?.Reportes} />
+          <ContainerGrid pageNumber={pageNumber} search={search} />
+          <TableReports pageNumber={pageNumber} search={search} />
         </Suspense>
-
-        <div className="w-full h-full flex justify-center items-center">
-          <Pagination
-            count={listReports?.TotalPages}
-            // onChange={handleChange}
-            page={Number(pageNumber)}
-            color="secondary"
-          />
-        </div>
       </div>
       {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab

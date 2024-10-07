@@ -2,7 +2,7 @@ import Skeleton from "@mui/material/Skeleton";
 
 export const SkeletonReport = () => {
   return (
-    <div className="w-full h-full flex flex-wrap justify-evenly gap-y-4 p-6 lg:items-start">
+    <div className="w-full h-96 flex flex-wrap justify-evenly gap-y-4 p-6 lg:items-start ">
       <Skeleton
         variant="rectangular"
         className="w-full"
@@ -16,28 +16,28 @@ export const SkeletonReport = () => {
         height={60}
         className="w-full"
         animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
+        sx={{ borderRadius: 2 }}
       />
       <Skeleton
         variant="rectangular"
         className="w-full"
         height={60}
         animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
+        sx={{ borderRadius: 2 }}
       />
       <Skeleton
         variant="rectangular"
         className="w-full"
         height={60}
         animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
+        sx={{ borderRadius: 2 }}
       />
       <Skeleton
         variant="rectangular"
         className="w-full"
         height={60}
         animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
+        sx={{ borderRadius: 2 }}
       />
     </div>
   );

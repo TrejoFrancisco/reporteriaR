@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
 
 export const getDataReport = async (
@@ -22,31 +22,34 @@ export const getDataReport = async (
 export const getFilterReportData = async (
   token: string,
   dataFilter: {
-    idReporte: string;
-    param1: string;
-    param2: string;
-    param3: string;
-    param4: string;
-    param5: string;
-    param6: string;
-    param7: string;
-    param8: string;
-    param9: string;
-    param10: string;
-    page: string;
-    pageSize: string;
+    idReporte?: string;
+    param1?: string
+    param2?: string
+    param3: "";
+    param4: "";
+    param5: "";
+    param6: "";
+    param7: "";
+    param8: "";
+    param9: "";
+    param10: "";
+    page?: string;
+    pageSize?: string;
   }
 ) => {
   try {
-    const response = await axios.get(webServicesUrls.report.filter, {
+    const response = await axios.post(webServicesUrls.report.filter, dataFilter, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,
       },
-      params: dataFilter,
     });
-    return response.data.data;
+    
+    return response.data;
   } catch (error) {
+    const errorData = error as AxiosError;
+    console.log(errorData);
+    
     return null;
   }
 };
