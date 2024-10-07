@@ -4,14 +4,32 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
-import { Dashboard } from "./interfaces";
+import Pagination from "@mui/material/Pagination";
+import { ResponseDataDashboard } from "./interfaces";
 import { DashboardDetailLink } from "./DashboardDetailLink";
+import { getServerSession } from "next-auth";
+import { getDashboardList } from "../services/api/dashboards";
+import { authOptions } from "../lib/authOptions";
 
-export const TableDashboards = ({
-  dashboards,
+export const TableDashboards = async ({
+  pageNumber,
+  search,
 }: {
-  dashboards: Dashboard[];
+  pageNumber: string;
+  search: string;
 }) => {
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: 10,
+    Search: search,
+  };
+
+  const data = await getServerSession(authOptions);
+
+  const dahsboardList: ResponseDataDashboard = await getDashboardList(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
   const dataHeader = [
     {
       id: 1,
@@ -50,8 +68,9 @@ export const TableDashboards = ({
       title: "Ir",
     },
   ];
+
   return (
-    <div className="w-full self-start p-6  rounded-xl hidden lg:flex h-auto bg-white shadow-md">
+    <div className="w-full self-start p-6 rounded-xl hidden lg:grid grid-rows-[auto_1fr] h-auto bg-white shadow-md">
       <Table
         aria-label="customized table"
         className="border-separate"
@@ -78,7 +97,7 @@ export const TableDashboards = ({
             },
           }}
         >
-          {dashboards?.map((dashboard, index) => (
+          {dahsboardList.Dashboards?.map((dashboard, index) => (
             <Grow
               key={dashboard.FIIDDASHBOARD}
               in={true}
@@ -123,6 +142,14 @@ export const TableDashboards = ({
           ))}
         </TableBody>
       </Table>
+      <div className="w-full h-16 flex justify-center items-end">
+        <Pagination
+          count={dahsboardList?.TotalPages}
+          // onChange={handleChange}
+          page={Number(pageNumber)}
+          color="secondary"
+        />
+      </div>
     </div>
   );
 };

@@ -1,12 +1,33 @@
-import React from "react";
-import { Dashboard } from "./interfaces";
+import { ResponseDataDashboard } from "./interfaces";
+import Pagination from "@mui/material/Pagination";
 import Grow from "@mui/material/Grow";
 import { DashboardDetailLink } from "./DashboardDetailLink";
+import { getServerSession } from "next-auth";
+import { getDashboardList } from "../services/api/dashboards";
+import { authOptions } from "../lib/authOptions";
 
-export const ContainerGrid = ({ dashboards }: { dashboards: Dashboard[] }) => {
+export const ContainerGrid = async ({
+  pageNumber,
+  search,
+}: {
+  pageNumber: string;
+  search: string;
+}) => {
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: 10,
+    Search: search,
+  };
+
+  const data = await getServerSession(authOptions);
+
+  const dahsboardList: ResponseDataDashboard = await getDashboardList(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
   return (
     <div className="w-full flex justify-evenly flex-wrap px-6 b2g-slate-500 gap-y-4 items-start lg:hidden">
-      {dashboards?.map((dashboard, index) => (
+      {dahsboardList.Dashboards?.map((dashboard, index) => (
         <Grow
           key={dashboard.FIIDDASHBOARD}
           in={true}
@@ -64,6 +85,14 @@ export const ContainerGrid = ({ dashboards }: { dashboards: Dashboard[] }) => {
           </div>
         </Grow>
       ))}
+      <div className="w-full h-20 flex justify-center items-center">
+        <Pagination
+          count={dahsboardList?.TotalPages}
+          // onChange={handleChange}
+          page={Number(pageNumber)}
+          color="secondary"
+        />
+      </div>
     </div>
   );
 };

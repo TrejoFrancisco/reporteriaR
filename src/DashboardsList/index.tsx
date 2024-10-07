@@ -1,10 +1,6 @@
-import Pagination from "@mui/material/Pagination";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "../lib/authOptions";
-import { ListDashboardsProps, ResponseDataDashboard } from "./interfaces";
-import { getDashboardList } from "@/src/services/api/dashboards";
+import { ListDashboardsProps } from "./interfaces";
 import { Suspense } from "react";
 import { SearchDashboard } from "./SearchDashboard";
 import { ContainerGrid } from "./ContainerGrid";
@@ -15,30 +11,13 @@ export const DashboardList = async ({
   pageNumber,
   search,
 }: ListDashboardsProps) => {
-  const paramsToGetData = {
-    PageNumber: pageNumber,
-    RowsPerPage: 10,
-    Search: search,
-  };
-
-  const data = await getServerSession(authOptions);
-
-  const dahsboardList: ResponseDataDashboard = await getDashboardList(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
-
-  // const handleRouter = (dashboardName: string) => {
-  //   router.push(`/reporteria/dashboards/${dashboardName}`);
-  // };
-
   // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
   //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   // };
 
   return (
     <>
-      <div className="grid grid-rows-[auto_1fr_60px] grid-cols-1 justify-center relative w-full h-full p-6">
+      <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
         <div className="grid px-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10  md:h-28 md:justify-items-start">
           <DashboardIcon
             sx={{
@@ -61,18 +40,9 @@ export const DashboardList = async ({
         </div>
 
         <Suspense fallback={<Sekeleton />}>
-          <ContainerGrid dashboards={dahsboardList.Dashboards} />
-          <TableDashboards dashboards={dahsboardList.Dashboards} />
+          <ContainerGrid pageNumber={pageNumber} search={search} />
+          <TableDashboards pageNumber={pageNumber} search={search} />
         </Suspense>
-
-        <div className="w-full h-full flex justify-center items-center">
-          <Pagination
-            count={dahsboardList?.TotalPages}
-            // onChange={handleChange}
-            page={Number(pageNumber)}
-            color="secondary"
-          />
-        </div>
       </div>
     </>
   );
