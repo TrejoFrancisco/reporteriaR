@@ -1,6 +1,12 @@
-import { SkeletonReport } from "@/src/Report/SkeletonReport";
-import Skeleton from "@mui/material/Skeleton";
+"use client"
+
+import Backdrop from "@mui/material/Backdrop";
+import CircularProgress from "@mui/material/CircularProgress";
 
 export default function Loading() {
-  return <SkeletonReport />;
+  return (
+    <Backdrop open={true} sx={{ color: "#fff", zIndex: 5 }}>
+      <CircularProgress color="inherit" />
+    </Backdrop>
+  );
 }

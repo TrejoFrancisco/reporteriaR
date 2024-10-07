@@ -5,13 +5,6 @@ export const Sekeleton = () => {
     <div className="w-full h-full flex flex-wrap justify-evenly gap-y-4 p-6 lg:items-start">
       <Skeleton
         variant="rectangular"
-        className="w-full"
-        height={128}
-        animation="wave"
-        sx={{ height: 128, borderRadius: 2 }}
-      />
-      <Skeleton
-        variant="rectangular"
         animation="wave"
         sx={{
           width: { xs: 320, lg: "100%" },
@@ -24,7 +17,7 @@ export const Sekeleton = () => {
         animation="wave"
         sx={{
           borderRadius: 2,
-          height: { xs: 288, lg: 380 },
+          height: { xs: 288, lg: 500 },
           width: { xs: 320, lg: "100%" },
         }}
       />

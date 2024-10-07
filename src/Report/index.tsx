@@ -16,29 +16,8 @@ export const ReportView = async ({
   reportName,
   currenPage,
 }: ReportViewProps) => {
-  let listReports: null | ReportsFoundData = null;
-  const data = await getServerSession(authOptions);
-  console.log(data?.user.access_token);
-
-  if (typeDate)
-    listReports = await getFilterReportData(data?.user.access_token as string, {
-      idReporte: reportId,
-      param1: startDate,
-      param2: endDate,
-      param3: "",
-      param4: "",
-      param5: "",
-      param6: "",
-      param7: "",
-      param8: "",
-      param9: "",
-      param10: "",
-      pageSize: "10",
-      page: currenPage,
-    });
-
   return (
-    <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr_60px]">
+    <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
       <h1 className="text-2xl font-bold text-[#1b2f6b] mb-2">{reportName}</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
         <FiltersInputs
@@ -49,20 +28,15 @@ export const ReportView = async ({
       </div>
 
       <Suspense fallback={<SkeletonReport />}>
-        {listReports ? (
-          <TableReports {...listReports} />
-        ) : (
-          <div className="w-full h-96 flex justify-center items-center">
-            <span className="text-gray-400 font-medium">
-              Modifica los parametros para buscar reportes
-            </span>
-          </div>
-        )}
+        <TableReports
+          currenPage={currenPage}
+          reportId={reportId}
+          reportName={reportName}
+          typeDate={typeDate}
+          endDate={endDate}
+          startDate={startDate}
+        />
       </Suspense>
-
-      {listReports && (
-        <PaginationReport totalPages={listReports.pagination.totalPages} />
-      )}
     </div>
   );
 };

@@ -5,11 +5,7 @@ import InsertChartIcon from "@mui/icons-material/InsertChart";
 // import Tooltip from "@mui/material/Tooltip";
 // import IconButton from "@mui/material/IconButton";
 
-import { DataReportResponse } from "./interfaces";
 import { TableReports } from "@/src/Tables/Reports";
-import { getDataReport } from "../services/api/reports";
-import { getServerSession } from "next-auth";
-import { authOptions } from "../lib/authOptions";
 import { ListResportsProps } from "./interfaces";
 import { ContainerGrid } from "./ContainerGrid";
 import { SearchReport } from "./SearchReport";
@@ -47,7 +43,6 @@ export const ListReports = async ({
           </div>
           <SearchReport />
         </div>
-
         <Suspense fallback={<Sekeleton />}>
           <ContainerGrid pageNumber={pageNumber} search={search} />
           <TableReports pageNumber={pageNumber} search={search} />

@@ -26,7 +26,7 @@ export interface ReportsFoundData {
   status: boolean;
   status_code: number;
   status_message: string;
-  atributos: string[];
+  atributos: string[]| null;
   valores: (string | number)[][];
   pagination: infoPagination;
 }

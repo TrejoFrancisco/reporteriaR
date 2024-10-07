@@ -19,7 +19,7 @@ export const PaginationReport = ({ totalPages }: { totalPages: number }) => {
   };
 
   return (
-    <div className="w-full h-full flex justify-center items-center">
+    <div className="w-full h-20 flex justify-center items-center">
       <Pagination
         count={totalPages}
         onChange={handleChange}

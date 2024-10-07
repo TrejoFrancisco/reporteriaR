@@ -2,7 +2,7 @@ import Skeleton from "@mui/material/Skeleton";
 
 export const SkeletonReport = () => {
   return (
-    <div className="w-full h-96 flex flex-wrap justify-evenly gap-y-4 p-6 lg:items-start ">
+    <div className="w-full h-96 flex flex-wrap justify-evenly gap-y-4 px-6 lg:items-start ">
       <Skeleton
         variant="rectangular"
         className="w-full"
