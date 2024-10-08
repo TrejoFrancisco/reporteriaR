@@ -329,13 +329,18 @@ export const FormControlGeneral = styled(FormControl)({
   },
   "& .MuiOutlinedInput-root": {
     "& fieldset": {
-      borderColor: "#E0E3E7",
+      borderColor: "#4479B4",
+      padding: 0
+    },
+
+    "& input":{
+      padding: 12
     },
     "&:hover fieldset": {
-      borderColor: "#5290c4",
+      borderColor: "#4479B4",
     },
     "&.Mui-focused fieldset": {
-      borderColor: "#5290c4",
+      borderColor: "#002077",
     },
 
     "&.Mui-disabled": {

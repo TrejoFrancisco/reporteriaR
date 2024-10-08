@@ -31,7 +31,10 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
             icon && <InputAdornment position="end">{icon}</InputAdornment>
           }
           sx={{
-            height: height,
+            height: "auto",
+            padding: 0,
+            backgroundColor: "white",
+            borderRadius: "8px",
           }}
         />
         {errorMessage && (
