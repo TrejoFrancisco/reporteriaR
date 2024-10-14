@@ -27,7 +27,7 @@ export const ContainerGrid = async ({
   );
   return (
     <div className="w-full flex justify-evenly flex-wrap px-6 b2g-slate-500 gap-y-4 items-start lg:hidden">
-      {dahsboardList.Dashboards?.map((dashboard, index) => (
+      {dahsboardList?.Dashboards?.map((dashboard, index) => (
         <Grow
           key={dashboard.FIIDDASHBOARD}
           in={true}

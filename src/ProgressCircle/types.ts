@@ -10,4 +10,6 @@ export type CircularProgressProps = {
   fontSize?: string;
   titleFontSize?: string;
   textDistance?: string;
+  maxwidth?: string;
+  classname?: string;
 };

@@ -97,7 +97,7 @@ export const TableDashboards = async ({
             },
           }}
         >
-          {dahsboardList.Dashboards?.map((dashboard, index) => (
+          {dahsboardList?.Dashboards?.map((dashboard, index) => (
             <Grow
               key={dashboard.FIIDDASHBOARD}
               in={true}

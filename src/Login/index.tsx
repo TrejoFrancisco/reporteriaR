@@ -14,9 +14,7 @@ export default function LoginAdmin() {
         <h2 className="text-2xl font-bold text-center text-[#002077] mb-6">
           Bienvenido a Orion
         </h2>
-
         <SectionForm />
-
         <div className="mt-4 text-center">
           <Link href="#" className="text-sm text-[#4479B4] hover:underline">
             ¿Olvidaste tu contraseña?

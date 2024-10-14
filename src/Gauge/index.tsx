@@ -1,3 +1,5 @@
+"use client"
+
 import React from "react";
 import ReactECharts from "echarts-for-react";
 import { GaugeProps } from "./interfaces";
@@ -72,7 +74,7 @@ const Gauge = ({ value }: GaugeProps) => {
     ],
   };
 
-  return <ReactECharts option={option} style={{ height: 175, width: 175 }} />;
+  return <ReactECharts option={option} style={{ height: 176, width: 176 }} />;
 };
 
 export default Gauge;

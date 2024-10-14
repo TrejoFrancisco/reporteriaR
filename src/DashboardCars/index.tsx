@@ -14,13 +14,13 @@ import { ProgressCircle } from "@/src/ProgressCircle";
 import { ListProgress } from "@/src/ListProgress";
 import { useEffect, useState } from "react";
 import Gauge from "@/src/Gauge";
-import Image from "next/image";
 import logoCfe from "@/src/images/logoCFE.png";
 import { IVRData } from "./interfaces";
 import { getDataDashboard } from "../services/api/dashboards";
 import { GeneralIndicatorSection } from "./GeneralIndicatorSection";
 import { backgroundACD, colorAgentes, llamadaColor } from "./utils";
 import { formatNumberWithCommas } from "../utils/formatNumber";
+import Image from "next/image";
 
 export default function DashboardCars() {
   const { data: session } = useSession();
@@ -48,7 +48,7 @@ export default function DashboardCars() {
   useEffect(() => {
     if (session?.user.access_token) {
       getAllInfoDashboard();
-      const interval = setInterval(getAllInfoDashboard, 100000);
+      const interval = setInterval(getAllInfoDashboard, 10000);
       return () => clearInterval(interval);
     }
   }, [session?.user.access_token]);
