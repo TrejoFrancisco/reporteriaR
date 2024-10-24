@@ -1,6 +1,6 @@
 import { ListReports } from "@/src/Reports";
 
-export default function Reports({
+export default async function Reports({
   params,
   searchParams,
 }: {

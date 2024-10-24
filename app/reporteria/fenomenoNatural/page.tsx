@@ -1,5 +1,5 @@
 import { DashboardFenomeno } from "@/src/DashboardFenomeno";
 
-export default function Login() {
+export default async function Login() {
   return <DashboardFenomeno />;
 }

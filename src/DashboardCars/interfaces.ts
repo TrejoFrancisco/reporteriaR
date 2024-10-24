@@ -36,6 +36,12 @@ interface IndicatorsON {
   on: boolean;
 }
 
+interface llamada {
+  OrderBy: number;
+  Estado: string;
+  Cantidad: number;
+}
+
 export interface IVRData {
   fecha: string;
   dataIVR: DataIVR[];
@@ -49,6 +55,7 @@ export interface IVRData {
   infoLLamadas: InfoLLamadas[];
   nivelServicio: number;
   indicatorsON: IndicatorsON[];
+  llamadasEstados: llamada[];
 }
 
 export interface PropsGeneralIndicatorsSection {

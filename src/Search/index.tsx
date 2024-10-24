@@ -2,7 +2,6 @@
 
 import React from "react";
 import { FormControlGeneral } from "../styles";
-import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputAdornment from "@mui/material/InputAdornment";
 import Tooltip from "@mui/material/Tooltip";
@@ -20,7 +19,6 @@ export const SearchGeneral = React.forwardRef<
       style={{ width: width ?? "100%", maxWidth: maxWidth }}
       className={className}
     >
-      <InputLabel htmlFor="outlined-adornment-text">{label}</InputLabel>
       <OutlinedInput
         id="outlined-adornment-text"
         type="search"
@@ -35,7 +33,11 @@ export const SearchGeneral = React.forwardRef<
             </Tooltip>
           </InputAdornment>
         }
-        label="Buscar reportes"
+        sx={{
+          height: "auto",
+          padding: 0,
+          borderRadius: "8px",
+        }}
       />
     </FormControlGeneral>
   );

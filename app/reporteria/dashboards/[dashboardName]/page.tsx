@@ -1,6 +1,6 @@
 import DashboardCars from "@/src/DashboardCars";
 
 
-export default function DashboardView() {
+export default async function DashboardView() {
   return <DashboardCars />;
 }

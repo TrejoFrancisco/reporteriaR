@@ -21,6 +21,14 @@ export const InputSelect = forwardRef<HTMLDivElement, InputSelectProps>(
           id="demo-simple-select-error"
           label={label}
           {...rest}
+          sx={{
+            height: "auto",
+            padding: 0,
+            borderRadius: "8px",
+            "& .MuiSelect-select": {
+              padding: "12px 0 12px 16px"
+            },
+          }}
         >
           {options?.map((option) => (
             <MenuItem value={option.value} key={option.value}>

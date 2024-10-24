@@ -1,7 +1,7 @@
 import { ReportProps } from "./interfaces";
 import { ReportView } from "@/src/Report";
 
-export default function Report({ searchParams }: ReportProps) {
+export default async function Report({ searchParams }: ReportProps) {
   const reportId = searchParams.id || "";
   const reportName = searchParams.reportName || "";
   const startDate = searchParams.startDate;

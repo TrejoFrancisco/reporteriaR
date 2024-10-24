@@ -3,11 +3,29 @@ export interface DateDataReport {
   startDate?: string;
   endDate?: string;
 }
+interface FilterOption {
+  VALUE: number;
+  LABEL: string;
+}
+export interface FilterItem {
+  FIIDFILTRO:number;
+  FCNOMBREFILTRO: string;
+  FCTIPO: string;
+  VALUE: string;
+  OPCIONES: FilterOption[];
+}
+
+export interface FormValues {
+  filtersList: FilterItem[];
+}
 
 export interface FiltersInputsProps {
-  relativeDate?: string;
-  firstDate?: string;
-  secondDate?: string;
+
+  dataFilters: FilterItem[];
+  // relativeDate?: string;
+  // firstDate?: string;
+  // secondDate?: string;
+  // reportId?: string;
 }
 
 export interface ReportViewProps extends DateDataReport {

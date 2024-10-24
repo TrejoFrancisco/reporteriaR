@@ -7,6 +7,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
 import { TableReports } from "./TableReports";
 import { PaginationReport } from "./PagintationReport";
+import { FiltersSection } from "./FiltersSection";
+import { SkeletonFilters } from "./SkeletonFilters";
 
 export const ReportView = async ({
   reportId,
@@ -19,13 +21,19 @@ export const ReportView = async ({
   return (
     <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
       <h1 className="text-2xl font-bold text-[#1b2f6b] mb-2">{reportName}</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
+
+      <Suspense fallback={<SkeletonFilters />}>
+        <FiltersSection reportId={reportId} />
+      </Suspense>
+
+      {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
         <FiltersInputs
           relativeDate={typeDate}
           firstDate={startDate}
           secondDate={endDate}
+          reportId={reportId}
         />
-      </div>
+      </div> */}
 
       <Suspense fallback={<SkeletonReport />}>
         <TableReports

@@ -25,6 +25,7 @@ export const webServicesUrls = {
   report: {
     all: `${env.BASE_URL}Users/GetReportes`,
     filter: `${env.BASE_URL}Users/GetInfoReportes`,
+    listFilters: `${env.BASE_URL}Reportes/GetFiltros`
   },
   role: {
     all: `${env.BASE_URL}Admin/GetRoles`,

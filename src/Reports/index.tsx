@@ -23,7 +23,7 @@ export const ListReports = async ({
   return (
     <>
       <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
-        <div className="grid px-6 w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10  md:h-28 md:justify-items-start">
+        <div className="grid w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10 md:h-28 md:justify-items-start xl:h-20 mb-4">
           <InsertChartIcon
             sx={{
               backgroundColor: "rgb(91, 160, 195, 0.2)",

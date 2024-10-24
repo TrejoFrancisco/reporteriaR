@@ -17,7 +17,8 @@ export const ProgressCircle = ({
   fontSize,
   titleFontSize,
   textDistance,
-  width
+  width,
+  classname
 }: CircularProgressProps) => {
   return (
     <Box
@@ -26,6 +27,7 @@ export const ProgressCircle = ({
       height="auto"
       flexDirection="column"
       gap="8px"
+      className={classname}
     >
       {title && (
         <Text fontWeight="600" fontSize={titleFontSize ?? "0.75rem"}>

@@ -53,3 +53,23 @@ export const getFilterReportData = async (
     return null;
   }
 };
+
+
+export const getDataListFilters = async (
+  token: string,
+  dataReport: { reporte: string }
+) => {
+  try {
+    const response = await axios.get(webServicesUrls.report.listFilters, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${token}`,
+      },
+      params: dataReport,
+    });
+    return response.data.data;
+
+  } catch (error) {
+    return null;
+  }
+};
