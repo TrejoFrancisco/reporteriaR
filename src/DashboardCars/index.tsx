@@ -97,17 +97,7 @@ export default function DashboardCars() {
         {dataDashboard?.dataIVR.map((ivr) => (
           <GeneralIndicatorSection key={ivr.id} {...ivr} />
         ))}
-        <div
-          className="h-auto bg-white shadow-md rounded-md flex justify-center p-4 flex-wrap items-center lg:col-span-3 gap-4 xl:col-span-4"
-          // height="auto"
-          // backgroundcolor="#fff"
-          // boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          // radius="6px"
-          // padding="16px"
-          // flexWrap="wrap"
-          // rowgap="1rem"
-          // justifyitems="center"
-        >
+        <div className="h-auto bg-white shadow-md rounded-md flex justify-center p-4 flex-wrap items-center lg:col-span-3 gap-4 xl:col-span-4">
           <Box
             flexDirection="column"
             gap="0.5rem"
@@ -260,17 +250,7 @@ export default function DashboardCars() {
           </div>
         </div>
 
-        <div
-          className="flex rounded-md h-auto flex-wrap gap-4 md:col-span-2 md:grid md:grid-cols-3 lg:col-span-6 w-full xl:col-span-5 xl:grid xl:grid-cols-3"
-          // radius="6px"
-          // height="auto"
-          // backgroundcolor="#fff"
-          // padding="1.5rem"
-          // boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          // flexWrap="wrap"
-          // justify="space-around"
-          // gap="1rem"
-        >
+        <div className="flex rounded-md h-auto flex-wrap gap-4 md:col-span-2 md:grid md:grid-cols-3 lg:col-span-6 w-full xl:col-span-5 xl:grid xl:grid-cols-3">
           <div className="md:col-span-2 w-full">
             <ListProgress data={dataDashboard?.llamadasPorSkills} />
             <div className="w-full bg-white shadow-md rounded-md h-auto p-4">
@@ -289,16 +269,7 @@ export default function DashboardCars() {
             </div>
           </div>
 
-          <div
-            className="bg-white w-full flex rounded-md shadow-md gap-4 flex-wrap p-4 md:col-span-1 justify-center xl:col-span-1"
-            // backgroundcolor="#fff"
-            // border="6px"
-            // boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-            // gap="1rem"
-            // flexwrap="wrap"
-            // radius="6px"
-            // padding="1rem"
-          >
+          <div className="bg-white w-full flex rounded-md shadow-md gap-4 flex-wrap p-4 md:col-span-1 justify-center xl:col-span-1">
             {dataDashboard?.indicatorsON.map((indicator) => (
               <span
                 className={clsx(
@@ -317,17 +288,6 @@ export default function DashboardCars() {
             ))}
           </div>
         </div>
-
-        {/* <Box
-          backgroundcolor="#fff"
-          radius="6px"
-          boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          flexwrap="wrap"
-          padding="1rem"
-          gap="1rem"
-        >
-
-        </Box> */}
       </div>
     </Modal>
   );
