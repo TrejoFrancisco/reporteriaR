@@ -270,22 +270,32 @@ export default function DashboardCars() {
           </div>
 
           <div className="bg-white w-full flex rounded-md shadow-md gap-4 flex-wrap p-4 md:col-span-1 justify-center xl:col-span-1">
-            {dataDashboard?.indicatorsON.map((indicator) => (
-              <span
-                className={clsx(
-                  " h-auto p-2 rounded-md text-center font-semibold flex items-center",
-                  {
-                    "bg-white border border-gray-300 text-gray-400":
-                      !indicator.on,
-                    "bg-green-600 text-white border-none shadow-md shadow-green-200":
-                      indicator.on,
-                  }
-                )}
-                key={indicator.id}
-              >
-                {indicator.text}
-              </span>
-            ))}
+            {dataDashboard?.indicatorsON.map((indicator) => {
+              if (indicator.id === 6 || indicator.id === 7) {
+                return;
+              }
+              return (
+                <span
+                  className={clsx(
+                    " h-auto p-2 rounded-md text-center font-semibold flex items-center",
+                    {
+                      "bg-white border border-gray-300 text-gray-400":
+                        !indicator.on,
+                      "bg-green-600 text-white border-none shadow-md shadow-green-200":
+                        indicator.on,
+                    }
+                  )}
+                  key={indicator.id}
+                >
+                  {indicator.text}
+                </span>
+              );
+            })}
+
+            <div className="border border-gray-400 rounded-md p-2 flex flex-col justify-between items-center">
+              <span className="text-sm">Llamadas nulas</span>
+              <span className="font-semibold text-xl">{dataDashboard?.llamadasNulas}</span>
+            </div>
           </div>
         </div>
       </div>

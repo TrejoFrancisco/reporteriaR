@@ -56,6 +56,7 @@ export interface IVRData {
   nivelServicio: number;
   indicatorsON: IndicatorsON[];
   llamadasEstados: llamada[];
+  llamadasNulas: number;
 }
 
 export interface PropsGeneralIndicatorsSection {
