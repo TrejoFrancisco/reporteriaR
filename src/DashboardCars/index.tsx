@@ -277,7 +277,7 @@ export default function DashboardCars() {
               return (
                 <span
                   className={clsx(
-                    " h-auto p-2 rounded-md text-center font-semibold flex items-center",
+                    " h-auto p-2 rounded-md text-center font-semibold flex items-center w-full justify-center",
                     {
                       "bg-white border border-gray-300 text-gray-400":
                         !indicator.on,
