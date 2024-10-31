@@ -89,3 +89,24 @@ export const updateMessagePhonomenon = async (
     return null;
   }
 };
+
+export const getListLogs = async (
+  token: string,
+  dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
+) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.logs.all,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+        params: dataPaginator,
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};

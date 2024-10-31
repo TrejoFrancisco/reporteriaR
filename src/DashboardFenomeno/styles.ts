@@ -25,8 +25,7 @@ export const ContainerAutomation = styled.div`
   height: 100%;
   display: flex;
   flex-direction: column;
-  row-gap: 20px;
-  padding: 24px;
+  row-gap: 20px; 
 `;
 
 export const TitleSeccion = styled.h2<PropsTitleSeccion>`
@@ -53,7 +52,7 @@ export const CardProtocolo = styled.div<PropsCardProtocolo>`
   box-shadow: ${(props) => props.boxshadow};
   background-color: ${(props) => props.backgroundcolor};
   max-width: 260px;
-  min-width: 200px;
+  /* min-width: 200px; */
   padding: 20px 30px;
   display: flex;
   flex-wrap: wrap;

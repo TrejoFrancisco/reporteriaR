@@ -6,7 +6,6 @@ import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import Pagination from "@mui/material/Pagination";
 
-import { TableReportProps } from "../interfaces";
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
 import {
   DataReportResponse,

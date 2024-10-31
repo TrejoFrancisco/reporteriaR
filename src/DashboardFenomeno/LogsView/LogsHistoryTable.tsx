@@ -1,16 +1,28 @@
-import {
-  StyledTableCell,
-  StyledTableContainer,
-  StyledTableRow,
-} from "@/src/Tables/styles";
-import React from "react";
+import TableRow from "@mui/material/TableRow";
+import TableCell from "@mui/material/TableCell";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import Grow from "@mui/material/Grow";
-import { PropsLogsHistoryTable } from "./interfaces";
+import { DataResponseLogs, PropsLogsHistoryTable } from "./interfaces";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/src/lib/authOptions";
+import { getListLogs } from "@/src/services/api/phenomenon";
+import { PaginationLogs } from "./PaginationLogs";
 
-export const LogsHistoryTable = ({ dataListLogs }: PropsLogsHistoryTable) => {
+export const LogsHistoryTable = async ({ pageNumber, order }: PropsLogsHistoryTable) => {
+
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: "10",
+    Order: order
+  };
+  const listLogs: DataResponseLogs = await getListLogs(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+
   const dataHeader = [
     {
       id: 1,
@@ -31,85 +43,66 @@ export const LogsHistoryTable = ({ dataListLogs }: PropsLogsHistoryTable) => {
   ];
 
   return (
-    <StyledTableContainer>
+    <div className="w-full self-start px-6 pt-6 rounded-xl grid h-auto bg-white shadow-md grid-rows-[auto_1fr] overflow-auto">
       <Table
         aria-label="customized table"
-        style={{ borderCollapse: "separate", borderSpacing: "0 20px" }}
+        className="border-separate"
+        style={{ borderSpacing: "0 20px" }}
       >
         <TableHead>
-          <StyledTableRow>
+          <TableRow className="text-center">
             {dataHeader.map((cell) => (
-              <StyledTableCell
+              <TableCell
                 key={cell.id}
-                fontSize="1rem"
-                fontWeight="400"
-                color="rgb(114, 117, 120)"
-                style={{ padding: "0 16px" }}
-                textalign="center"
+                className="px-4 py-2 font-normal text-gray-500"
+                style={{ fontSize: "1rem" }}
               >
                 {cell.title}
-              </StyledTableCell>
+              </TableCell>
             ))}
-          </StyledTableRow>
+          </TableRow>
         </TableHead>
 
-        <TableBody>
-          {dataListLogs.map((infoLog, index) => (
+        <TableBody
+          sx={{
+            "tr:nth-of-type(even)": {
+              backgroundColor: "rgb(235, 235, 235)",
+            },
+          }}
+        >
+          {listLogs?.Logs?.map((log, index) => (
             <Grow
-              key={infoLog.id}
+              key={log.ID}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 400 }}
+              {...{ timeout: index * 100 }}
             >
-              <StyledTableRow
-                borderleft="3px solid #5290C4"
-                borderright="1px solid rgb(231, 232, 232)"
-                borderradius="6px"
-                cursor="pointer"
-                hoverbackground="rgba(0, 0, 0, 0.04)"
-              >
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {infoLog.id}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {infoLog.fecha}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {infoLog.usuario}
-                </StyledTableCell>
+              <TableRow
+                sx={{
+                  "&.MuiTableRow-root td": {
+                    border: "none",
+                  },
+                  "&.MuiTableRow-root td:first-child": {
+                    borderTopLeftRadius: 6,
+                    borderBottomLeftRadius: 6,
+                  },
 
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {infoLog.log}
-                </StyledTableCell>
-              </StyledTableRow>
+                  "&.MuiTableRow-root td:last-child ": {
+                    borderTopRightRadius: 6,
+                    borderBottomRightRadius: 6,
+                  },
+                }}
+              >
+                <TableCell>{log.ID}</TableCell>
+                <TableCell>{log.FECHA}</TableCell>
+                <TableCell>{log.USUARIO}</TableCell>
+                <TableCell>{log.LOG}</TableCell>
+              </TableRow>
             </Grow>
           ))}
         </TableBody>
       </Table>
-    </StyledTableContainer>
+      <PaginationLogs totalPages={listLogs.Paginacion.pt}/>
+    </div>
   );
 };

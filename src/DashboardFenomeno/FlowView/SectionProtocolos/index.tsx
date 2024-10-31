@@ -1,12 +1,4 @@
-import React from "react";
-import {
-  CardProtocolo,
-  ContainerCardsProtocolos,
-  DateContainer,
-  IDContainter,
-  TitleCardProtocolo,
-  TitleSeccion,
-} from "../../styles";
+import clsx from "clsx";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionProtocolos = () => {
@@ -35,35 +27,48 @@ export const SectionProtocolos = () => {
   ];
   return (
     <>
-      <TitleSeccion>Protocolos</TitleSeccion>
-      <ContainerCardsProtocolos className="MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
+      <h2 className="text-2xl font-semibold py-5">Protocolos</h2>
+      <div className=" w-full px-5 flex justify-evenly flex-wrap gap-y-5 MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
         {DataProtocolo.map((protocolo) => (
-          <CardProtocolo
+          <div
+            className={clsx(
+              "w-full rounded-md max-w-xs p-5 px-8 flex flex-wrap justify-between",
+              {
+                "shadow-lg shadow-[#4479B4]/75 bg-[#4479B4]": protocolo.activo,
+                "shadow-md bg-white": !protocolo.activo,
+              }
+            )}
             key={protocolo.id}
-            backgroundcolor={protocolo.activo ? "#4479B4" : "#fff"}
-            boxshadow={
-              protocolo.activo
-                ? "0px 4px 16px 0px rgba(91, 160, 195, 1)"
-                : "rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-            }
           >
-            <TitleCardProtocolo color={protocolo.activo ? "#FFF" : "#000"}>
+            <div
+              className={clsx("text-sm my-1 w-1/2 font-semibold", {
+                "text-white": protocolo.activo,
+                "text-black": !protocolo.activo,
+              })}
+              color={protocolo.activo ? "#FFF" : "#000"}
+            >
               {protocolo.status}
-            </TitleCardProtocolo>
+            </div>
             <SwitchGeneral checked={protocolo.activo} />
-            <IDContainter
-              color={protocolo.activo ? "#FFF" : "rgb(91, 160, 195)"}
+            <p
+              className={clsx("font-semibold m-0 w-full text-lg", {
+                "text-[#5BA0C3]": !protocolo.activo,
+                "text-white": protocolo.activo,
+              })}
             >
               {protocolo.flujo}
-            </IDContainter>
-            <DateContainer
-              color={protocolo.activo ? "#FFF" : "rgb(114, 117, 120)"}
+            </p>
+            <p
+              className={clsx("font-semibold m-0 w-full text-lg", {
+                "text-gray-400": !protocolo.activo,
+                "text-white": protocolo.activo,
+              })}
             >
               {protocolo.fecha}
-            </DateContainer>
-          </CardProtocolo>
+            </p>
+          </div>
         ))}
-      </ContainerCardsProtocolos>
+      </div>
     </>
   );
 };

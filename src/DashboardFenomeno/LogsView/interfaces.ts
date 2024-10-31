@@ -6,5 +6,24 @@ interface infoLog {
 }
 
 export interface PropsLogsHistoryTable {
-  dataListLogs: infoLog[];
+  pageNumber: string;
+  order: string;
+}
+
+interface Log {
+  ID: number;
+  FECHA: string; 
+  USUARIO: string;
+  LOG: string;
+}
+
+interface Paginacion {
+  rt: number;
+  pt: number;
+  pa: number;
+}
+
+export interface DataResponseLogs {
+  Logs: Log[];
+  Paginacion: Paginacion;
 }

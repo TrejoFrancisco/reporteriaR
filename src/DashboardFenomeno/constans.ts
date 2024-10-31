@@ -1,7 +1,7 @@
 export const OptionsView = [
-  { value: 0, label: "Flujos" },
-  { value: 1, label: "Automatización" },
-  { value: 2, label: "Mensajes" },
-  { value: 3, label: "Ladas" },
-  { value: 4, label: "Logs" },
+  { value: "/reporteria/fenomenoNatural", label: "Flujos" },
+  { value: "/reporteria/fenomenoNatural/automatizacion", label: "Automatización" },
+  { value: "/reporteria/fenomenoNatural/mensajes", label: "Mensajes" },
+  { value: "/reporteria/fenomenoNatural/ladas", label: "Ladas" },
+  { value: "/reporteria/fenomenoNatural/logs", label: "Logs" },
 ];

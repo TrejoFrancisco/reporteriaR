@@ -1,4 +1,4 @@
-export default async function ReportsLayout({
+export default function ReportsLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -40,7 +40,7 @@ export const DropDownMenu = ({
       >
         {items.map((item) => (
           <MenuItem
-            selected={item.id === itemSelected?.id}
+            selected={item.id === itemSelected}
             key={item.id}
             onClick={() => {
               selectItem(item);

@@ -1,7 +1,7 @@
 import { TabsOwnProps } from "@mui/material/Tabs";
 
 export interface tabOption {
-  value: number;
+  value: number | string;
   label: string;
 }
 

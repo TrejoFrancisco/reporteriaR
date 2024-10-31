@@ -9,6 +9,7 @@ export interface Menu {
   RUTA: string;
   ICONO: string;
   Submenu: Submenu[];
+  PARAMS: { currentPage: number }
 }
 
 export interface Submenu {

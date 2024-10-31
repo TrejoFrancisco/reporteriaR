@@ -1,5 +1,5 @@
-import { DashboardFenomeno } from "@/src/DashboardFenomeno";
+import { FlowView } from "@/src/DashboardFenomeno/FlowView/FlowView";
 
-export default async function Login() {
-  return <DashboardFenomeno />;
+export default function DashboardFenomenoIndex() {
+  return <FlowView />;
 }

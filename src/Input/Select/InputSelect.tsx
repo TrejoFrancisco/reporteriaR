@@ -7,12 +7,13 @@ import MenuItem from "@mui/material/MenuItem";
 import { InputSelectProps } from "../interfaces";
 
 export const InputSelect = forwardRef<HTMLDivElement, InputSelectProps>(
-  ({ errorMessage, label, options, width, ...rest }, ref) => {
+  ({ errorMessage, label, options, width, sx, ...rest }, ref) => {
     return (
       <FormControlGeneral
-        sx={{ width: width }}
+        fullWidth
         error={errorMessage ? true : false}
         ref={ref}
+        sx={sx}
       >
         <InputLabel id="demo-simple-select-error-label">{label}</InputLabel>
 

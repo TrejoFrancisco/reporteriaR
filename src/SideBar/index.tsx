@@ -37,6 +37,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
       setDataMenu(response);
     }
     setLoading(false);
+    
   };
 
   const selectId = (id: number) => {
@@ -55,7 +56,6 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   useEffect(() => {
     if (session?.user.access_token) getDataSideBarMenu();
   }, [session?.user.access_token]);
-  
 
   return (
     <ContainerSideBar left={openSideBar ? "0" : "-100%"}>
@@ -133,7 +133,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                   <SideBarLink
                     href={{
                       pathname: `/reporteria${item.RUTA}`,
-                      query: { currentPage: 1},
+                      query: item.PARAMS
                     }}
                     onClick={() => {
                       setOpenSideBar(false);

@@ -1,3 +1,5 @@
+"use client"
+
 import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
 import Image from "next/image";

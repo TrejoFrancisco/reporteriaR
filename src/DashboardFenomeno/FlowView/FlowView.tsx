@@ -1,5 +1,6 @@
+
+
 import React from "react";
-import { ContainerAutomation } from "../styles";
 import { SectionProtocolos } from "./SectionProtocolos";
 import { SectionAlternatingFlow } from "./SectionAlternatingFlow";
 import { SectionActiveQ01 } from "./SectionActiveQ01";
@@ -8,12 +9,12 @@ import { SectionRequestTracking } from "./SectionRequestTracking";
 
 export const FlowView = () => {
   return (
-    <ContainerAutomation>
+    <div className="w-full flex flex-col gap-x-10">
       <SectionProtocolos />
       <SectionAlternatingFlow />
       <SectionActiveQ01 />
       <SectionActiveExecutive />
       <SectionRequestTracking />
-    </ContainerAutomation>
+    </div>
   );
 };

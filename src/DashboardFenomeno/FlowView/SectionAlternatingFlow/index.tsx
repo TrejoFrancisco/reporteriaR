@@ -1,3 +1,5 @@
+"use client"
+
 import React from "react";
 import { ContainerFlow, FlowContainer, Label, TitleSeccion, TitlesContainer } from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
@@ -19,7 +21,7 @@ export const SectionAlternatingFlow = () => {
   ];
   return (
     <>
-      <TitleSeccion>Flujos alternos</TitleSeccion>
+      <h2 className="text-2xl font-semibold py-5">Flujos alternos</h2>
       <ContainerFlow>
         {DataFlujosAlternos.map((flujo, index) => (
           <FlowContainer
