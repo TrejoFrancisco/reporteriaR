@@ -1,17 +1,13 @@
-"use client"
-
-import React from "react";
-import { ContainerAutomation } from "../styles";
 import { SectionIVR } from "./SectionIVR";
 import { SectionPhenomenon } from "./SectionPhenomenom";
 import { SectionAlternatesFlows } from "./SectionAlternatesFlows";
 
-export const AutomationView = () => {
+export const AutomationView = async () => {
   return (
-    <ContainerAutomation>
+    <div className="w-full h-full flex flex-col gap-y-5">
       <SectionIVR />
       <SectionPhenomenon />
       <SectionAlternatesFlows />
-    </ContainerAutomation>
+    </div>
   );
 };

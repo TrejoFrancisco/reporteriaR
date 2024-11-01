@@ -1,3 +1,5 @@
+"use client"
+
 import { InputText } from "@/src/Input/Text/InputText";
 import {
   ButtonEdit,

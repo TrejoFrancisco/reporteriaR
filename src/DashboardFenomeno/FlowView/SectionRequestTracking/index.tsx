@@ -1,11 +1,4 @@
-"use client"
-import {
-  ContainerFlow,
-  FlowContainer,
-  Label,
-  TitleSeccion,
-  TitlesContainer,
-} from "../../styles";
+import clsx from "clsx";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionRequestTracking = () => {
@@ -25,28 +18,31 @@ export const SectionRequestTracking = () => {
   ];
   return (
     <>
-      <TitleSeccion>Seguimiento de solicitudes</TitleSeccion>
-      <ContainerFlow>
+      <h2 className="text-2xl font-semibold py-5 mt-5">
+        Seguimiento de solicitudes
+      </h2>
+      <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
         {DataSeguimiento.map((seguimiento, index) => (
-          <FlowContainer
+          <div
+            className={clsx(
+              "w-full h-auto flex justify-between items-center p-4",
+              {
+                " border-t-2": index === DataSeguimiento.length - 1,
+                // "opacity-30": !flujo.activo,
+              }
+            )}
             key={seguimiento.id}
-            borderbottom={
-              index !== DataSeguimiento.length - 1
-                ? "1px solid rgb(231, 232, 232)"
-                : ""
-            }
-            // opacity={flujo.activo ? "" : "0.3"}
           >
-            <TitlesContainer>
-              <Label fontWeight="600">{seguimiento.name}</Label>
-              <Label fontSize="0.875rem" color="rgb(114, 117, 120)">
+            <div className="h-12 flex flex-col content-between">
+              <label className="font-semibold">{seguimiento.name}</label>
+              <label className="text-sm text-gray-500">
                 {seguimiento.fecha}
-              </Label>
-            </TitlesContainer>
+              </label>
+            </div>
             <SwitchGeneral checked={seguimiento.activo} />
-          </FlowContainer>
+          </div>
         ))}
-      </ContainerFlow>
+      </div>
     </>
   );
 };

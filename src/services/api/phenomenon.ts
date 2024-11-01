@@ -110,3 +110,46 @@ export const getListLogs = async (
     return null;
   }
 };
+
+
+export const getListProtocolos = async (
+  token: string,
+  // dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
+) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.flow.protocolos,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+        // params: dataPaginator,
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateStatusProtocolos = async (
+  token: string,
+  // dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.flow.updateProtocolos,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+        // params: dataPaginator,
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};

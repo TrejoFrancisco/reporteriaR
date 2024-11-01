@@ -15,21 +15,24 @@ export const webServicesUrls = {
     all: `${env.BASE_URL}Admin/GetGrupos`,
   },
   naturalPhonomenon: {
+    flow: {
+      protocolos: `${env.BASE_URL}PortalContingencias/GetProtocolos`,
+      updateProtocolos: `${env.BASE_URL}PortalContingencias`,
+    },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
       create: `${env.BASE_URL}PortalContingencias/registraMensaje`,
       delete: `${env.BASE_URL}PortalContingencias/eliminaMensaje`,
       update: `${env.BASE_URL}PortalContingencias/activaMensaje`,
     },
-
     logs: {
       all: `${env.BASE_URL}PortalContingencias/getLogs`,
-    }
+    },
   },
   report: {
     all: `${env.BASE_URL}Users/GetReportes`,
     filter: `${env.BASE_URL}Users/GetInfoReportes`,
-    listFilters: `${env.BASE_URL}Reportes/GetFiltros`
+    listFilters: `${env.BASE_URL}Reportes/GetFiltros`,
   },
   role: {
     all: `${env.BASE_URL}Admin/GetRoles`,

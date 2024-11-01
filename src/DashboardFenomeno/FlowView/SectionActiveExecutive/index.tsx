@@ -1,11 +1,5 @@
-"use client"
-import {
-  ContainerFlow,
-  FlowContainer,
-  Label,
-  TitleSeccion,
-  TitlesContainer,
-} from "../../styles";
+
+import clsx from "clsx";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionActiveExecutive = () => {
@@ -32,28 +26,27 @@ export const SectionActiveExecutive = () => {
 
   return (
     <>
-      <TitleSeccion>Ejecutivo directo</TitleSeccion>
-      <ContainerFlow>
+      <h2 className="text-2xl font-semibold py-5 mt-5">Ejecutivo directo</h2>
+      <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
         {DataEjecutivo.map((ejecutivo, index) => (
-          <FlowContainer
+          <div
+            className={clsx(
+              "w-full h-auto flex justify-between items-center p-4",
+              {
+                " border-b-2": index !== DataEjecutivo.length - 1,
+                // "opacity-30": !flujo.activo,
+              }
+            )}
             key={ejecutivo.id}
-            borderbottom={
-              index !== DataEjecutivo.length - 1
-                ? "1px solid rgb(231, 232, 232)"
-                : ""
-            }
-            // opacity={flujo.activo ? "" : "0.3"}
           >
-            <TitlesContainer>
-              <Label fontWeight="600">{ejecutivo.name}</Label>
-              <Label fontSize="0.875rem" color="rgb(114, 117, 120)">
-                {ejecutivo.fecha}
-              </Label>
-            </TitlesContainer>
+            <div className="h-12 flex flex-col content-between">
+              <label className="font-semibold">{ejecutivo.name}</label>
+              <label className="text-sm text-gray-500">{ejecutivo.fecha}</label>
+            </div>
             <SwitchGeneral checked={ejecutivo.activo} />
-          </FlowContainer>
+          </div>
         ))}
-      </ContainerFlow>
+      </div>
     </>
   );
 };

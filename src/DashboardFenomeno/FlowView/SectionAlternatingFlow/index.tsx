@@ -1,8 +1,5 @@
-"use client"
-
-import React from "react";
-import { ContainerFlow, FlowContainer, Label, TitleSeccion, TitlesContainer } from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
+import clsx from "clsx";
 
 export const SectionAlternatingFlow = () => {
   const DataFlujosAlternos = [
@@ -21,28 +18,29 @@ export const SectionAlternatingFlow = () => {
   ];
   return (
     <>
-      <h2 className="text-2xl font-semibold py-5">Flujos alternos</h2>
-      <ContainerFlow>
+      <h2 className="text-2xl font-semibold py-5 mt-5">Flujos alternos</h2>
+      <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
         {DataFlujosAlternos.map((flujo, index) => (
-          <FlowContainer
+          <div
+            className={clsx(
+              "w-full h-auto flex justify-between items-center p-4",
+              {
+                " border-t-2": index === DataFlujosAlternos.length - 1,
+                // "opacity-30": !flujo.activo,
+              }
+            )}
             key={flujo.id}
-            borderbottom={
-              index !== DataFlujosAlternos.length - 1
-                ? "1px solid rgb(231, 232, 232)"
-                : ""
-            }
-            // opacity={flujo.activo ? "" : "0.3"}
           >
-            <TitlesContainer>
-              <Label fontWeight="600">{flujo.name}</Label>
-              <Label fontSize="0.875rem" color="rgb(114, 117, 120)">
+            <div className="h-12 flex flex-col content-between">
+              <label className="font-semibold">{flujo.name}</label>
+              <label className="text-sm text-gray-500">
                 {flujo.fecha}
-              </Label>
-            </TitlesContainer>
+              </label>
+            </div>
             <SwitchGeneral checked={flujo.activo} />
-          </FlowContainer>
+          </div>
         ))}
-      </ContainerFlow>
+      </div>
     </>
   );
 };

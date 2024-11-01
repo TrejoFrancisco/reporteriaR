@@ -1,11 +1,6 @@
-"use client"
-import {
-  ContainerFlow,
-  FlowContainer,
-  Label,
-  TitleSeccion,
-  TitlesContainer,
-} from "../../styles";
+"use client";
+import clsx from "clsx";
+import { FlowContainer, Label, TitlesContainer } from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
 
 export const SectionActiveQ01 = () => {
@@ -25,26 +20,27 @@ export const SectionActiveQ01 = () => {
   ];
   return (
     <>
-      <TitleSeccion>Q01 activo</TitleSeccion>
-      <ContainerFlow>
+      <h2 className="text-2xl font-semibold py-5 mt-5">Q01 activo</h2>
+      <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
         {DataQ01.map((q01, index) => (
-          <FlowContainer
+          <div
             key={q01.id}
-            borderbottom={
-              index !== DataQ01.length - 1 ? "1px solid rgb(231, 232, 232)" : ""
-            }
-            // opacity={flujo.activo ? "" : "0.3"}
+            className={clsx(
+              "w-full h-auto flex justify-between items-center p-4",
+              {
+                " border-t-2": index === DataQ01.length - 1,
+                // "opacity-30": !flujo.activo,
+              }
+            )}
           >
-            <TitlesContainer>
-              <Label fontWeight="600">{q01.name}</Label>
-              <Label fontSize="0.875rem" color="rgb(114, 117, 120)">
-                {q01.fecha}
-              </Label>
-            </TitlesContainer>
+            <div className="h-12 flex flex-col content-between">
+              <label className="font-semibold">{q01.name}</label>
+              <label className="text-sm text-gray-500">{q01.fecha}</label>
+            </div>
             <SwitchGeneral checked={q01.activo} />
-          </FlowContainer>
+          </div>
         ))}
-      </ContainerFlow>
+      </div>
     </>
   );
 };
