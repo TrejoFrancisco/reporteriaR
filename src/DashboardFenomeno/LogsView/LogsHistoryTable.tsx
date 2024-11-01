@@ -10,13 +10,15 @@ import { authOptions } from "@/src/lib/authOptions";
 import { getListLogs } from "@/src/services/api/phenomenon";
 import { PaginationLogs } from "./PaginationLogs";
 
-export const LogsHistoryTable = async ({ pageNumber, order }: PropsLogsHistoryTable) => {
-
+export const LogsHistoryTable = async ({
+  pageNumber,
+  order,
+}: PropsLogsHistoryTable) => {
   const data = await getServerSession(authOptions);
   const paramsToGetData = {
     PageNumber: pageNumber,
     RowsPerPage: "10",
-    Order: order
+    Order: order,
   };
   const listLogs: DataResponseLogs = await getListLogs(
     data?.user.access_token as string,
@@ -41,6 +43,14 @@ export const LogsHistoryTable = async ({ pageNumber, order }: PropsLogsHistoryTa
       title: "Log",
     },
   ];
+
+  if (!listLogs) {
+    return (
+      <div className="w-full h-96 flex justify-center items-center">
+        Hubo un error. Inténtelo de nuevo.
+      </div>
+    );
+  }
 
   return (
     <div className="w-full self-start px-6 pt-6 rounded-xl grid h-auto bg-white shadow-md grid-rows-[auto_1fr] overflow-auto">
@@ -102,7 +112,7 @@ export const LogsHistoryTable = async ({ pageNumber, order }: PropsLogsHistoryTa
           ))}
         </TableBody>
       </Table>
-      <PaginationLogs totalPages={listLogs.Paginacion.pt}/>
+      <PaginationLogs totalPages={listLogs.Paginacion.pt} />
     </div>
   );
 };
