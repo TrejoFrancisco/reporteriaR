@@ -111,9 +111,8 @@ export const getListLogs = async (
   }
 };
 
-
 export const getListProtocolos = async (
-  token: string,
+  token: string
   // dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
 ) => {
   try {
@@ -133,19 +132,21 @@ export const getListProtocolos = async (
   }
 };
 
-export const updateStatusProtocolos = async (
+export const updateStatusProtocolo = async (
   token: string,
-  // dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
+  data: {
+    id: number;
+  }
 ) => {
   try {
     const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateProtocolos,
+      data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
           Authorization: `Bearer ${token}`,
         },
-        // params: dataPaginator,
       }
     );
     return response.data.data;

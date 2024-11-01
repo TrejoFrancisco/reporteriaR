@@ -2,7 +2,7 @@ interface Protocolo {
     ID: number;
     PROTOCOLO: string;
     ESTATUS: number;
-    ULTIMAFECHAACTUALZIACION: string;  // También podría transformarse a Date si es necesario
+    ULTIMAFECHAACTUALZIACION: string;
 }
 
 export interface ApiResponse {
@@ -10,4 +10,10 @@ export interface ApiResponse {
     status_code: number;
     status_message: string;
     data: Protocolo[];
+}
+
+export interface InfoResponseUpdateProtocolo {
+    typeIcon:     "loading" | "error" | "success" | null,
+    message:      null | string,
+    timeMessage:  number;
 }

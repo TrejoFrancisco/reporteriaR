@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { getListProtocolos } from "@/src/services/api/phenomenon";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/authOptions";
-import { SwitchAvtiveProtocolo } from "./SwitchAvtiveProtocolo";
+import { SwitchActiveProtocolo } from "./SwitchActiveProtocolo";
 import { ApiResponse } from "./interfaces";
 
 export const SectionProtocolos = async () => {
@@ -47,9 +47,9 @@ export const SectionProtocolos = async () => {
             >
               {protocolo.ESTATUS === 1 ? "Activo" : "Inactivo"}
             </div>
-            <SwitchAvtiveProtocolo
+            <SwitchActiveProtocolo
               status={protocolo.ESTATUS}
-              name={protocolo.PROTOCOLO}
+              protocoloID={protocolo.ID}
             />
             <p
               className={clsx("font-semibold m-0 w-full text-lg", {

@@ -17,7 +17,7 @@ export const webServicesUrls = {
   naturalPhonomenon: {
     flow: {
       protocolos: `${env.BASE_URL}PortalContingencias/GetProtocolos`,
-      updateProtocolos: `${env.BASE_URL}PortalContingencias`,
+      updateProtocolos: `${env.BASE_URL}PortalContingencias/UpdateStatusProtocolo`,
     },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
