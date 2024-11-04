@@ -1,26 +1,9 @@
-"use client"
-
-import { InputText } from "@/src/Input/Text/InputText";
-import {
-  ButtonEdit,
-  ContainerFlow,
-  ContainerInput,
-  ContainerSection,
-  ContainerValue,
-  FlowContainer,
-  FormIVRAutomation,
-  Label,
-  LabelInput,
-  TitleIVRAutomation,
-  TitleSeccion,
-  TitlesContainer,
-} from "../../styles";
 import { SwitchGeneral } from "@/src/styles";
-import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import { useState } from "react";
+import clsx from "clsx";
+import { FormEdit } from "./FormEdit";
 
 export const SectionAlternatesFlows = () => {
-  const [editInfoAlternate, setEditinfoAlternate] = useState(false);
 
   const dataAutomatizacion = [
     {
@@ -38,74 +21,42 @@ export const SectionAlternatesFlows = () => {
   ];
   return (
     <>
-      <TitleSeccion>Flujos Alternos</TitleSeccion>
-      <ContainerSection>
-        <ContainerFlow>
-          <TitleIVRAutomation>
+      <h2 className="text-2xl font-semibold">Flujos Alternos</h2>
+      <div className="grid w-full grid-cols-1 gap-6 h-auto md:grid-cols-2">
+        <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
+          <h3 className="w-full text-lg text-gray-400 p-5 border-b border-b-gray-200">
             Ingresa Valores Automatización Flujos Alternos
-          </TitleIVRAutomation>
+          </h3>
 
-          {editInfoAlternate ? (
-            <ButtonPrimary
-              text="Guardar"
-              width="100px"
-              margin="10px 10px 0 0"
-              alignSelf="flex-end"
-              height="40px"
-              onClick={() => setEditinfoAlternate(false)}
-            />
-          ) : (
-            <ButtonEdit onClick={() => setEditinfoAlternate(true)}>
-              Editar
-            </ButtonEdit>
-          )}
-
-          <FormIVRAutomation>
-            <ContainerInput>
-              <LabelInput>Minimo de llamadas</LabelInput>
-
-              {editInfoAlternate ? (
-                <InputText value={50} height="40px" id="min-calls"/>
-              ) : (
-                <ContainerValue>50</ContainerValue>
-              )}
-            </ContainerInput>
-            <ContainerInput>
-              <LabelInput>Maximo de llamadas</LabelInput>
-              {editInfoAlternate ? (
-                <InputText value={100} height="40px" id="max-calls"/>
-              ) : (
-                <ContainerValue>100</ContainerValue>
-              )}
-            </ContainerInput>
-          </FormIVRAutomation>
-        </ContainerFlow>
-        <ContainerFlow>
-          <TitleIVRAutomation>
+          <FormEdit maxValue={100} minValue={60}/>
+        </div>
+        <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
+          <h3 className="w-full text-lg text-gray-400 p-5 border-b border-b-gray-200">
             Active o desactive la automatización Flujos Alternos
-          </TitleIVRAutomation>
+          </h3>
 
           {dataAutomatizacion.map((automatizacion, index) => (
-            <FlowContainer
+            <div
               key={automatizacion.id}
-              borderbottom={
-                index !== dataAutomatizacion.length - 1
-                  ? "1px solid rgb(231, 232, 232)"
-                  : ""
-              }
-              // opacity={flujo.activo ? "" : "0.3"}
+              className={clsx(
+                "w-full h-auto flex justify-between items-center p-4",
+                {
+                  "border-b border-b-gray-200":
+                    index !== dataAutomatizacion.length - 1,
+                }
+              )}
             >
-              <TitlesContainer>
-                <Label fontWeight="600">{automatizacion.name}</Label>
-                <Label fontSize="0.875rem" color="rgb(114, 117, 120)">
+              <div className="h-12 flex flex-col justify-between">
+                <label className="font-semibold">{automatizacion.name}</label>
+                <label className="text-sm text-gray-400">
                   {automatizacion.fecha}
-                </Label>
-              </TitlesContainer>
+                </label>
+              </div>
               <SwitchGeneral checked={automatizacion.activo} />
-            </FlowContainer>
+            </div>
           ))}
-        </ContainerFlow>
-      </ContainerSection>
+        </div>
+      </div>
     </>
   );
 };

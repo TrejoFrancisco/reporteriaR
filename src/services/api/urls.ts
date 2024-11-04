@@ -18,6 +18,8 @@ export const webServicesUrls = {
     flow: {
       protocolos: `${env.BASE_URL}PortalContingencias/GetProtocolos`,
       updateProtocolos: `${env.BASE_URL}PortalContingencias/UpdateStatusProtocolo`,
+      flujosAlternos: `${env.BASE_URL}PortalContingencias/getFlujosAlternos`,
+      updateFlujosAlternos: `${env.BASE_URL}PortalContingencias/updateFlujoAlterno`
     },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,

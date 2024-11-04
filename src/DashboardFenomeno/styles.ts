@@ -270,7 +270,6 @@ export const TitleIVRAutomation = styled.span`
 
 export const FormIVRAutomation = styled.div`
   display: flex;
-  padding: 0px 20px 20px 0;
   flex-wrap: wrap;
   width: 100%;
   justify-content: space-evenly;
@@ -316,8 +315,8 @@ export const ButtonEdit = styled.button`
   background-color: transparent;
   font-weight: 600;
   align-self: end;
-  margin-top: 10px;
-  margin-right: 10px;
+  /* margin-top: 10px;
+  margin-right: 10px; */
 `;
 
 export const ContainerValue = styled.div`

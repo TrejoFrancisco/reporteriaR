@@ -2,7 +2,7 @@ import { SectionIVR } from "./SectionIVR";
 import { SectionPhenomenon } from "./SectionPhenomenom";
 import { SectionAlternatesFlows } from "./SectionAlternatesFlows";
 
-export const AutomationView = async () => {
+export const AutomationView = () => {
   return (
     <div className="w-full h-full flex flex-col gap-y-5">
       <SectionIVR />

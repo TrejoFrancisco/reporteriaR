@@ -14,8 +14,8 @@ export const SectionProtocolos = async () => {
   if (!dataProtocolos) {
     return (
       <>
-        <h2 className="text-2xl font-semibold py-5">Protocolos</h2>
-        <span className="w-full h-36 flex justify-center items-center">
+        <h2 className="text-2xl font-semibold py-5 ">Protocolos</h2>
+        <span className="w-full h-36 flex justify-center items-center bg-slate-200 rounded-lg">
           Hubo un error. Inténtelo de nuevo.
         </span>
       </>

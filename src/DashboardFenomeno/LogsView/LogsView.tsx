@@ -3,7 +3,7 @@ import { DropDownOrder } from "./DropDownOrder";
 import { LogsHistoryTable } from "./LogsHistoryTable";
 import { Sekeleton } from "@/src/Skeleton";
 
-export const LogsView = async ({currenPage, order}: {currenPage: string, order: string}) => {
+export const LogsView = ({currenPage, order}: {currenPage: string, order: string}) => {
 
   return (
     <div className="w-full h-full flex flex-col gap-y-5">

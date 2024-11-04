@@ -111,10 +111,7 @@ export const getListLogs = async (
   }
 };
 
-export const getListProtocolos = async (
-  token: string
-  // dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
-) => {
+export const getListProtocolos = async (token: string) => {
   try {
     const response = await axios.get(
       webServicesUrls.naturalPhonomenon.flow.protocolos,
@@ -150,6 +147,46 @@ export const updateStatusProtocolo = async (
       }
     );
     return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const getFlujosAlternos = async (token: string) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.flow.flujosAlternos,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateFlujosAlternos = async (
+  token: string,
+  data: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.flow.updateFlujosAlternos,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
   } catch (error) {
     return null;
   }
