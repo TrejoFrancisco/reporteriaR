@@ -24,7 +24,7 @@ export const SectionProtocolos = async () => {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold py-5">Protocolos</h2>
+      <h2 className="text-2xl font-semibold">Protocolos</h2>
       <div className="w-full px-5 flex justify-evenly flex-wrap gap-5 MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
         {dataProtocolos?.data.map((protocolo) => (
           <div

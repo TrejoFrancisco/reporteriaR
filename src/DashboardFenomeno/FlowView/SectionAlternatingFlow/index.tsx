@@ -13,7 +13,7 @@ export const SectionAlternatingFlow = async () => {
   if (!listFlujosAlternos) {
     return (
       <>
-        <h2 className="text-2xl font-semibold py-5 ">Flujos alternos</h2>
+        <h2 className="text-2xl font-semibold">Flujos alternos</h2>
         <span className="w-full h-32 flex justify-center items-center bg-slate-200 rounded-lg">
           Hubo un error. Inténtelo de nuevo.
         </span>
@@ -23,7 +23,7 @@ export const SectionAlternatingFlow = async () => {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold py-5 mt-5">Flujos alternos</h2>
+      <h2 className="text-2xl font-semibold mt-5">Flujos alternos</h2>
       <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
         {listFlujosAlternos.data.map((flujo, index) => (
           <div

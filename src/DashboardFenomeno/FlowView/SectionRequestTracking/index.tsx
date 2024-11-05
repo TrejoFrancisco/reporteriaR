@@ -18,7 +18,7 @@ export const SectionRequestTracking = () => {
   ];
   return (
     <>
-      <h2 className="text-2xl font-semibold py-5 mt-5">
+      <h2 className="text-2xl font-semibold mt-5">
         Seguimiento de solicitudes
       </h2>
       <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">

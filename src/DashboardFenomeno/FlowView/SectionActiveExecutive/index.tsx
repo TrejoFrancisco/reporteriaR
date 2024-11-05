@@ -1,49 +1,45 @@
-
 import clsx from "clsx";
 import { SwitchGeneral } from "@/src/styles";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/src/lib/authOptions";
+import { getEjecutivoDirecto } from "@/src/services/api/phenomenon";
+import { dataResponseEjecutivo } from "./interfaces";
+import { SwitchActiveEjecutivo } from "./SwitchActiveEjecutivo";
 
-export const SectionActiveExecutive = () => {
-  const DataEjecutivo = [
-    {
-      id: 1,
-      name: "Sin Ejecutivo Directo",
-      fecha: "2023-05-17 09:05:25.430",
-      activo: true,
-    },
-    {
-      id: 2,
-      name: "Ejecutivo Directo 5",
-      fecha: "2023-05-23 12:36:34.397",
-      activo: false,
-    },
-    {
-      id: 3,
-      name: "Ejecutivo Directo 2",
-      fecha: "2024-02-12 14:14:29.167",
-      activo: false,
-    },
-  ];
+export const SectionActiveExecutive = async () => {
+  const data = await getServerSession(authOptions);
 
+  const dataEjecutivo: dataResponseEjecutivo = await getEjecutivoDirecto(
+    data?.user.access_token as string
+  );
+  if (!dataEjecutivo) {
+    return (
+      <>
+        <h2 className="text-2xl font-semibold">Q01 activo</h2>
+        <span className="w-full h-32 flex justify-center items-center bg-slate-200 rounded-lg">
+          Hubo un error. Inténtelo de nuevo.
+        </span>
+      </>
+    );
+  }
   return (
     <>
-      <h2 className="text-2xl font-semibold py-5 mt-5">Ejecutivo directo</h2>
+      <h2 className="text-2xl font-semibold mt-5">Ejecutivo directo</h2>
       <div className="w-full h-auto flex py-2 rounded-md shadow-md bg-white flex-col">
-        {DataEjecutivo.map((ejecutivo, index) => (
+        {dataEjecutivo.data.map((ejecutivo, index) => (
           <div
             className={clsx(
               "w-full h-auto flex justify-between items-center p-4",
               {
-                " border-b-2": index !== DataEjecutivo.length - 1,
+                " border-b-2": index !== dataEjecutivo.data.length - 1,
                 // "opacity-30": !flujo.activo,
               }
             )}
-            key={ejecutivo.id}
+            key={ejecutivo.ID}
           >
-            <div className="h-12 flex flex-col content-between">
-              <label className="font-semibold">{ejecutivo.name}</label>
-              <label className="text-sm text-gray-500">{ejecutivo.fecha}</label>
-            </div>
-            <SwitchGeneral checked={ejecutivo.activo} />
+            <label className="font-semibold">{ejecutivo.MENSAJE}</label>
+
+            <SwitchActiveEjecutivo id={ejecutivo.ID} name={ejecutivo.MENSAJE} status={ejecutivo.ESTATUS} />
           </div>
         ))}
       </div>

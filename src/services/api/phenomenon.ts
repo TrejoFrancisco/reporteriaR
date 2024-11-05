@@ -230,3 +230,43 @@ export const updateQ01 = async (
     return null;
   }
 };
+
+export const getEjecutivoDirecto = async (token: string) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateEjecutivoDirecto = async (
+  token: string,
+  data: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};

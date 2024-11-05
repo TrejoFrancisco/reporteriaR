@@ -22,6 +22,8 @@ export const webServicesUrls = {
       updateFlujosAlternos: `${env.BASE_URL}PortalContingencias/updateFlujoAlterno`,
       q01Activo: `${env.BASE_URL}PortalContingencias/getQ01`,
       updateQ01Activo: `${env.BASE_URL}PortalContingencias/updateQ01`,
+      ejecutivoDirecto: `${env.BASE_URL}PortalContingencias/getEjecutivoDirecto`,
+      updateEjecutivoDirecto: `${env.BASE_URL}PortalContingencias/updateEjecutivoDirecto`
     },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
