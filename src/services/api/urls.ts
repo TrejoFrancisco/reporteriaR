@@ -19,7 +19,9 @@ export const webServicesUrls = {
       protocolos: `${env.BASE_URL}PortalContingencias/GetProtocolos`,
       updateProtocolos: `${env.BASE_URL}PortalContingencias/UpdateStatusProtocolo`,
       flujosAlternos: `${env.BASE_URL}PortalContingencias/getFlujosAlternos`,
-      updateFlujosAlternos: `${env.BASE_URL}PortalContingencias/updateFlujoAlterno`
+      updateFlujosAlternos: `${env.BASE_URL}PortalContingencias/updateFlujoAlterno`,
+      q01Activo: `${env.BASE_URL}PortalContingencias/getQ01`,
+      updateQ01Activo: `${env.BASE_URL}PortalContingencias/updateQ01`,
     },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,

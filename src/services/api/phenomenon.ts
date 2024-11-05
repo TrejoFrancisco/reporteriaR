@@ -120,7 +120,6 @@ export const getListProtocolos = async (token: string) => {
           "Content-Type": "application/x-www-form-urlencoded",
           Authorization: `Bearer ${token}`,
         },
-        // params: dataPaginator,
       }
     );
     return response.data;
@@ -178,6 +177,46 @@ export const updateFlujosAlternos = async (
   try {
     const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateFlujosAlternos,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const getQ01 = async (token: string) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.flow.q01Activo,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateQ01 = async (
+  token: string,
+  data: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.flow.updateQ01Activo,
       data,
       {
         headers: {
