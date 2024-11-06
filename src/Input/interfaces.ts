@@ -14,6 +14,7 @@ export interface InputTextProps extends OutlinedInputProps{
   maxWidth?:           string;
   height?:             string;
   id:                  string;
+  padding?:            number;
 };
 
 interface Option {

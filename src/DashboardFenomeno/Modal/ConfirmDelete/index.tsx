@@ -8,14 +8,16 @@ import { useSession } from "next-auth/react";
 import { useState } from "react";
 import { deleteMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { AlertDialog } from "@/src/Alert";
+import { useRouter } from "next/navigation";
 
 export const ModalConfirmDelete = ({
   openModalConfirm,
   setOpenModalConfirm,
   text,
-  updateListMessage,
+  messageID,
 }: PropsModalConfirm) => {
   const { data: session } = useSession();
+  const router = useRouter();
   const [loadingAlert, setLoadingAlert] = useState(false);
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<InfoResponseCreateMessage>({
@@ -34,7 +36,7 @@ export const ModalConfirmDelete = ({
     });
     const responseNextAuth = await deleteMessagePhonomenon(
       session?.user.access_token as string,
-      { id: openModalConfirm.messageId }
+      { id: messageID }
     );
 
     if (!responseNextAuth) {
@@ -47,7 +49,7 @@ export const ModalConfirmDelete = ({
       });
       return;
     }
-    setOpenModalConfirm({ messageId: 0, status: false });
+    setOpenModalConfirm(false);
     const end = performance.now();
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
@@ -55,7 +57,8 @@ export const ModalConfirmDelete = ({
       typeIcon: "success",
       timeMessage: end - start,
     });
-    updateListMessage();
+
+    router.refresh();
   };
 
   const handleClose = (
@@ -70,9 +73,8 @@ export const ModalConfirmDelete = ({
 
   return (
     <>
-      {" "}
       <Modal
-        open={openModalConfirm.status}
+        open={openModalConfirm}
         style={{
           justifyContent: "center",
           alignItems: "center",
@@ -84,7 +86,7 @@ export const ModalConfirmDelete = ({
           <ButtonSecondary
             text="Cancelar"
             width="30%"
-            onClick={() => setOpenModalConfirm({ messageId: 0, status: false })}
+            onClick={() => setOpenModalConfirm(false)}
           />
           <TertiaryButton
             text="Eliminar"

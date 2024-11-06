@@ -1,8 +1,7 @@
 import Modal from "@mui/material/Modal";
-import { FormMessage, TextFormMessage, TitleNewMessage } from "../../styles";
+import { FormMessage, TitleNewMessage } from "../../styles";
 import { InputText } from "@/src/Input/Text/InputText";
 import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
-import AddIcon from "@mui/icons-material/Add";
 import { PropsModal } from "../../interfaces";
 import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -13,6 +12,7 @@ import { InfoResponseCreateMessage } from "./interfaces";
 import { createMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
+import { useRouter } from "next/navigation";
 
 type FormMessage = {
   mensaje: string;
@@ -21,9 +21,9 @@ type FormMessage = {
 export const ModalCreateMessage = ({
   openModal,
   setOpenaModal,
-  updateListMessage
 }: PropsModal) => {
   const { data: session } = useSession();
+  const router = useRouter();
   const [loadingAlert, setLoadingAlert] = useState(false);
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<InfoResponseCreateMessage>({
@@ -71,7 +71,7 @@ export const ModalCreateMessage = ({
       typeIcon: "success",
       timeMessage: end - start,
     });
-    updateListMessage();
+    router.refresh();
   };
 
   const handleClose = (
@@ -100,9 +100,9 @@ export const ModalCreateMessage = ({
             placeholder="Describe el fenómeno natural"
             multiline
             rows={4}
-            label="Si tu llamada esta relacionada con:"
             id="add-message"
             {...register("mensaje")}
+            padding={1}
             errorMessage={errors.mensaje?.message}
           />
 

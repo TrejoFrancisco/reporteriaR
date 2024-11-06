@@ -23,7 +23,9 @@ export const webServicesUrls = {
       q01Activo: `${env.BASE_URL}PortalContingencias/getQ01`,
       updateQ01Activo: `${env.BASE_URL}PortalContingencias/updateQ01`,
       ejecutivoDirecto: `${env.BASE_URL}PortalContingencias/getEjecutivoDirecto`,
-      updateEjecutivoDirecto: `${env.BASE_URL}PortalContingencias/updateEjecutivoDirecto`
+      updateEjecutivoDirecto: `${env.BASE_URL}PortalContingencias/updateEjecutivoDirecto`,
+      seguimientoSolicitudes: `${env.BASE_URL}PortalContingencias/getSeguimientoSolicitudes`,
+      updateSeguimientoSolicitudes: `${env.BASE_URL}PortalContingencias/updateSeguimientoSolicitudes`,
     },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,

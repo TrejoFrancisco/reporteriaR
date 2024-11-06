@@ -1,52 +1,60 @@
-import React from "react";
-import {
-  CardMessage,
-  ContainerCardsMessages,
-  ContainerMessage,
-  DateMessageText,
-  TitleCardProtocolo,
-} from "../../styles";
-import { PropsContainerGrid } from "./interfaces";
-import { SwitchGeneral } from "@/src/styles";
-import { DeleteIcon } from "../../DeleteIcon";
+import { MensajesData, PropsContainerGrid } from "./interfaces";
+import { getServerSession } from "next-auth";
+import { getDataNaturalPhonomenon } from "@/src/services/api/phenomenon";
+import { authOptions } from "@/src/lib/authOptions";
+import { SwitchActiveMessage } from "./SwitchActiveMessage";
+import { ButtonDeleteMessage } from "./ButtonDeleteMessage";
+import clsx from "clsx";
 
-export const ContainerGrid = ({
-  dataListMessage,
-  openModalConfirmDeleteMessage,
-  updateStatusMessage
+export const ContainerGrid = async ({
+  order,
+  pageNumber,
 }: PropsContainerGrid) => {
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: "10",
+    Order: order,
+  };
+
+  const dataListMessage: MensajesData = await getDataNaturalPhonomenon(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+
   return (
-    <ContainerCardsMessages className='className="MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3"'>
-      {dataListMessage.map((message) => (
-        <CardMessage
-          key={message.ID}
-          bordercolor={message.ESTATUS ? "rgb(91, 160, 195)" : ""}
-          boxshadow={
-            message.ESTATUS
-              ? "0px 4px 16px 0px rgba(91, 160, 195, 1)"
-              : "rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          }
-        >
-          <TitleCardProtocolo color={"#000"}>
-            {message.ESTATUS ? "Activo" : "Inactivo"}
-          </TitleCardProtocolo>
-          <SwitchGeneral
-            checked={message.ESTATUS}
-            value={message.ESTATUS}
-            onChange={(e) => updateStatusMessage(message.ID, message.ESTATUS ? 0 : 1)}
-          />
-          <ContainerMessage>{message.MENSAJE}</ContainerMessage>
-          <DateMessageText>{message.FECHAINSERTADO}</DateMessageText>
-          <TitleCardProtocolo color={"rgb(175, 177, 178)"}>
-            {message.USUARIO}
-          </TitleCardProtocolo>
-          <DeleteIcon
-            onClickDelete={() =>
-              openModalConfirmDeleteMessage(message.ID, true)
+    <div className="w-full h-auto flex justify-evenly flex-wrap gap-y-4 md:hidden MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
+      {dataListMessage.Mensajes.map((message) => (
+        <div
+          className={clsx(
+            "w-full rounded-md border min-w-52 max-w-64 py-5 px-7 flex flex-wrap justify-between gap-2 bg-white",
+            {
+              "border-[#5BA0C3] shadow-[#4479B4]/75": message.ESTATUS,
+              "shadow-md": !message.ESTATUS,
             }
+          )}
+          key={message.ID}
+        >
+          <h3 className="text-sm mt-1 w-1/2 text-black">
+            {message.ESTATUS ? "Activo" : "Inactivo"}
+          </h3>
+          <SwitchActiveMessage
+            messageId={message.ID}
+            statusMessage={message.ESTATUS}
           />
-        </CardMessage>
+          <div className="w-full font-semibold text-[#5BA0C3]">
+            {message.MENSAJE}
+          </div>
+          <span className="w-full text-gray-400">{message.FECHAINSERTADO}</span>
+          <h3
+            className="font-semibold text-gray-400 text-lg w-full"
+            color={"rgb(175, 177, 178)"}
+          >
+            {message.USUARIO}
+          </h3>
+          <ButtonDeleteMessage messaggeID={message.ID} />
+        </div>
       ))}
-    </ContainerCardsMessages>
+    </div>
   );
 };

@@ -1,10 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
 import { DropDownMenu } from "@/src/DropDownMenu";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ImportExportIcon from "@mui/icons-material/ImportExport";
-import { itemSelected } from "../interfaces";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export const DropDownOrder = () => {

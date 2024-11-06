@@ -3,7 +3,7 @@ import { webServicesUrls } from "./urls";
 
 export const getDataNaturalPhonomenon = async (
   token: string,
-  dataPaginator: { PageNumber: number; RowsPerPage: number; Order: number }
+  dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
 ) => {
   try {
     const response = await axios.get(
@@ -257,6 +257,46 @@ export const updateEjecutivoDirecto = async (
   try {
     const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const getSeguimientoSolicitudes = async (token: string) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.flow.seguimientoSolicitudes,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const updateSeguimientoSolicitudes = async (
+  token: string,
+  data: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.flow.updateSeguimientoSolicitudes,
       data,
       {
         headers: {

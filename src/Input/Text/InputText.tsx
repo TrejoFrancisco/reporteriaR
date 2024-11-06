@@ -8,7 +8,7 @@ import { InputTextProps } from "../interfaces";
 
 export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
   (
-    { errorMessage, label, icon, width, maxWidth, height, id, ...rest },
+    { errorMessage, label, icon, width, maxWidth, height, id, padding, ...rest },
     ref
   ) => {
     return (
@@ -32,7 +32,7 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
           }
           sx={{
             height: "auto",
-            padding: 0,
+            padding: padding ?? 0,
             backgroundColor: "white",
             borderRadius: "8px",
           }}

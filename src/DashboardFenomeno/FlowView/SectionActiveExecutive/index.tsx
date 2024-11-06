@@ -15,7 +15,7 @@ export const SectionActiveExecutive = async () => {
   if (!dataEjecutivo) {
     return (
       <>
-        <h2 className="text-2xl font-semibold">Q01 activo</h2>
+        <h2 className="text-2xl font-semibold">Ejecutivo directo</h2>
         <span className="w-full h-32 flex justify-center items-center bg-slate-200 rounded-lg">
           Hubo un error. Inténtelo de nuevo.
         </span>
@@ -32,7 +32,6 @@ export const SectionActiveExecutive = async () => {
               "w-full h-auto flex justify-between items-center p-4",
               {
                 " border-b-2": index !== dataEjecutivo.data.length - 1,
-                // "opacity-30": !flujo.activo,
               }
             )}
             key={ejecutivo.ID}

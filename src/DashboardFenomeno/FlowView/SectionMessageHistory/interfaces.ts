@@ -3,10 +3,9 @@ export interface itemSelected {
   label: string;
 }
 
-export interface PropsContainerGrid{
-  dataListMessage: InfoMessage[];
-  openModalConfirmDeleteMessage: (id: number, open: boolean) => void;
-  updateStatusMessage: (id: number, statusMessage: number) => void
+export interface PropsContainerGrid {
+  pageNumber: string;
+  order: string;
 }
 
 interface InfoMessage {
@@ -22,4 +21,10 @@ export interface MensajesData {
   rt: number;
   pt: number;
   pa: number;
+}
+
+export interface InfoResponseUpdateMessagge {
+  typeIcon:     "loading" | "error" | "success" | null,
+  message:      null | string,
+  timeMessage:  number;
 }

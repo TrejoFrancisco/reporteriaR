@@ -28,23 +28,13 @@ export interface PropsTitleSeccion {
 export interface PropsModal {
   openModal: boolean;
   setOpenaModal: React.Dispatch<React.SetStateAction<boolean>>;
-  updateListMessage: () => Promise<void>;
 }
 
 export interface PropsModalConfirm {
-  openModalConfirm: {
-    status: boolean;
-    messageId: number;
-}
-  setOpenModalConfirm: React.Dispatch<
-    React.SetStateAction<{
-      status: boolean;
-      messageId: number;
-    }>
-  >;
+  openModalConfirm: boolean;
+  setOpenModalConfirm: React.Dispatch<React.SetStateAction<boolean>>;
   text: string;
-  updateListMessage: () => Promise<void>;
-
+  messageID: number;
 }
 
 export interface itemSelected {
