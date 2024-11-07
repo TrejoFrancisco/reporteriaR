@@ -9,6 +9,7 @@ export const ButtonSecondary = ({
   disabled,
   maxWidth,
   type,
+  marginRight
 }: ButtonBaseProps) => {
   return (
     <Button
@@ -21,6 +22,7 @@ export const ButtonSecondary = ({
         color: "#5BA0C3",
         borderColor: "#5BA0C3",
         maxWidth: maxWidth,
+        marginRight: marginRight,
         gap: "8px"
       }}
     >

@@ -8,5 +8,6 @@ export interface ButtonBaseProps extends ButtonProps {
   alignSelf?: string;
   margin?: string;
   height?: string;
+  marginRight?: string;
 }
 

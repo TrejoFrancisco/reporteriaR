@@ -97,8 +97,8 @@ export const SectionLadas = () => {
           // onChange={handleChange}
         />
       </SectionMessages>
-      {/* <ModalAddLada openModal={openModal} setOpenaModal={setOpenaModal} />
-      <ModalConfirmDelete
+      <ModalAddLada openModal={openModal} setOpenaModal={setOpenaModal} />
+      {/* <ModalConfirmDelete
         openModal={openModalConfirm}
         setOpenaModal={setOpenModalConfirm}
         onClickConfirm={deleteLada}

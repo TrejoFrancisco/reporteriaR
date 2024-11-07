@@ -15,10 +15,11 @@ export const authenticationUser = async (encryptedData: {
         },
       }
     );
-    const user = response.data.data;
+    const user = response.data;
     return user;
   } catch (error) {
+    
     const errorAxios = error as AxiosError;
-    return errorAxios.response?.data;
+    return errorAxios.response;
   }
 };

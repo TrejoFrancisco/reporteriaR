@@ -27,6 +27,11 @@ export const webServicesUrls = {
       seguimientoSolicitudes: `${env.BASE_URL}PortalContingencias/getSeguimientoSolicitudes`,
       updateSeguimientoSolicitudes: `${env.BASE_URL}PortalContingencias/updateSeguimientoSolicitudes`,
     },
+    automation: {
+      all: `${env.BASE_URL}PortalContingencias/getAutomatizaciones`,
+      toActive: `${env.BASE_URL}PortalContingencias/activaAutomatizaciones`,
+      update: `${env.BASE_URL}PortalContingencias/editaAutomatizaciones`,
+    },
     messages: {
       all: `${env.BASE_URL}PortalContingencias/MensajesTotales`,
       create: `${env.BASE_URL}PortalContingencias/registraMensaje`,

@@ -310,3 +310,73 @@ export const updateSeguimientoSolicitudes = async (
     return null;
   }
 };
+
+export const getAutomatizaciones = async (token: string) => {
+  try {
+    const response = await axios.get(
+      webServicesUrls.naturalPhonomenon.automation.all,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const activeAutomatizacion = async (
+  token: string,
+  data: {
+    PIIDAUTOMATIZACION: number;
+    PIESTATUS: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.automation.toActive,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const editValuesAutomatizacion = async (
+  token: string,
+  data: {
+    PIIDAUTOMATIZACION: number;
+    PIMINIMO?: number;
+    PIMAXIMO?: number;
+    PIMINCONTINUIDAD?: number;
+    PIMAXCONTINUIDAD?: number;
+    PIMINCONTINGENCIA?: number;
+    PIMAXCONTINGENCIA?: number;
+  }
+) => {
+  try {
+    const response = await axios.post(
+      webServicesUrls.naturalPhonomenon.automation.toActive,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
