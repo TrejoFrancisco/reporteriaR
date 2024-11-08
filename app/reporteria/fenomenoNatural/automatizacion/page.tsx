@@ -1,5 +1,11 @@
 import { AutomationView } from "@/src/DashboardFenomeno/AutomationView/AutomationView";
+import { SkeletonAutomation } from "@/src/DashboardFenomeno/AutomationView/SectionProtocolos/SkeletonAutomation";
+import { Suspense } from "react";
 
 export default function Automatization() {
-  return <AutomationView />;
+  return (
+    <Suspense fallback={<SkeletonAutomation />}>
+      <AutomationView />;
+    </Suspense>
+  );
 }
