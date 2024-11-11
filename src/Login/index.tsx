@@ -2,8 +2,16 @@ import Image from "next/image";
 import LogoReto from "/public/logoRetoOficial.png";
 import { SectionForm } from "./SectionForm";
 import Link from "next/link";
+import { authOptions } from "@/src/lib/authOptions";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 
-export default function LoginAdmin() {
+export default async function LoginAdmin() {
+  const data = await getServerSession(authOptions);
+
+  if(data?.user.access_token){
+    redirect("/reporteria")
+  }
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-CompanyReto bg-cover bg-center bg-no-repeat">

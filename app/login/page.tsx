@@ -1,5 +1,6 @@
 import LoginAdmin from "@/src/Login";
 
-export default async function Login() {
+export default function Login() {
+  
   return <LoginAdmin />;
 }

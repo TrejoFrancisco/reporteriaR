@@ -13,12 +13,19 @@ export const AutomationView = async () => {
     data?.user.access_token as string
   );
 
-  return (
-      <div className="w-full h-full flex flex-wrap justify-between">
-        <SectionAutomation {...listAutomatizaciones.data.AutomIVR} />
-        <SectionAutomation {...listAutomatizaciones.data.AutomFenNat} />
-        <SectionAutomation {...listAutomatizaciones.data.AutomFlujosAlt} />
-        <SectionProtocolo {...listAutomatizaciones.data.AutomProtocolos} />
+  if (!listAutomatizaciones) {
+    return (
+      <div className="w-full h-96 flex justify-center bg-slate-200 items-center">
+        Hubo un error. Inténtelo de nuevo.
       </div>
+    );
+  }
+  return (
+    <div className="w-full h-full flex flex-wrap justify-between">
+      <SectionAutomation {...listAutomatizaciones.data.AutomIVR} />
+      <SectionAutomation {...listAutomatizaciones.data.AutomFenNat} />
+      <SectionAutomation {...listAutomatizaciones.data.AutomFlujosAlt} />
+      <SectionProtocolo {...listAutomatizaciones.data.AutomProtocolos} />
+    </div>
   );
 };

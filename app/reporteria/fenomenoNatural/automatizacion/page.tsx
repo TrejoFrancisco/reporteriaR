@@ -5,7 +5,7 @@ import { Suspense } from "react";
 export default function Automatization() {
   return (
     <Suspense fallback={<SkeletonAutomation />}>
-      <AutomationView />;
+      <AutomationView />
     </Suspense>
   );
 }
