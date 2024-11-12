@@ -32,6 +32,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
 
   const getDataSideBarMenu = async () => {
     setLoading(true);
+
     const response = await getAllMenu(session?.user.access_token as string);
     if (response) {
       setDataMenu(response);

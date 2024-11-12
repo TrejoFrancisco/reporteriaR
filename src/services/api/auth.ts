@@ -1,12 +1,13 @@
 import axios, { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
 
 export const authenticationUser = async (encryptedData: {
   usuario: string;
   password: string;
 }) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.auth.login,
       encryptedData,
       {

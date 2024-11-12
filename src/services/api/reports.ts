@@ -1,12 +1,13 @@
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
 
 export const getDataReport = async (
   token: string,
   dataFilter: { PageNumber: string; RowsPerPage: number; Search: string }
 ) => {
   try {
-    const response = await axios.get(webServicesUrls.report.all, {
+    const response = await axiosInstance.get(webServicesUrls.report.all, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,
@@ -23,8 +24,8 @@ export const getFilterReportData = async (
   token: string,
   dataFilter: {
     idReporte?: string;
-    param1?: string
-    param2?: string
+    param1?: string;
+    param2?: string;
     param3: "";
     param4: "";
     param5: "";
@@ -38,37 +39,42 @@ export const getFilterReportData = async (
   }
 ) => {
   try {
-    const response = await axios.post(webServicesUrls.report.filter, dataFilter, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    
+    const response = await axiosInstance.post(
+      webServicesUrls.report.filter,
+      dataFilter,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
     return response.data;
   } catch (error) {
     const errorData = error as AxiosError;
     console.log(errorData);
-    
+
     return null;
   }
 };
-
 
 export const getDataListFilters = async (
   token: string,
   dataReport: { reporte: string }
 ) => {
   try {
-    const response = await axios.get(webServicesUrls.report.listFilters, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Bearer ${token}`,
-      },
-      params: dataReport,
-    });
+    const response = await axiosInstance.get(
+      webServicesUrls.report.listFilters,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+        params: dataReport,
+      }
+    );
     return response.data.data;
-
   } catch (error) {
     return null;
   }

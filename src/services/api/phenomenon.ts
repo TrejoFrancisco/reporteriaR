@@ -1,12 +1,13 @@
-import axios from "axios";
+
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
 
 export const getDataNaturalPhonomenon = async (
   token: string,
   dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
 ) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.messages.all,
       {
         headers: {
@@ -27,7 +28,7 @@ export const createMessagePhonomenon = async (
   message: { mensaje: string }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.messages.create,
       message,
       {
@@ -50,7 +51,7 @@ export const deleteMessagePhonomenon = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.messages.delete,
       id,
       {
@@ -74,7 +75,7 @@ export const updateMessagePhonomenon = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.messages.update,
       data,
       {
@@ -95,7 +96,7 @@ export const getListLogs = async (
   dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
 ) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.logs.all,
       {
         headers: {
@@ -113,7 +114,7 @@ export const getListLogs = async (
 
 export const getListProtocolos = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.flow.protocolos,
       {
         headers: {
@@ -135,7 +136,7 @@ export const updateStatusProtocolo = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.flow.updateProtocolos,
       data,
       {
@@ -153,7 +154,7 @@ export const updateStatusProtocolo = async (
 
 export const getFlujosAlternos = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.flow.flujosAlternos,
       {
         headers: {
@@ -175,7 +176,7 @@ export const updateFlujosAlternos = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.flow.updateFlujosAlternos,
       data,
       {
@@ -193,7 +194,7 @@ export const updateFlujosAlternos = async (
 
 export const getQ01 = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.flow.q01Activo,
       {
         headers: {
@@ -215,7 +216,7 @@ export const updateQ01 = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.flow.updateQ01Activo,
       data,
       {
@@ -233,7 +234,7 @@ export const updateQ01 = async (
 
 export const getEjecutivoDirecto = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
       {
         headers: {
@@ -255,7 +256,7 @@ export const updateEjecutivoDirecto = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
       data,
       {
@@ -273,7 +274,7 @@ export const updateEjecutivoDirecto = async (
 
 export const getSeguimientoSolicitudes = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.flow.seguimientoSolicitudes,
       {
         headers: {
@@ -295,7 +296,7 @@ export const updateSeguimientoSolicitudes = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.flow.updateSeguimientoSolicitudes,
       data,
       {
@@ -313,7 +314,7 @@ export const updateSeguimientoSolicitudes = async (
 
 export const getAutomatizaciones = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.naturalPhonomenon.automation.all,
       {
         headers: {
@@ -336,7 +337,7 @@ export const activeAutomatizacion = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.automation.toActive,
       data,
       {
@@ -365,7 +366,7 @@ export const editValuesAutomatizacion = async (
   }
 ) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.automation.toActive,
       data,
       {

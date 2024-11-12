@@ -1,9 +1,10 @@
-import axios from "axios";
+
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
 
 export const getDataGrupo = async (token: string) => {
   try {
-    const response = await axios.get(webServicesUrls.group.all, {
+    const response = await axiosInstance.get(webServicesUrls.group.all, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,

@@ -1,9 +1,11 @@
-import axios from "axios";
+
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
+
 
 export const getDataDashboard = async (token: string) => {
   try {
-    const response = await axios.get(webServicesUrls.dashboard.infoAll, {
+    const response = await axiosInstance.get(webServicesUrls.dashboard.infoAll, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,
@@ -21,7 +23,7 @@ export const getDashboardList = async (
   dataFilter: { PageNumber: string; RowsPerPage: number; Search: string }
 ) => {
   try {
-    const response = await axios.get(webServicesUrls.dashboard.all, {
+    const response = await axiosInstance.get(webServicesUrls.dashboard.all, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,

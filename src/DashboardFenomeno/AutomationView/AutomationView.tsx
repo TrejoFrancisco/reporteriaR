@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/authOptions";
 import { ApiResponse } from "./interfaces";
 import { SectionProtocolo } from "./SectionProtocolos";
-import { SkeletonAutomation } from "./SectionProtocolos/SkeletonAutomation";
+
 
 export const AutomationView = async () => {
   const data = await getServerSession(authOptions);

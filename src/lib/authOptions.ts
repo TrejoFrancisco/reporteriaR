@@ -28,8 +28,7 @@ export const authOptions: AuthOptions = {
         };
 
         const response = await authenticationUser(encryptedData);
-        console.log("Respuesta de la API ------>", response);
-        
+               
         if (response.status && response.status === 502) {
           throw new Error("Hubo un error. Inténtelo mas tarde");
         }

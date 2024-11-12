@@ -1,9 +1,9 @@
-import axios from "axios";
 import { webServicesUrls } from "./urls";
+import axiosInstance from "@/axiosInstance";
 
 export const getDataRol = async (token: string) => {
   try {
-    const response = await axios.get(
+    const response = await axiosInstance.get(
       webServicesUrls.role.all,
       {
         headers: {

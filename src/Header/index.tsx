@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ButtonPrimary, Container } from "@/src//styles";
+import { ButtonPrimary } from "@/src//styles";
 import MenuIcon from "@mui/icons-material/Menu";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
