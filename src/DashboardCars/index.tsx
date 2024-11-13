@@ -3,7 +3,7 @@
 import Image from "next/image";
 import clsx from "clsx";
 import { useSession } from "next-auth/react";
-import { Box, Container, Indicator, Text, TextPulse } from "@/src/styles";
+import { Box, Indicator, Text, TextPulse } from "@/src/styles";
 import Modal from "@mui/material/Modal";
 import { ProgressCircle } from "@/src/ProgressCircle";
 import { ListProgress } from "@/src/ListProgress";

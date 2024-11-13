@@ -30,6 +30,9 @@ export const TableDashboards = async ({
     data?.user.access_token as string,
     paramsToGetData
   );
+
+  console.log(dahsboardList);
+  
   const dataHeader = [
     {
       id: 1,
@@ -134,7 +137,7 @@ export const TableDashboards = async ({
                 <TableCell>{dashboard.FCDESCRIPCION}</TableCell>
                 <TableCell>
                   <DashboardDetailLink
-                    dashboardName={dashboard.FCNOMBREDASHBOARD}
+                    dashboardName={dashboard.PATH}
                   />
                 </TableCell>
               </TableRow>
