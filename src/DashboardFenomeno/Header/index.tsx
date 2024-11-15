@@ -1,4 +1,3 @@
-import React from "react";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
 
 export const HeaderFenomeno = () => {

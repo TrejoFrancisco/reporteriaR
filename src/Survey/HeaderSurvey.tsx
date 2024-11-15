@@ -1,0 +1,24 @@
+import ReceiptIcon from '@mui/icons-material/Receipt';
+
+export const HeaderSurvey = () => {
+  return (
+    <div className="flex items-center flex-col gap-4 w-full content-center md:flex-row">
+      <ReceiptIcon
+        sx={{
+          backgroundColor: "rgb(91, 160, 195, 0.2)",
+          padding: 1,
+          width: 70,
+          height: 70,
+          borderRadius: "6px",
+          color: "rgb(91, 160, 195)",
+        }}
+      />
+      <div className="flex flex-col gap-2 items-center md:items-start">
+        <span className="block text-2xl font-semibold text-start">Survey</span>
+        <span className="block text-start text-gray-500">
+          Se muestran las encuestas
+        </span>
+      </div>
+    </div>
+  );
+};

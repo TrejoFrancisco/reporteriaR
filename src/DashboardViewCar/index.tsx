@@ -52,26 +52,9 @@ export default function DashboardViewCars() {
             maxWidth: "232px",
           }}
         />
-        <Text
-          fontWeight="600"
-          width="100%"
-          backgroundcolor="#fff"
-          fontSize="2rem"
-          color="#009A44"
-          wspace="normal"
-          aligntems="center"
-          display="flex"
-          justify="center"
-          textAlign="center"
-          height="52px"
-          padding="0 1rem"
-          borderradius="6px"
-          maxwidth="500px"
-          borderbottom="5px solid #009A44"
-          boxshadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-        >
+        <h2 className="font-semibold w-full bg-white text-3xl text-green-600 flex items-center justify-center h-14 px-4 rounded-md max-w-lg border-b-4 border-b-green-600 shadow-md shadow-green-200">
           Operación CARS
-        </Text>
+        </h2>
         <Text
           fontSize="1.25rem"
           color="#5B5B5E"
@@ -116,8 +99,5 @@ export default function DashboardViewCars() {
         </div>
       </div>
     </div>
-    // <div className="absolute left-0 top-0 h-screen w-screen z-10 grid grid-cols-1 content-start overflow-auto gap-3  bg-slate-50  ">
-
-    // </div>
   );
 }

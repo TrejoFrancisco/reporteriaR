@@ -9,6 +9,7 @@ export const DropDownMenu = ({
   itemSelected,
   items,
   selectItem,
+  ...rest
 }: PropsDropDownMenu) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -22,6 +23,7 @@ export const DropDownMenu = ({
   return (
     <>
       <ButtonSecondary
+        {...rest}
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
         aria-haspopup="true"

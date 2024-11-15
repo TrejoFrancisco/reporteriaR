@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
@@ -29,7 +29,6 @@ const breakpoints = [320, 480, 768, 976, 1440];
 
 const mq = breakpoints.map((bp) => `@media (min-width: ${bp}px)`);
 
-
 export const Container = styled.div<ContainerProps>`
   width: ${(props) => props.width};
   height: ${(props) => props.height};
@@ -39,7 +38,7 @@ export const Container = styled.div<ContainerProps>`
   flex-direction: ${(props) => props.flexDirection};
   padding: ${(props) => props.padding};
   flex-wrap: ${(props) => props.flexWrap};
-  background-color: ${(props) => props. backgroundcolor};
+  background-color: ${(props) => props.backgroundcolor};
   grid-template-columns: ${(props) => props.columns};
   grid-template-rows: ${(props) => props.gridRows};
   grid-area: ${(props) => props.gridArea};
@@ -158,7 +157,7 @@ export const LinkGeneral = styled(Link)<BoxProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props. backgroundcolor};
+  background-color: ${(props) => props.backgroundcolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -207,7 +206,7 @@ export const Form = styled.form<FromProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props. backgroundcolor};
+  background-color: ${(props) => props.backgroundcolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -302,10 +301,11 @@ export const Text = styled.span<TextProps>`
   flex-direction: ${(props) => props.flexDirection};
   top: ${(props) => props.top};
   left: ${(props) => props.left};
-  right: ${(props) => props.right};;
+  right: ${(props) => props.right};
   margin-top: ${(props) => props.margintop};
   border: ${(props) => props.border};
-  animation: ${(props) => props.animationName} ${(props) => props.animationControl};
+  /* animation: ${(props) => props.animationName}
+    ${(props) => props.animationControl}; */
   max-width: ${(props) => props.maxwidth};
 
   ${mq[0]} {
@@ -332,11 +332,11 @@ export const FormControlGeneral = styled(FormControl)({
   "& .MuiOutlinedInput-root": {
     "& fieldset": {
       borderColor: "#4479B4",
-      padding: 0
+      padding: 0,
     },
 
-    "& input":{
-      padding: 12
+    "& input": {
+      padding: 12,
     },
     "&:hover fieldset": {
       borderColor: "#4479B4",
@@ -626,7 +626,7 @@ export const AlertDialog = styled.div<BoxProps>`
   justify-content: ${(props) => props.justify};
   align-items: ${(props) => props.alignitems};
   flex-direction: ${(props) => props.flexDirection};
-  background-color: ${(props) => props. backgroundcolor};
+  background-color: ${(props) => props.backgroundcolor};
   border-radius: ${(props) => props.radius};
   position: ${(props) => props.position};
   border: ${(props) => props.border};
@@ -660,8 +660,12 @@ AlertDialog.defaultProps = {
 
 export const DatePickerGeneral = styled(DatePicker)({
   "& .MuiOutlinedInput-root": {
+    "& .MuiInputBase-input": {
+      padding: 12,
+    },
     "& fieldset": {
       borderColor: "#E0E3E7",
+      borderRadius: 8
     },
     "&:hover fieldset": {
       borderColor: "#5290c4",
