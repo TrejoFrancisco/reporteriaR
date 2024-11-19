@@ -1,22 +1,23 @@
-import {
-  StyledTableCell,
-  StyledTableContainer,
-  StyledTableRow,
-} from "@/src/Tables/styles";
-import React from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import Grow from "@mui/material/Grow";
-import { SwitchGeneral } from "@/src/styles";
-import Tooltip from "@mui/material/Tooltip";
-import { PropsContainerGrid } from "./interfaces";
-import { DeleteIcon } from "../../DeleteIcon";
+import { ApiResponse, PropsContainerGrid } from "./interfaces";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/src/lib/authOptions";
+import { getLadas } from "@/src/services/api/phenomenon";
+import { TableCell, TableRow } from "@mui/material";
+import { ButtonDeleteLada } from "./ButtonDeleteLada";
+import { PaginationLada } from "./PaginationLada";
 
-export const LadasTable = ({
-  DataListLadas,
-  setOpenModalConfirm,
-}: PropsContainerGrid) => {
+export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: "10",
+    Order: order,
+  };
+
   const dataHeader = [
     {
       id: 1,
@@ -40,99 +41,85 @@ export const LadasTable = ({
       title: "Acciones",
     },
   ];
+
+  const dataLadas: ApiResponse = await getLadas(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+
+  if (!dataLadas) {
+    return (
+      <>
+        <span className="w-full h-96 flex justify-center items-center bg-slate-200 rounded-lg">
+          Hubo un error. Inténtelo de nuevo.
+        </span>
+      </>
+    );
+  }
   return (
-    <StyledTableContainer>
+    <div className="w-full self-start px-6 pt-6 rounded-xl md:grid h-auto bg-white shadow-md grid-rows-[auto_1fr] overflow-auto hidden">
       <Table
         aria-label="customized table"
-        style={{ borderCollapse: "separate", borderSpacing: "0 20px" }}
+        className="border-separate"
+        style={{ borderSpacing: "0 20px" }}
       >
         <TableHead>
-          <StyledTableRow>
+          <TableRow className="text-center">
             {dataHeader.map((cell) => (
-              <StyledTableCell
+              <TableCell
                 key={cell.id}
-                fontSize="1rem"
-                fontWeight="400"
-                color="rgb(114, 117, 120)"
-                style={{ padding: "0 16px" }}
-                textalign="center"
+                className="px-4 py-2 font-normal text-gray-500"
+                style={{ fontSize: "1rem" }}
               >
                 {cell.title}
-              </StyledTableCell>
+              </TableCell>
             ))}
-          </StyledTableRow>
+          </TableRow>
         </TableHead>
 
-        <TableBody>
-          {DataListLadas.map((lada, index) => (
+        <TableBody
+          sx={{
+            "tr:nth-of-type(even)": {
+              backgroundColor: "rgb(235, 235, 235)",
+            },
+          }}
+        >
+          {dataLadas.data.Logs.map((lada, index) => (
             <Grow
               key={lada.id}
               in={true}
               style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 400 }}
+              {...{ timeout: index * 100 }}
             >
-              <StyledTableRow
-                borderleft="3px solid #5290C4"
-                borderright="1px solid rgb(231, 232, 232)"
-                borderradius="6px"
-                cursor="pointer"
-                hoverbackground="rgba(0, 0, 0, 0.04)"
-              >
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {lada.id}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {lada.fecha}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {lada.lada}
-                </StyledTableCell>
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  {lada.car}
-                </StyledTableCell>
+              <TableRow
+                sx={{
+                  "&.MuiTableRow-root td": {
+                    border: "none",
+                  },
+                  "&.MuiTableRow-root td:first-child": {
+                    borderTopLeftRadius: 6,
+                    borderBottomLeftRadius: 6,
+                  },
 
-                <StyledTableCell
-                  fontWeight="500"
-                  color="rgb(114, 117, 120)"
-                  borderbottom="1px solid rgb(231, 232, 232)"
-                  bordertop="1px solid rgb(231, 232, 232)"
-                  textalign="center"
-                >
-                  <Tooltip title="Eliminar usuario" placement="top" arrow>
-                    <DeleteIcon
-                      onClickDelete={() => setOpenModalConfirm(true)}
-                    />
-                  </Tooltip>
-                </StyledTableCell>
-              </StyledTableRow>
+                  "&.MuiTableRow-root td:last-child ": {
+                    borderTopRightRadius: 6,
+                    borderBottomRightRadius: 6,
+                  },
+                }}
+              >
+                <TableCell>{lada.id}</TableCell>
+                <TableCell>{lada.fecha_modificacion}</TableCell>
+                <TableCell>{lada.lada}</TableCell>
+                <TableCell>{lada.CAR}</TableCell>
+                <TableCell>
+                  <ButtonDeleteLada ladaId={lada.id} />
+                </TableCell>
+              </TableRow>
             </Grow>
           ))}
         </TableBody>
       </Table>
-    </StyledTableContainer>
+      <PaginationLada totalPages={dataLadas.data.Paginacion.pt} />
+    </div>
   );
 };

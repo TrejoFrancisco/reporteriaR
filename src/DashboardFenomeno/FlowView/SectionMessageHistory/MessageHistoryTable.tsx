@@ -56,7 +56,7 @@ export default async function MessageHistoryTable({
   ];
 
   return (
-    <div className="w-full self-start px-6 pt-6 rounded-xl md:grid h-auto bg-white shadow-md grid-rows-[auto_1fr] overflow-auto hidden">
+    <div className="w-full self-start px-6 pt-6 rounded-xl md:grid h-auto bg-white shadow-md grid-rows-[auto_1fr] hidden">
       <Table
         aria-label="customized table"
         className="border-separate"

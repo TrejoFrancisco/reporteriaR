@@ -1,4 +1,3 @@
-
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/axiosInstance";
 
@@ -369,6 +368,91 @@ export const editValuesAutomatizacion = async (
     const response = await axiosInstance.post(
       webServicesUrls.naturalPhonomenon.automation.toActive,
       data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const getLadas = async (
+  token: string,
+  dataPaginator: { PageNumber: string; RowsPerPage: string; Order: string }
+) => {
+  try {
+    const response = await axiosInstance.get(
+      webServicesUrls.naturalPhonomenon.ladas.all,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+        params: dataPaginator,
+      }
+    );
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const deleteLada = async (
+  token: string,
+  id: {
+    id: number;
+  }
+) => {
+  try {
+    const response = await axiosInstance.post(
+      webServicesUrls.naturalPhonomenon.ladas.delete,
+      id,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+export const createLada = async (
+  token: string,
+  data: { lada: string; car: number }
+) => {
+  try {
+    const response = await axiosInstance.post(
+      webServicesUrls.naturalPhonomenon.messages.create,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    return null;
+  }
+};
+
+
+export const getCars = async (
+  token: string,
+) => {
+  try {
+    const response = await axiosInstance.get(
+      webServicesUrls.naturalPhonomenon.ladas.cars,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",

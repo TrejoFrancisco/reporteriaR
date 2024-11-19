@@ -38,6 +38,11 @@ export const webServicesUrls = {
       delete: `${env.BASE_URL}PortalContingencias/eliminaMensaje`,
       update: `${env.BASE_URL}PortalContingencias/activaMensaje`,
     },
+    ladas:{
+      all: `${env.BASE_URL}PortalContingencias/getLadas`,
+      delete: `${env.BASE_URL}PortalContingencias/eliminaLada`,
+      cars:  `${env.BASE_URL}PortalContingencias/getCar`
+    },
     logs: {
       all: `${env.BASE_URL}PortalContingencias/getLogs`,
     },

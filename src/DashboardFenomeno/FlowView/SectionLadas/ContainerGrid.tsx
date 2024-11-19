@@ -10,11 +10,11 @@ import { PropsContainerGrid } from "./interfaces";
 import { SwitchGeneral } from "@/src/styles";
 import { DeleteIcon } from "../../DeleteIcon";
 
-export const ContainerGrid = ({ DataListLadas }: PropsContainerGrid) => {
+export const ContainerGrid = ({ order, pageNumber }: PropsContainerGrid) => {
   const deleteLada = () => {};
   return (
     <ContainerCardsMessages className='className="MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3"'>
-      {DataListLadas.map((lada) => (
+      {/* {DataListLadas.map((lada) => (
         <CardMessage
           key={lada.id}
           boxshadow={
@@ -26,7 +26,7 @@ export const ContainerGrid = ({ DataListLadas }: PropsContainerGrid) => {
           <ContainerMessage>{lada.lada}</ContainerMessage>
           <DateMessageText>{lada.fecha}</DateMessageText>
         </CardMessage>
-      ))}
+      ))} */}
     </ContainerCardsMessages>
   );
 };

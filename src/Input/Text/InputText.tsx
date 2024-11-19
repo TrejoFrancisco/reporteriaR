@@ -25,7 +25,6 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
           ref={ref}
           {...rest}
           id={id}
-          type="text"
           label={label}
           endAdornment={
             icon && <InputAdornment position="end">{icon}</InputAdornment>

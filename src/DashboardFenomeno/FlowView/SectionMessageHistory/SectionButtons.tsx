@@ -24,6 +24,7 @@ export const SectionButtons = () => {
     replace(`${pathname}?${params.toString()}`);
     return;
   };
+  
   return (
     <>
       <DropDownMenu
