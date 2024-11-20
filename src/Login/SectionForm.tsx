@@ -89,7 +89,7 @@ export const SectionForm = () => {
         <InputText
           id="email"
           placeholder="nombre@ejemplo.com"
-          type="email"
+        
           {...register("user")}
           errorMessage={errors.user?.message}
         />

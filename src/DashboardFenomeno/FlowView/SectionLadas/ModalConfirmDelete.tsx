@@ -33,7 +33,7 @@ export const ModalConfirmDelete = ({
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
       typeIcon: "loading",
-      message: "Eliminando Lada...",
+      message: "Eliminando lada...",
     });
     const responseNextAuth = await deleteLada(
       session?.user.access_token as string,
@@ -44,7 +44,7 @@ export const ModalConfirmDelete = ({
       const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
-        message: "No se pudo eliminar lada Lada",
+        message: "No se pudo eliminar la Lada",
         typeIcon: "error",
         timeMessage: end - start,
       });

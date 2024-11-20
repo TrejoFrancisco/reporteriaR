@@ -23,7 +23,6 @@ export const SearchReport = () => {
     <div className="w-full h-full flex flex-col md:col-span-3 gap-2 justify-end">
       <label className="w-full text-sm">Buscar reportes</label>
       <SearchGeneral
-        className=""
         onChange={(e) => {
           handleSearch(e.target.value);
         }}

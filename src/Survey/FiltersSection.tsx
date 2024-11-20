@@ -3,7 +3,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DropDownMenu } from "@/src/DropDownMenu";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import ImportExportIcon from "@mui/icons-material/ImportExport";
 import { DateTime } from "luxon";
 import DateProvider from "@/src/providers/LocalizationProvider ";
 import { DatePickerGeneral } from "@/src/styles";
@@ -65,7 +64,7 @@ export const FiltersSection = () => {
   };
 
   return (
-    <div className="w-full grid grid-cols-1 justify-center md:grid-cols-2 gap-4 py-4 lg:grid-cols-3 xl:grid-cols-12">
+    <div className="w-full grid grid-cols-1 justify-center md:grid-cols-2 gap-4 py-5 lg:grid-cols-3 xl:grid-cols-12">
       {startDate || endDate ? (
         <button className="text-[#5BA0C3] hover:underline lg:col-span-3 xl:col-span-2">
           Limpiar todo
