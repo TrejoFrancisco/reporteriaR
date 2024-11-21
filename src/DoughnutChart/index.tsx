@@ -1,15 +1,24 @@
-"use client"
+"use client";
 
 import ReactECharts from "echarts-for-react";
 
 const DoughnutChart = () => {
   const option = {
+    title: {
+      text: "Encuestas por skill",
+      left: "center",
+    },
     tooltip: {
       trigger: "item",
     },
     legend: {
-      top: "5%",
+      top: "10%",
       left: "center",
+    },
+
+    grid: {
+      top: "40%",
+      containLabel: true,
     },
     // toolbox: {
     //   show: true,
@@ -22,8 +31,9 @@ const DoughnutChart = () => {
     // },
     series: [
       {
-        name: "Access From",
+        name: "Llamadas",
         type: "pie",
+        top: "20%",
         radius: ["40%", "65%"],
         avoidLabelOverlap: false,
         itemStyle: {
@@ -33,6 +43,7 @@ const DoughnutChart = () => {
         },
         label: {
           show: true,
+          formatter: "{c}",
         },
         // emphasis: {
         //   label: {
@@ -53,8 +64,7 @@ const DoughnutChart = () => {
           { value: 800, name: "COC" },
           { value: 245, name: "GEN" },
           { value: 650, name: "TIC" },
-
-        ],
+        ].sort((a, b) => b.value - a.value),
       },
     ],
   };

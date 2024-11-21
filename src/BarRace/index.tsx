@@ -9,10 +9,15 @@ const BarRace = () => {
     xAxis: {
       max: "dataMax",
     },
+    title: {
+      text: "Encuestas",
+      left: "center",
+    },
     grid: [
       {
+        top: "20%",
         width: "90%",
-        height: "85%",
+        height: "80%",
         left: 10,
         containLabel: true,
       },
@@ -63,6 +68,7 @@ const BarRace = () => {
     ],
     legend: {
       show: true,
+      top: "10%",
     },
     animationDuration: 0,
     animationDurationUpdate: 3000,

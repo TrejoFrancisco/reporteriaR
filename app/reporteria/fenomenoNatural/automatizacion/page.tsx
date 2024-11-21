@@ -2,7 +2,7 @@ import { AutomationView } from "@/src/DashboardFenomeno/AutomationView/Automatio
 import { SkeletonAutomation } from "@/src/DashboardFenomeno/AutomationView/SectionProtocolos/SkeletonAutomation";
 import { Suspense } from "react";
 
-export default function Automatization() {
+export default async function Automatization() {
   return (
     <Suspense fallback={<SkeletonAutomation />}>
       <AutomationView />
