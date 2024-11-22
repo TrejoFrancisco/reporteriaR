@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchGeneral } from "@/src/Search";
+import { SearchGeneral } from "@/src/InputSearch";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 

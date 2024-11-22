@@ -1,46 +1,32 @@
 "use client";
 
-import React from "react";
-import { FormControlGeneral } from "../styles";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputAdornment from "@mui/material/InputAdornment";
-import Tooltip from "@mui/material/Tooltip";
-import IconButton from "@mui/material/IconButton";
-import SearchIcon from "@mui/icons-material/Search";
-import { InputSearchtProps } from "./interfaces";
+import { SearchGeneral } from "@/src/InputSearch";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useDebouncedCallback } from "use-debounce";
 
-export const SearchGeneral = React.forwardRef<
-  HTMLInputElement,
-  InputSearchtProps
->(({ label, width, maxWidth, onClickSearch, className, ...rest }, ref) => {
+export const Search = ({ title }: { title?: string }) => {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const { replace } = useRouter();
+
+  const handleSearch = useDebouncedCallback((term) => {
+    const params = new URLSearchParams(searchParams);
+    if (term) {
+      params.set("search", term);
+    } else {
+      params.delete("search");
+    }
+    replace(`${pathname}?${params.toString()}`);
+  }, 500);
   return (
-    <FormControlGeneral
-      variant="outlined"
-      style={{ width: width ?? "100%", maxWidth: maxWidth }}
-      className={className}
-    >
-      <OutlinedInput
-        id="outlined-adornment-text"
-        type="search"
-        ref={ref}
-        {...rest}
-        endAdornment={
-          <InputAdornment position="end">
-            <Tooltip title="Buscar" placement="top" arrow>
-              <IconButton onClick={onClickSearch}>
-                <SearchIcon />
-              </IconButton>
-            </Tooltip>
-          </InputAdornment>
-        }
-        sx={{
-          height: "auto",
-          padding: 0,
-          borderRadius: "8px",
+    <div className="w-full h-full flex flex-col md:col-span-3 gap-2 justify-end">
+      <label className="w-full text-sm">{title ?? "Buscar"}</label>
+      <SearchGeneral
+        onChange={(e) => {
+          handleSearch(e.target.value);
         }}
+        defaultValue={searchParams.get("search")?.toString()}
       />
-    </FormControlGeneral>
+    </div>
   );
-});
-
-SearchGeneral.displayName = "SearchGeneral";
+};

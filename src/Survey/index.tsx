@@ -9,7 +9,6 @@ import { ErrorsEncuestas } from "./ErrorsEncuestas";
 export const DashboardSurvey = () => {
   return (
     <>
-      <FiltersSection />
       <IndicatorsGeneral />
       <div className="w-full grid grid-cols-5 gap-4 ">
         <div className="p-4 bg-white shadow-lg rounded-md col-span-3">
