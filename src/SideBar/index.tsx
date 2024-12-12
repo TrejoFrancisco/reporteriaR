@@ -22,7 +22,7 @@ import {
   SideBarSubItemLink,
 } from "./styles";
 import Image from "next/image";
-// import { decryptString } from "../utils/encripted";
+import { decryptString } from "../utils/encripted";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const pathname = usePathname();
@@ -59,7 +59,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   useEffect(() => {
     if (session?.user.access_token) {
       getDataSideBarMenu();
-     
+      decryptString(session?.user.access_token)
     }
   }, [session?.user.access_token]);
 

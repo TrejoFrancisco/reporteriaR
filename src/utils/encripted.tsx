@@ -12,19 +12,33 @@ export const encriptedString = (dataString: string) => {
   return forge.util.encode64(encrypted);
 };
 
-export const decryptString = (dataString: string) => {
-  const privateENV = process.env.NEXT_PRIVATE_KEY;
-  const privateKey = forge.pki.privateKeyFromPem(privateENV as string);
-  console.log(privateENV);
-  
-  const encryptedBytes = forge.util.decode64(dataString);
-  const decrypted = privateKey.decrypt(encryptedBytes, "RSA-OAEP", {
-    md: forge.md.sha256.create(),
-    // mgf1: forge.mgf1.create(),
-  });
+export const decryptString = (encryptedData: string) => {
+  const privateKeyENV = process.env.NEXT_PUBLIC_PRIVATE_KEY;
+  const privateKey = forge.pki.privateKeyFromPem(privateKeyENV as string);
+  const decrypted = privateKey.decrypt(forge.util.decode64(encryptedData), 'RSA-OAEP', {
+      md: forge.md.sha256.create(),
 
-  console.log("Mensaje desencriptado:", decrypted);
+  });
 };
+
+
+// export async function decrypt(encryptedData: string) {
+//   console.log("Entra decrypt");
+
+//   try {
+//     const privateKeyENV = process.env.NEXT_PRIVATE_KEY;
+//     console.log(privateKeyENV);
+    
+//       const privateKey = forge.pki.privateKeyFromPem(privateKeyENV as string);
+//       const decrypted = privateKey.decrypt(forge.util.decode64(encryptedData), 'RSA-OAEP', {
+//           md: forge.md.sha256.create(),
+
+//       });
+//       return decrypted;
+//   } catch (error) {
+//       return error;
+//   }
+// }
 
 // exports.cifrado = async (cadena) => {
 //   console.log(":::::::::::::::Cifrado::::::::");
