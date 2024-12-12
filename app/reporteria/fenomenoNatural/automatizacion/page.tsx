@@ -1,11 +1,14 @@
-import { AutomationView } from "@/src/DashboardFenomeno/AutomationView/AutomationView";
+// import { AutomationView } from "@/src/DashboardFenomeno/AutomationView/AutomationView";
 import { SkeletonAutomation } from "@/src/DashboardFenomeno/AutomationView/SectionProtocolos/SkeletonAutomation";
+import dynamic from "next/dynamic";
 import { Suspense } from "react";
 
+const DynamicHeader = dynamic(
+  () => import("@/src/DashboardFenomeno/AutomationView/AutomationView"),
+  {
+    loading: () => <h1>Loading</h1>,
+  }
+);
 export default async function Automatization() {
-  return (
-    <Suspense fallback={<SkeletonAutomation />}>
-      <AutomationView />
-    </Suspense>
-  );
+  return <DynamicHeader />;
 }

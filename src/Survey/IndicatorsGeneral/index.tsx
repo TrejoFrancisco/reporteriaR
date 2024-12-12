@@ -1,4 +1,3 @@
-import React from "react";
 import { CardIndicator } from "./CardIndicator";
 
 export const IndicatorsGeneral = () => {

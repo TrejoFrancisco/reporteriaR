@@ -6,7 +6,7 @@ import { ApiResponse } from "./interfaces";
 import { SectionProtocolo } from "./SectionProtocolos";
 
 
-export const AutomationView = async () => {
+ const AutomationView = async () => {
   const data = await getServerSession(authOptions);
 
   const listAutomatizaciones: ApiResponse = await getAutomatizaciones(
@@ -29,3 +29,5 @@ export const AutomationView = async () => {
     </div>
   );
 };
+
+export default AutomationView

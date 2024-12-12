@@ -8,8 +8,15 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import ReportGmailerrorredIcon from "@mui/icons-material/ReportGmailerrorred";
 import SpaceDashboardOutlinedIcon from "@mui/icons-material/SpaceDashboardOutlined";
 import WebIcon from "@mui/icons-material/Web";
+import ReceiptIcon from "@mui/icons-material/Receipt";
 
-export const IconsSideBar = ({ nameIcon, rotate }: { nameIcon: string, rotate?: string }) => {
+export const IconsSideBar = ({
+  nameIcon,
+  rotate,
+}: {
+  nameIcon: string;
+  rotate?: string;
+}) => {
   const choseIcon = () => {
     switch (nameIcon) {
       case "AssessmentIcon":
@@ -52,7 +59,15 @@ export const IconsSideBar = ({ nameIcon, rotate }: { nameIcon: string, rotate?: 
             style={{
               color: "#fff",
               rotate: rotate,
-              transition: "rotate 0.2s ease-in"
+              transition: "rotate 0.2s ease-in",
+            }}
+          />
+        );
+      case "ReceiptIcon":
+        return (
+          <ReceiptIcon
+            style={{
+              color: "#fff",
             }}
           />
         );

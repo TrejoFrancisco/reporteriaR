@@ -32,11 +32,11 @@ export default function DashboardViewCars() {
   };
 
   useEffect(() => {
-    if (session?.user.access_token) {
+    
       getAllInfoDashboard();
       const interval = setInterval(getAllInfoDashboard, 10000);
       return () => clearInterval(interval);
-    }
+    
   }, [session?.user.access_token]);
 
   return (

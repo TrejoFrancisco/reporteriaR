@@ -17,9 +17,10 @@ import { ButtonPrimary } from "../Button/Primary/ButtonPrimary";
 import { useEffect, useState } from "react";
 // import { useEffect } from "react";
 // import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import * as yup from "yup";
+// import * as yup from "yup";
 import { generateSchema } from "./validationsReport";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { AnyObjectSchema, object } from "yup";
 
 export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
   // const {
@@ -38,8 +39,8 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
   //   },
   // });
 
-  const [validationSchema, setValidationSchema] = useState<yup.AnyObjectSchema>(
-    yup.object()
+  const [validationSchema, setValidationSchema] = useState<AnyObjectSchema>(
+    object()
   );
 
   const {
@@ -167,7 +168,9 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
           name={`filtersList.${index}.VALUE`}
           render={({ field }) => (
             <div className="w-full">
-              <label htmlFor="" className="text-sm">{item.FCNOMBREFILTRO}</label>
+              <label htmlFor="" className="text-sm">
+                {item.FCNOMBREFILTRO}
+              </label>
               {item.FCTIPO === "SELECT" && (
                 <InputSelect
                   width="100%"

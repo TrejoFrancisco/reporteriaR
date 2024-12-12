@@ -22,6 +22,7 @@ import {
   SideBarSubItemLink,
 } from "./styles";
 import Image from "next/image";
+// import { decryptString } from "../utils/encripted";
 
 export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   const pathname = usePathname();
@@ -38,7 +39,6 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
       setDataMenu(response);
     }
     setLoading(false);
-    
   };
 
   const selectId = (id: number) => {
@@ -54,8 +54,13 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
     return submenu.some((menu) => pathname.includes(menu.RUTA));
   };
 
+
+
   useEffect(() => {
-    if (session?.user.access_token) getDataSideBarMenu();
+    if (session?.user.access_token) {
+      getDataSideBarMenu();
+     
+    }
   }, [session?.user.access_token]);
 
   return (
@@ -134,7 +139,7 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
                   <SideBarLink
                     href={{
                       pathname: `/reporteria${item.RUTA}`,
-                      query: item.PARAMS
+                      query: item.PARAMS,
                     }}
                     onClick={() => {
                       setOpenSideBar(false);

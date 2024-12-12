@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React from "react";
 import CircularProgress, {
@@ -18,7 +18,7 @@ export const ProgressCircle = ({
   titleFontSize,
   textDistance,
   width,
-  classname
+  classname,
 }: CircularProgressProps) => {
   return (
     <Box
@@ -48,7 +48,12 @@ export const ProgressCircle = ({
         }}
       />
       {text && (
-        <Text position="absolute" fontWeight="600" top={textDistance ?? "50%"} fontSize={fontSize ?? "1.25rem"}>
+        <Text
+          position="absolute"
+          fontWeight="600"
+          top={textDistance ?? "50%"}
+          fontSize={fontSize ?? "1.25rem"}
+        >
           {text}
         </Text>
       )}

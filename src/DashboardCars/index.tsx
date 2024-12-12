@@ -48,7 +48,7 @@ export default function DashboardCars() {
   return (
     <Modal open={true} sx={{ zIndex: "3", overflow: "auto" }}>
       <div className="grid h-full grid-cols-1 place-items-center overflow-auto gap-3 px-3 bg-slate-50 md:grid-cols-2 lg:grid-cols-12">
-        <div className="flex w-full justify-center flex-wrap gap-3 md:col-span-2 lg:justify-between lg:col-span-12">
+        <div className="flex w-full justify-center items-center flex-wrap gap-3 md:col-span-2 lg:justify-between lg:col-span-12">
           <Image
             src={logoCfe}
             alt="logo-cfe"
@@ -59,77 +59,40 @@ export default function DashboardCars() {
               maxWidth: "232px",
             }}
           />
-          <Text
-            fontWeight="600"
-            width="100%"
-            backgroundcolor="#fff"
-            fontSize="2rem"
-            color="#009A44"
-            wspace="normal"
-            aligntems="center"
-            display="flex"
-            justify="center"
-            textAlign="center"
-            height="52px"
-            padding="0 1rem"
-            borderradius="6px"
-            maxwidth="500px"
-            borderbottom="5px solid #009A44"
-            boxshadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-          >
+          <h2 className="font-semibold w-full bg-white text-3xl text-green-600 flex items-center justify-center h-12 px-4 rounded-md max-w-lg border-b-4 border-green-600 shadow-md shadow-green-200">
             Operación CARS
-          </Text>
-          <Text
-            fontSize="1.25rem"
-            color="#5B5B5E"
-            wspace="normal"
-            aligntems="center"
-            display="flex"
-            textAlign="center"
-            height="52px"
-            padding="0 1rem"
-            borderradius="6px"
-          >
+          </h2>
+          <span className="flex text-lg text-gray-600 whitespace-normal items-center justify-center h-12 px-4 ">
             {dataDashboard?.fecha}
-          </Text>
+          </span>
         </div>
 
         {dataDashboard?.dataIVR.map((ivr) => (
           <GeneralIndicatorSection key={ivr.id} {...ivr} />
         ))}
         <div className="h-auto bg-white shadow-md rounded-md flex justify-center p-4 flex-wrap items-center lg:col-span-3 gap-4 xl:col-span-4">
-          <Box
-            flexDirection="column"
-            gap="0.5rem"
-            height="auto"
-            gridareaBp2="1 / 1 / 2 / 3"
-          >
-            <Text fontSize="0.875rem" fontWeight="600">
-              Protocolo
-            </Text>
-            <Text
-              textAlign="center"
-              width="180px"
-              padding="1rem 0"
-              height="auto"
-              backgroundcolor={
-                dataDashboard?.protocolo === "CONTINGENCIA"
-                  ? "rgb(241, 57, 59)"
-                  : "rgb(0, 154, 68)"
-              }
-              borderradius="2rem"
-              color="#fff"
-              fontWeight="600"
-              fontSize="1.5rem"
-              animationName={
-                dataDashboard?.protocolo === "CONTINGENCIA" ? TextPulse : ""
-              }
-              animationControl="5s ease 0s infinite normal none"
+          <div className="flex flex-col w-full justify-center items-center gap-1 md:col-span-2 md:row-span-3">
+            <span className="text-sm font-semibold">Protocolo</span>
+            <span
+              className={clsx(
+                "w-44 text-center py-4 rounded-full text-white font-semibold text-2xl",
+                {
+                  "bg-green-600": dataDashboard?.protocolo === "NORMAL",
+                  "bg-yellow-500": dataDashboard?.protocolo === "CONTINUIDAD",
+                  "bg-red-600": dataDashboard?.protocolo === "CONTINGENCIA",
+                }
+              )}
             >
               {dataDashboard?.protocolo}
-            </Text>
-          </Box>
-          <Box height="auto" gap="12px" width="160px" flexDirection="column">
+            </span>
+          </div>
+          <div
+            className="flex flex-col gap-3 items-center justify-center w-40"
+            // height="auto"
+            // gap="12px"
+            // width="160px"
+            // flexDirection="column"
+          >
             <Text fontWeight="600" fontSize="0.75rem">
               Total de agentes conectados
             </Text>
@@ -144,7 +107,7 @@ export default function DashboardCars() {
             >
               {dataDashboard?.TotalDeAgentesConectados}
             </Indicator>
-          </Box>
+          </div>
 
           {dataDashboard?.agentes.map((agente) => (
             <ProgressCircle
@@ -294,7 +257,9 @@ export default function DashboardCars() {
 
             <div className="border border-gray-400 rounded-md p-2 flex flex-col justify-between items-center">
               <span className="text-sm">Llamadas nulas</span>
-              <span className="font-semibold text-xl">{dataDashboard?.llamadasNulas}</span>
+              <span className="font-semibold text-xl">
+                {dataDashboard?.llamadasNulas}
+              </span>
             </div>
           </div>
         </div>

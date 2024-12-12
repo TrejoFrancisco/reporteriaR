@@ -1,5 +1,3 @@
-import { HeaderSurvey } from "./HeaderSurvey";
-import { FiltersSection } from "./FiltersSection";
 import { IndicatorsGeneral } from "./IndicatorsGeneral";
 import BarRace from "../BarRace";
 import DoughnutChart from "../DoughnutChart";

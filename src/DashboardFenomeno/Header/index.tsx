@@ -1,9 +1,9 @@
-import InsertChartIcon from "@mui/icons-material/InsertChart";
+import WebIcon from "@mui/icons-material/Web";
 
 export const HeaderFenomeno = () => {
   return (
     <div className="flex items-center flex-col gap-4 w-full content-center md:flex-row">
-      <InsertChartIcon
+      <WebIcon
         sx={{
           backgroundColor: "rgb(91, 160, 195, 0.2)",
           padding: 1,

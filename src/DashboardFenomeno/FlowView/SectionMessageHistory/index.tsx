@@ -5,7 +5,7 @@ import MessageHistoryTable from "./MessageHistoryTable";
 import { SectionButtons } from "./SectionButtons";
 import { Sekeleton } from "@/src/Skeleton";
 
-export const SectionMessageHistory = ({currenPage, order}: {currenPage: string, order: string}) => {
+const SectionMessageHistory = ({currenPage, order}: {currenPage: string, order: string}) => {
 
   return (
     <div className="w-full h-full flex flex-col gap-y-5">
@@ -23,3 +23,5 @@ export const SectionMessageHistory = ({currenPage, order}: {currenPage: string, 
     </div>
   );
 };
+
+export default SectionMessageHistory

@@ -3,7 +3,6 @@ import Skeleton from "@mui/material/Skeleton";
 export const SkeletonAutomation = () => {
   return (
     <>
-      {" "}
       <div className="w-full h-auto flex py-2 rounded-md bg-white flex-col mt-5 shadow-md">
         <div className="w-full flex justify-between p-5 border-b border-b-gray-200 font-medium">
           <Skeleton
