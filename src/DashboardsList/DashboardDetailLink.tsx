@@ -8,7 +8,7 @@ export const DashboardDetailLink = ({
 }) => {
   return (
     <Link
-      href={`/reporteria/dashboards/${dashboardName}`}
+      href={`${dashboardName}`}
       target="_blank"
       className="cursor-pointer"
     >

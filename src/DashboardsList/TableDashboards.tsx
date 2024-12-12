@@ -32,7 +32,7 @@ export const TableDashboards = async ({
   );
 
   console.log(dahsboardList);
-  
+
   const dataHeader = [
     {
       id: 1,
@@ -137,7 +137,11 @@ export const TableDashboards = async ({
                 <TableCell>{dashboard.FCDESCRIPCION}</TableCell>
                 <TableCell>
                   <DashboardDetailLink
-                    dashboardName={dashboard.PATH}
+                    dashboardName={
+                      dashboard.FIIDDASHBOARD === 1
+                        ? ` /reporteria/dashboards/${dashboard.PATH}`
+                        : `/dashboardnacional`
+                    }
                   />
                 </TableCell>
               </TableRow>

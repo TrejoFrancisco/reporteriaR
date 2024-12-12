@@ -12,19 +12,19 @@ export const encriptedString = (dataString: string) => {
   return forge.util.encode64(encrypted);
 };
 
-// export const decryptString = (dataString: string) => {
-//   const privateENV = process.env.NEXT_PRIVATE_KEY;
-//   const privateKey = forge.pki.privateKeyFromPem(privateENV as string);
-//   console.log(privateENV);
+export const decryptString = (dataString: string) => {
+  const privateENV = process.env.NEXT_PRIVATE_KEY;
+  const privateKey = forge.pki.privateKeyFromPem(privateENV as string);
+  console.log(privateENV);
   
-//   const encryptedBytes = forge.util.decode64(dataString);
-//   const decrypted = privateKey.decrypt(encryptedBytes, "RSA-OAEP", {
-//     md: forge.md.sha256.create(),
-//     // mgf1: forge.mgf1.create(),
-//   });
+  const encryptedBytes = forge.util.decode64(dataString);
+  const decrypted = privateKey.decrypt(encryptedBytes, "RSA-OAEP", {
+    md: forge.md.sha256.create(),
+    // mgf1: forge.mgf1.create(),
+  });
 
-//   console.log("Mensaje desencriptado:", decrypted);
-// };
+  console.log("Mensaje desencriptado:", decrypted);
+};
 
 // exports.cifrado = async (cadena) => {
 //   console.log(":::::::::::::::Cifrado::::::::");
