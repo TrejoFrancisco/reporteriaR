@@ -59,7 +59,6 @@ export const SideBarMenu = ({ openSideBar, setOpenSideBar }: SideBarProps) => {
   useEffect(() => {
     if (session?.user.access_token) {
       getDataSideBarMenu();
-      decryptString(session?.user.access_token)
     }
   }, [session?.user.access_token]);
 
