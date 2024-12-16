@@ -13,7 +13,7 @@ import { Suspense } from "react";
 //   }
 // );
 
-export default async function Mensajes({
+export default function Mensajes({
   searchParams,
 }: {
   params: { logs: string[] };

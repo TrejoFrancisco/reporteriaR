@@ -1,25 +1,12 @@
 import Pagination from "@mui/material/Pagination";
-import { DataReportResponse, ListResportsProps, Report } from "./interfaces";
+import { TableProps } from "./interfaces";
 import Grow from "@mui/material/Grow";
 import { ReportDetailLink } from "./ReportDetailLink";
-import { getDataReport } from "../services/api/reports";
-import { getServerSession } from "next-auth";
-import { authOptions } from "../lib/authOptions";
 
 export const ContainerGrid = async ({
   pageNumber,
-  search,
-}: ListResportsProps) => {
-  const data = await getServerSession(authOptions);
-  const paramsToGetData = {
-    PageNumber: pageNumber,
-    RowsPerPage: 10,
-    Search: search,
-  };
-  const listReports: DataReportResponse = await getDataReport(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
+  listReports
+}: TableProps) => {
 
   return (
     <div className="w-full flex justify-evenly flex-wrap px-6 b2g-slate-500 gap-y-4 items-start lg:hidden">

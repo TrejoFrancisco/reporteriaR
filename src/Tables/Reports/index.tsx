@@ -5,15 +5,8 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import Pagination from "@mui/material/Pagination";
-
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
-import {
-  DataReportResponse,
-  ListResportsProps,
-} from "@/src/Reports/interfaces";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
-import { getDataReport } from "@/src/services/api/reports";
+import { ListResportsProps, TableProps } from "@/src/Reports/interfaces";
 
 const dataHeader = [
   { id: 1, title: "Id" },
@@ -29,19 +22,8 @@ const dataHeader = [
 
 export const TableReports = async ({
   pageNumber,
-  search,
-}: ListResportsProps) => {
-  const data = await getServerSession(authOptions);
-  const paramsToGetData = {
-    PageNumber: pageNumber,
-    RowsPerPage: 10,
-    Search: search,
-  };
-  const listReports: DataReportResponse = await getDataReport(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
-
+  listReports,
+}: TableProps) => {
   return (
     <div className="w-full self-start px-6 pt-6 rounded-xl hidden lg:grid h-auto bg-white shadow-md grid-rows-[auto_1fr]">
       <Table

@@ -20,6 +20,10 @@ export interface ListResportsProps {
   search: string;
 }
 
+export interface TableProps extends ListResportsProps{
+  listReports: DataReportResponse
+}
+
 export interface ReportDetailLinkProps {
   reportName: string;
   id: number;

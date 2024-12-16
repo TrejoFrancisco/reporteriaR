@@ -1,16 +1,14 @@
-import InsertChartIcon from "@mui/icons-material/InsertChart";
-
 // import Fab from "@mui/material/Fab";
 // import AddIcon from "@mui/icons-material/Add";
 // import Tooltip from "@mui/material/Tooltip";
 // import IconButton from "@mui/material/IconButton";
 
 import { TableReports } from "@/src/Tables/Reports";
-import { ListResportsProps } from "./interfaces";
+import { DataReportResponse, ListResportsProps } from "./interfaces";
 import { ContainerGrid } from "./ContainerGrid";
-import { SearchReport } from "./SearchReport";
-import { Suspense } from "react";
-import { Sekeleton } from "../Skeleton";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../lib/authOptions";
+import { getDataReport } from "../services/api/reports";
 
 export const ListReports = async ({
   pageNumber,
@@ -20,34 +18,29 @@ export const ListReports = async ({
   //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
   // };
 
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
+    RowsPerPage: 10,
+    Search: search,
+  };
+  const listReports: DataReportResponse = await getDataReport(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
+
   return (
     <>
-      <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
-        <div className="grid w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10 md:h-28 md:justify-items-start xl:h-20 mb-4">
-          <InsertChartIcon
-            sx={{
-              backgroundColor: "rgb(91, 160, 195, 0.2)",
-              padding: 1,
-              width: 70,
-              height: 70,
-              borderRadius: "6px",
-              color: "rgb(91, 160, 195)",
-            }}
-          />
-          <div className="flex flex-col items-center md:col-span-6 md:items-start content-start w-full">
-            <h2 className="text-2xl font-bold">Reportes</h2>
-
-            <h3 className="text-rgb(114, 117, 120)">
-              Se muestran todos los reportes
-            </h3>
-          </div>
-          <SearchReport />
-        </div>
-        <Suspense fallback={<Sekeleton />}>
-          <ContainerGrid pageNumber={pageNumber} search={search} />
-          <TableReports pageNumber={pageNumber} search={search} />
-        </Suspense>
-      </div>
+      <ContainerGrid
+        pageNumber={pageNumber}
+        search={search}
+        listReports={listReports}
+      />
+      <TableReports
+        pageNumber={pageNumber}
+        search={search}
+        listReports={listReports}
+      />
       {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
           color="primary"

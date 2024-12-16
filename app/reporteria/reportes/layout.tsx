@@ -1,7 +1,5 @@
-export default async function ReportsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
-}
+const ReportsLayout = ({ children }: { children: React.ReactNode }) => (
+  <>{children}</>
+);
+
+export default ReportsLayout;

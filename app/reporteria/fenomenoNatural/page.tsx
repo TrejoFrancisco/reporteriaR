@@ -1,4 +1,3 @@
-import { FlowView } from "@/src/DashboardFenomeno/FlowView/FlowView";
 import { SectionActiveExecutive } from "@/src/DashboardFenomeno/FlowView/SectionActiveExecutive";
 import { SectionActiveQ01 } from "@/src/DashboardFenomeno/FlowView/SectionActiveQ01";
 import { SectionAlternatingFlow } from "@/src/DashboardFenomeno/FlowView/SectionAlternatingFlow";
