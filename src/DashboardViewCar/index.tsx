@@ -24,7 +24,6 @@ export default function DashboardViewCars() {
     );
 
     if (response) {
-      
       setDataDashboard(response);
       return;
     }
@@ -33,13 +32,13 @@ export default function DashboardViewCars() {
   };
 
   useEffect(() => {
-      getAllInfoDashboard();
-      const interval = setInterval(getAllInfoDashboard, 10000);
-      return () => clearInterval(interval);
+    getAllInfoDashboard();
+    const interval = setInterval(getAllInfoDashboard, 10000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="bg-slate-50  w-screen h-screen grid absolute z-10 left-0 top-0 p-3 md:grid-cols-2 lg:grid-cols-12 content-start gap-3">
+    <div className="bg-slate-50 w-screen h-screen grid absolute z-10 left-0 top-0 p-3 md:grid-cols-2 lg:grid-cols-12 content-start gap-4 grid-rows-[auto_auto_1fr]">
       <div className="flex w-full justify-center flex-wrap gap-3 md:col-span-2 lg:justify-between lg:col-span-12">
         <Image
           src={logoCfe}
@@ -70,7 +69,7 @@ export default function DashboardViewCars() {
       </div>
 
       {dataDashboard?.dataIVR.map((ivr) => {
-        if (ivr.id !== 5) {
+        if (ivr.id !== 4) {
           return <GeneralIndicatorSection key={ivr.id} {...ivr} />;
         }
       })}
@@ -82,19 +81,18 @@ export default function DashboardViewCars() {
           value={`${dataDashboard?.illaACD}%`}
         />
       )}
-      <div className="h-full bg-white shadow-md rounded-3xl flex justify-center p-4 flex-wrap items-center md:col-span-2 lg:col-span-12">
-        <h3 className="font-semibold mb-5 text-lg">Protocolo</h3>
-        <div
-          className={clsx(
-            "text-center w-full py-44 rounded-2xl text-white font-semibold text-2xl h-auto",
-            {
-              "bg-green-600": dataDashboard?.protocolo === "NORMAL",
-              "bg-yellow-500": dataDashboard?.protocolo === "CONTINUIDAD",
-              "bg-red-600": dataDashboard?.protocolo === "CONTINGENCIA",
-            }
-          )}
-        >
-          {dataDashboard?.protocolo}
+      <div
+        className={clsx(
+          "h-full shadow-md rounded-3xl flex justify-center flex-col md:col-span-2 lg:col-span-12",
+          {
+            "bg-green-600": dataDashboard?.protocolo === "NORMAL",
+            "bg-yellow-500": dataDashboard?.protocolo === "CONTINUIDAD",
+            "bg-red-600": dataDashboard?.protocolo === "CONTINGENCIA",
+          }
+        )}
+      >
+        <div className="text-center w-full rounded-2xl text-white font-semibold text-9xl flex items-center justify-center whitespace-normal overflow-hidden">
+          PROTOCOLO {dataDashboard?.protocolo}
         </div>
       </div>
     </div>
