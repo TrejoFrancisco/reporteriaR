@@ -8,7 +8,7 @@ export const GeneralIndicatorSection = ({ id, text, value }: DataIVR) => {
       return formatNumberWithCommas(value);
     }
 
-    if (typeof value === "number" && value === 6) {
+    if (typeof value === "number" && id === 6) {
       return `${value}%`;
     }
     return value;
