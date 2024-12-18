@@ -4,7 +4,7 @@ import clsx from "clsx";
 
 export const GeneralIndicatorSection = ({ id, text, value }: DataIVR) => {
   const formatNumber = (number: string | number) => {
-    if (typeof value === "number" && value !== 6) {
+    if (typeof value === "number" && id !== 6) {
       return formatNumberWithCommas(value);
     }
 
