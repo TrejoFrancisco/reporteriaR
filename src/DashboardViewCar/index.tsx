@@ -24,6 +24,7 @@ export default function DashboardViewCars() {
     );
 
     if (response) {
+      
       setDataDashboard(response);
       return;
     }
@@ -32,12 +33,10 @@ export default function DashboardViewCars() {
   };
 
   useEffect(() => {
-    
       getAllInfoDashboard();
       const interval = setInterval(getAllInfoDashboard, 10000);
       return () => clearInterval(interval);
-    
-  }, [session?.user.access_token]);
+  }, []);
 
   return (
     <div className="bg-slate-50  w-screen h-screen grid absolute z-10 left-0 top-0 p-3 md:grid-cols-2 lg:grid-cols-12 content-start gap-3">
