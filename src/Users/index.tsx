@@ -1,163 +1,183 @@
-"use client";
+// import { useEffect, useState } from "react";
+// import { useSession } from "next-auth/react";
+// import OutlinedInput from "@mui/material/OutlinedInput";
+// import InputLabel from "@mui/material/InputLabel";
+// import InputAdornment from "@mui/material/InputAdornment";
+// import Grow from "@mui/material/Grow";
+// import SearchIcon from "@mui/icons-material/Search";
+// import CatchingPokemonIcon from "@mui/icons-material/CatchingPokemon";
+// import IconButton from "@mui/material/IconButton";
+// import EditIcon from "@mui/icons-material/Edit";}
+// import AccountBoxIcon from "@mui/icons-material/AccountBox";
 
-import { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-import Grow from "@mui/material/Grow";
-import SearchIcon from "@mui/icons-material/Search";
-import CatchingPokemonIcon from "@mui/icons-material/CatchingPokemon";
-import Fab from "@mui/material/Fab";
-import AddIcon from "@mui/icons-material/Add";
-import Tooltip from "@mui/material/Tooltip";
-import IconButton from "@mui/material/IconButton";
-import EditIcon from "@mui/icons-material/Edit";
-import AccountBoxIcon from "@mui/icons-material/AccountBox";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../lib/authOptions";
 
-import {
-  Container,
-  Box,
-  Text,
-  FormControlGeneral,
-  PaginiationGeneral,
-  LoadingPrimarySmall,
-  SeparatorSpan,
-  SwitchGeneral,
-} from "@/src/styles";
-import { TableUsers } from "@/src/Tables/Users";
+// import {
+//   Container,
+//   Box,
+//   Text,
+//   FormControlGeneral,
+//   PaginiationGeneral,
+//   LoadingPrimarySmall,
+//   SeparatorSpan,
+//   SwitchGeneral,
+// } from "@/src/styles";
+// import { TableUsers } from "@/src/Tables/Users";
 import { DataUsersResponse, InfoResponseUpdateUser, User } from "./interfaces";
-import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
-import { AlertDialog } from "@/src/Alert";
-import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
+// import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
+// import { AlertDialog } from "@/src/Alert";
+// import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
 import { getDataUsers, updateUserStatus } from "../services/api/users";
-import { getDataGrupo } from "../services/api/group";
-import { getDataRol } from "../services/api/role";
+import { TableUsers } from "./Table/TableUsers";
 
-export const ListUsers = () => {
-  const { data: session } = useSession();
-  const [loading, setLoading] = useState(true);
-  const [openModal, setOpenModal] = useState(false);
-  const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
-  const [userToEdit, setUserToEdit] = useState<User | null>(null);
-  const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
-  const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
-  const [paramsToGetData, setParamsToGetData] = useState({
-    PageNumber: 1,
+// import { getDataGrupo } from "../services/api/group";
+// import { getDataRol } from "../services/api/role";
+
+export const ListUsers = async ({
+  search,
+  pageNumber,
+}: {
+  pageNumber: string;
+  search: string;
+}) => {
+  const data = await getServerSession(authOptions);
+  const paramsToGetData = {
+    PageNumber: pageNumber,
     RowsPerPage: 10,
-    Search: "",
-  });
-
-  const [loadingAlert, setLoadingAlert] = useState(false);
-  const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateUser>({
-      dataResponse: null,
-      typeIcon: null,
-      message: null,
-      timeMessage: 0,
-    });
-
-  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setParamsToGetData({ ...paramsToGetData, PageNumber: value });
+    Search: search,
   };
 
-  const handleSwitch = async (
-    event: React.ChangeEvent<HTMLInputElement>,
-    idUser: number
-  ) => {
-    const start = performance.now();
-    setLoadingAlert(true);
-    setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
-      typeIcon: "loading",
-      message: "Actualizando usuario",
-    });
-    const dataUser = {
-      IDUserMod: idUser,
-      Activo: event.target.checked ? 1 : 0,
-    };
+  const dataUsers: DataUsersResponse = await getDataUsers(
+    data?.user.access_token as string,
+    paramsToGetData
+  );
 
-    const response = await updateUserStatus(
-      session?.user.access_token as string,
-      dataUser
-    );
-    if (response) {
-      const responseDataUsers = await getDataUsers(
-        session?.user.access_token as string,
-        paramsToGetData
-      );
-      if (responseDataUsers) {
-        setDataUsers(responseDataUsers);
-      }
-      const end = performance.now();
-      setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
-        message: event.target.checked
-          ? "Usuario desactivado correctamente"
-          : "Usuario activado correctamente",
-        typeIcon: "success",
-        timeMessage: end - start,
-      });
+  // const { data: session } = useSession();
+  // const [loading, setLoading] = useState(true);
+  // const [openModal, setOpenModal] = useState(false);
+  // const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
+  // const [userToEdit, setUserToEdit] = useState<User | null>(null);
+  // const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
+  // const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
+  // const [paramsToGetData, setParamsToGetData] = useState({
+  //   PageNumber: 1,
+  //   RowsPerPage: 10,
+  //   Search: "",
+  // });
 
-      return;
-    }
-    const end = performance.now();
-    setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
-      message: "Hubo un error inténtelo de nuevo",
-      typeIcon: "error",
-      timeMessage: end - start,
-    });
-  };
+  // const [loadingAlert, setLoadingAlert] = useState(false);
+  // const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
+  //   useState<InfoResponseUpdateUser>({
+  //     dataResponse: null,
+  //     typeIcon: null,
+  //     message: null,
+  //     timeMessage: 0,
+  //   });
 
-  const getListGrop = async () => {
-    const response = await getDataGrupo(session?.user.access_token as string);
-    if (response) {
-      setTypeGroupData(response);
-    }
-  };
+  // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
+  //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
+  // };
 
-  const getListRoles = async () => {
-    const response = await getDataRol(session?.user.access_token as string);
-    if (response) {
-      setTypeRolData(response);
-    }
-  };
+  // const handleSwitch = async (
+  //   event: React.ChangeEvent<HTMLInputElement>,
+  //   idUser: number
+  // ) => {
+  //   const start = performance.now();
+  //   setLoadingAlert(true);
+  //   setInfoResponseUpdateUser({
+  //     ...infoResponseUpdateUser,
+  //     typeIcon: "loading",
+  //     message: "Actualizando usuario",
+  //   });
+  //   const dataUser = {
+  //     IDUserMod: idUser,
+  //     Activo: event.target.checked ? 1 : 0,
+  //   };
 
-  const getListUsers = async () => {
-    setLoading(true);
-    const response = await getDataUsers(
-      session?.user.access_token as string,
-      paramsToGetData
-    );
-    if (response) {
-      setDataUsers(response);
-      setLoading(false);
-    }
-    setLoading(false);
-  };
+  //   const response = await updateUserStatus(
+  //     session?.user.access_token as string,
+  //     dataUser
+  //   );
+  //   if (response) {
+  //     const responseDataUsers = await getDataUsers(
+  //       session?.user.access_token as string,
+  //       paramsToGetData
+  //     );
+  //     if (responseDataUsers) {
+  //       setDataUsers(responseDataUsers);
+  //     }
+  //     const end = performance.now();
+  //     setInfoResponseUpdateUser({
+  //       ...infoResponseUpdateUser,
+  //       message: event.target.checked
+  //         ? "Usuario desactivado correctamente"
+  //         : "Usuario activado correctamente",
+  //       typeIcon: "success",
+  //       timeMessage: end - start,
+  //     });
 
-  useEffect(() => {
-    if (session?.user.access_token) {
-      getListUsers();
-      getListGrop();
-      getListRoles();
-    }
-  }, [session?.user.access_token, paramsToGetData.PageNumber]);
+  //     return;
+  //   }
+  //   const end = performance.now();
+  //   setInfoResponseUpdateUser({
+  //     ...infoResponseUpdateUser,
+  //     message: "Hubo un error inténtelo de nuevo",
+  //     typeIcon: "error",
+  //     timeMessage: end - start,
+  //   });
+  // };
 
-  const handleClose = (
-    event: React.SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-    setLoadingAlert(false);
-  };
+  // const getListGrop = async () => {
+  //   const response = await getDataGrupo(session?.user.access_token as string);
+  //   if (response) {
+  //     setTypeGroupData(response);
+  //   }
+  // };
+
+  // const getListRoles = async () => {
+  //   const response = await getDataRol(session?.user.access_token as string);
+  //   if (response) {
+  //     setTypeRolData(response);
+  //   }
+  // };
+
+  // const getListUsers = async () => {
+  //   setLoading(true);
+  //   const response = await getDataUsers(
+  //     session?.user.access_token as string,
+  //     paramsToGetData
+  //   );
+  //   if (response) {
+  //     setDataUsers(response);
+  //     setLoading(false);
+  //   }
+  //   setLoading(false);
+  // };
+
+  // useEffect(() => {
+  //   if (session?.user.access_token) {
+  //     getListUsers();
+  //     getListGrop();
+  //     getListRoles();
+  //   }
+  // }, [session?.user.access_token, paramsToGetData.PageNumber]);
+
+  // const handleClose = (
+  //   event: React.SyntheticEvent | Event,
+  //   reason?: string
+  // ) => {
+  //   if (reason === "clickaway") {
+  //     return;
+  //   }
+  //   setLoadingAlert(false);
+  // };
 
   return (
     <>
-      <Container
+
+    <TableUsers {...dataUsers} pageNumber={pageNumber} />
+      {/* <Container
         justify="center"
         display="grid"
         gridRows="auto 1fr 60px"
@@ -393,7 +413,7 @@ export const ListUsers = () => {
           justify="start"
           flexDirection="column"
           boxShadow="rgba(114, 117, 120, 0.14) 0px 9px 16px, rgba(179, 181, 183, 0.38) 0px 2px 2px"
-           backgroundcolor="#fff"
+          backgroundcolor="#fff"
           radius="6px"
           gridRows="1fr 80px"
           columns="1fr"
@@ -428,8 +448,8 @@ export const ListUsers = () => {
             />
           )}
         </Container>
-      </Container>
-      <Tooltip title="Agregar un nuevo usuario" placement="top" arrow>
+      </Container> */}
+      {/* <Tooltip title="Agregar un nuevo usuario" placement="top" arrow>
         <Fab
           onClick={() => setOpenModal(true)}
           color="primary"
@@ -447,8 +467,8 @@ export const ListUsers = () => {
         >
           <AddIcon />
         </Fab>
-      </Tooltip>
-      <ModalForm
+      </Tooltip> */}
+      {/* <ModalForm
         openModal={openModal}
         setOpenModal={setOpenModal}
         setInfoResponseUpdateUser={setInfoResponseUpdateUser}
@@ -460,15 +480,15 @@ export const ListUsers = () => {
         setLoadingAlert={setLoadingAlert}
         infoResponseUpdateUser={infoResponseUpdateUser}
         disabledButton={loadingAlert}
-      />
+      /> */}
 
-      <AlertDialog
+      {/* <AlertDialog
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
         open={loadingAlert}
         timeMessage={infoResponseUpdateUser.timeMessage}
-      />
+      /> */}
     </>
   );
 };

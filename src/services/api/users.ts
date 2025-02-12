@@ -4,7 +4,7 @@ import axiosInstance from "@/axiosInstance";
 
 export const getDataUsers = async (
   token: string,
-  dataPaginator: { PageNumber: number; RowsPerPage: number, Search: string }
+  dataPaginator: { PageNumber: string; RowsPerPage: number, Search: string }
 ) => {
   try {
     const response = await axiosInstance.get(webServicesUrls.users.all, {

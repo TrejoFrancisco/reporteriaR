@@ -24,7 +24,7 @@ export const SectionButtons = () => {
     replace(`${pathname}?${params.toString()}`);
     return;
   };
-  
+
   return (
     <>
       <DropDownMenu
@@ -60,10 +60,7 @@ export const SectionButtons = () => {
         onClick={() => setOpenaModal(true)}
       />
 
-      <ModalCreateMessage
-        openModal={openModal}
-        setOpenaModal={setOpenaModal}
-      />
+      <ModalCreateMessage openModal={openModal} setOpenaModal={setOpenaModal} />
     </>
   );
 };

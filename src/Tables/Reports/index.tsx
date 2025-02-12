@@ -6,7 +6,7 @@ import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import Pagination from "@mui/material/Pagination";
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
-import { ListResportsProps, TableProps } from "@/src/Reports/interfaces";
+import { TableProps } from "@/src/Reports/interfaces";
 
 const dataHeader = [
   { id: 1, title: "Id" },
