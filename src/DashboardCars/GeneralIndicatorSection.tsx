@@ -16,7 +16,7 @@ export const GeneralIndicatorSection = ({ id, text, value }: DataIVR) => {
   return (
     <div
       className={clsx(
-        "h-28 flex flex-col gap-3 rounded-md p-4 items-center shadow-xl lg:col-span-4 w-full xl:col-span-2 ",
+        "min-h-28 flex flex-col gap-3 justify-center rounded-md p-4 items-center shadow-xl",
         {
           "bg-white": id !== 6,
           "bg-green-600": id === 6 && typeof value === "number" && value > 85,

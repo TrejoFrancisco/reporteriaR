@@ -38,8 +38,8 @@ export default function DashboardViewCars() {
   }, []);
 
   return (
-    <div className="bg-slate-50 w-screen h-screen grid absolute z-10 left-0 top-0 p-3 md:grid-cols-2 lg:grid-cols-12 content-start gap-4 grid-rows-[auto_auto_1fr_1fr]">
-      <div className="flex w-full justify-center flex-wrap gap-3 md:col-span-2 lg:justify-between lg:col-span-12">
+    <div className="bg-slate-50 w-screen h-screen grid absolute z-10 left-0 top-0 p-3 md:grid-cols-2 lg:grid-cols-8 content-start gap-4 grid-rows-[auto_auto_1fr]">
+      <div className="flex w-full justify-center flex-wrap gap-3 md:col-span-2 lg:justify-between lg:col-span-8">
         <Image
           src={logoCfe}
           alt="logo-cfe"
@@ -100,7 +100,7 @@ export default function DashboardViewCars() {
 
       <div
         className={clsx(
-          "min-h-80 shadow-md rounded-3xl flex justify-center flex-col md:col-span-2 lg:col-span-12",
+          "min-h-80 shadow-md rounded-3xl flex justify-center flex-col md:col-span-2 lg:col-span-8",
           {
             "bg-green-600": dataDashboard?.protocolo === "NORMAL",
             "bg-yellow-500": dataDashboard?.protocolo === "CONTINUIDAD",
