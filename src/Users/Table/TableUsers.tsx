@@ -85,7 +85,7 @@ export const TableUsers = ({ TotalPages, Users, pageNumber }: TableProps) => {
                   />
                 </TableCell>
                 <TableCell>
-                  <ButtonEditUser />
+                  <ButtonEditUser user={user} />
                 </TableCell>
               </TableRow>
             </Grow>

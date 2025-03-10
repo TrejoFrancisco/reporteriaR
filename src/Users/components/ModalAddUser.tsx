@@ -1,0 +1,337 @@
+import { useCallback, useEffect, useState } from "react";
+import PortraitIcon from "@mui/icons-material/Portrait";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import Modal from "@mui/material/Modal";
+import {
+  DataFormCreatUser,
+  InfoResponseUser,
+  ModalFormProps,
+  TypeGroup,
+  TypeRol,
+  User,
+} from "../interfaces";
+import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
+
+import { Box, CheckboxGeneral, Form, Text } from "@/src/styles";
+import { InputText } from "@/src/Input/Text/InputText";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { InputSelect } from "@/src/Input/Select/InputSelect";
+import { FormControlLabel } from "@mui/material";
+import { InputPassword } from "@/src/Input/Password/InputPassword";
+import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { creatUserSchema } from "./schema";
+import { encriptedString } from "@/src/utils/encripted";
+import { createUser, updateDataUser } from "@/src/services/api/users";
+import { useSession } from "next-auth/react";
+import { AlertDialog } from "@/src/Alert";
+import { useRouter } from "next/navigation";
+import { getDataGrupo } from "@/src/services/api/group";
+import { getDataRol } from "@/src/services/api/role";
+
+export const ModalAddUser = ({
+  openModal,
+  setOpenModal,
+  setUserToEdit,
+  userToEdit,
+}: ModalFormProps) => {
+  const { data: session } = useSession();
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
+  const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+  const router = useRouter();
+  const [loadingAlert, setLoadingAlert] = useState(false);
+  const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
+    useState<InfoResponseUser>({
+      typeIcon: null,
+      message: null,
+      timeMessage: 0,
+    });
+
+  const {
+    handleSubmit,
+    control,
+    register,
+    reset,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<DataFormCreatUser>({
+    resolver: yupResolver(creatUserSchema),
+    defaultValues: {
+      isChangePassword: true,
+    },
+  });
+
+  const getListGrop = useCallback(async () => {
+    const response = await getDataGrupo(session?.user.access_token as string);
+    if (response) {
+      setTypeGroupData(response);
+    }
+  }, [session?.user.access_token]);
+
+  const getListRoles = useCallback(async () => {
+    const response = await getDataRol(session?.user.access_token as string);
+    if (response) {
+      setTypeRolData(response);
+    }
+  }, [session?.user.access_token]);
+
+  const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
+    setLoadingAlert(true);
+    const encriptedPassword = encriptedString(data?.Password as string);
+    const updateData = {
+      ...data,
+      Password: encriptedPassword,
+      ConfirmPassword: encriptedPassword,
+    };
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Actualizando usuario",
+    });
+    const response = await updateDataUser(
+      session?.user.access_token as string,
+      updateData
+    );
+
+    if (response) {
+      setOpenModal(false);
+      reset();
+      router.refresh();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        typeIcon: "success",
+        message: "Usuario actualizado correctamente",
+      });
+      setUserToEdit(null);
+      return;
+    }
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "error",
+      message: "Hubo un error. Inténtelo de nuevo",
+    });
+  };
+
+  const onSubmitCreateUser = async (data: DataFormCreatUser) => {
+    setLoadingAlert(true);
+    const encriptedPassword = encriptedString(data?.Password as string);
+    const updateData = {
+      ...data,
+      Password: encriptedPassword,
+      ConfirmPassword: encriptedPassword,
+    };
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "loading",
+      message: "Creando un nuevo ususario",
+    });
+
+    const response = await createUser(
+      session?.user.access_token as string,
+      updateData
+    );
+    if (response) {
+      setOpenModal(false);
+      router.refresh();
+      reset();
+      setInfoResponseUpdateUser({
+        ...infoResponseUpdateUser,
+        typeIcon: "success",
+        message: "Usuario creado correctamente",
+      });
+      return;
+    }
+    setInfoResponseUpdateUser({
+      ...infoResponseUpdateUser,
+      typeIcon: "error",
+      message: "Hubo un error. Inténtelo de nuevo",
+    });
+  };
+
+  const onSubmitUser: SubmitHandler<DataFormCreatUser> = (data) => {
+    if (data.IDUserMod) {
+      onSubmitUpdateUser(data);
+      return;
+    }
+    onSubmitCreateUser(data);
+  };
+
+  const saveDataToForm = (user: User) => {
+    setValue("Nombre", user.FCNOMBREUSUARIO);
+    setValue("Usuario", user.FCUSUARIO);
+    setValue("Grupo", user.FIIDGRUPO);
+    setValue("Rol", user.FIIDROL);
+    setValue("IDUserMod", user.FIIDUSUARIO);
+    setValue("isChangePassword", false);
+  };
+
+  const handleClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setLoadingAlert(false);
+  };
+
+  useEffect(() => {
+    if (session?.user.access_token) {
+      getListGrop();
+      getListRoles();
+    }
+  }, [session?.user.access_token, getListRoles, getListGrop]);
+
+  useEffect(() => {
+    if (userToEdit) {
+      saveDataToForm(userToEdit);
+    }
+  }, [userToEdit]);
+
+  return (
+    <>
+      <Modal
+        open={openModal}
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          display: "flex",
+        }}
+      >
+        <Form
+          width="100%"
+          height="80%"
+          backgroundcolor="#fff"
+          radius="1.5rem"
+          padding="1.5rem"
+          maxwidth="600px"
+          justify="space-between"
+          maxheight="600px"
+          flexwrap="wrap"
+          onSubmit={handleSubmit(onSubmitUser)}
+        >
+          <Text
+            fontWeight="600"
+            fontSize="1.5rem"
+            height="60px"
+            width="100%"
+            textAlign="start"
+            color="rgb(91, 160, 195)"
+          >
+            Agrega un nuevo usuario
+          </Text>
+          <InputText
+            label="Nombres"
+            id="outlined-adornment-name"
+            errorMessage={errors.Nombre?.message}
+            icon={<PortraitIcon />}
+            {...register("Nombre")}
+          />
+
+          {!userToEdit && (
+            <InputText
+              label="Usuario"
+              id="outlined-adornment-username"
+              errorMessage={errors.Usuario?.message}
+              icon={<AccountCircleIcon />}
+              {...register("Usuario")}
+            />
+          )}
+          <Controller
+            control={control}
+            name="Rol"
+            render={({ field }) => (
+              <InputSelect
+                width="45%"
+                label="Seleccione el rol"
+                errorMessage={errors.Rol?.message}
+                {...field}
+                options={typeRolData.map((rol) => ({
+                  value: rol.FIIDROL,
+                  label: rol.FCNOMBREROL,
+                }))}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="Grupo"
+            render={({ field }) => (
+              <InputSelect
+                width="45%"
+                label="Seleccione el grupo"
+                {...field}
+                errorMessage={errors.Grupo?.message}
+                options={typeGruopData.map((group) => ({
+                  value: group.FIIDGRUPO,
+                  label: group.FCNOMBREGRUPO,
+                }))}
+              />
+            )}
+          />
+
+          {userToEdit && (
+            <Box height="auto" justify="end">
+              <FormControlLabel
+                control={<CheckboxGeneral {...register("isChangePassword")} />}
+                label="¿Cambiar contraseña?"
+                labelPlacement="end"
+              />
+            </Box>
+          )}
+
+          <InputPassword
+            label="Contraseña"
+            toggleShowPassword={handleClickShowPassword}
+            showPassword={showPassword}
+            errorMessage={errors.Password?.message}
+            {...register("Password")}
+            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
+            id="outlined-adornment-password"
+          />
+
+          <InputPassword
+            label="Confirmar contraseña"
+            error={errors.ConfirmPassword ? true : false}
+            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
+            {...register("ConfirmPassword")}
+            showPassword={showPassword}
+            id="outlined-adornment-confirmpassword"
+          />
+
+          <Box height="auto" width="100%" gap="1rem">
+            <ButtonSecondary
+              onClick={() => {
+                setOpenModal(false);
+                reset();
+                setUserToEdit(null);
+              }}
+              text="Cancelar"
+              disabled={loadingAlert}
+            />
+
+            <ButtonPrimary
+              type="submit"
+              disabled={loadingAlert}
+              text={"Guardar usuario"}
+              width="150px"
+            />
+          </Box>
+        </Form>
+      </Modal>
+
+      <AlertDialog
+        text={infoResponseUpdateUser.message ?? ""}
+        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        handleClose={handleClose}
+        open={loadingAlert}
+        timeMessage={infoResponseUpdateUser.timeMessage}
+      />
+    </>
+  );
+};

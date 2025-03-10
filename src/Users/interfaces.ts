@@ -1,4 +1,25 @@
-import { string } from "yup";
+import { Dispatch, SetStateAction } from "react";
+
+export interface DataFormCreatUser{
+  Nombre:            string;
+  Usuario:           string;
+  Rol:               number;
+  Grupo:             number;
+  IDUserMod?:        number;
+  isChangePassword?: boolean;
+  Password?:         string;
+  ConfirmPassword?:  string;
+} 
+
+export interface TypeRol{
+  FIIDROL:     number;
+  FCNOMBREROL: string;
+}
+
+export interface TypeGroup{
+  FIIDGRUPO:     number;
+  FCNOMBREGRUPO: string;
+}
 
 export interface DataUsersResponse {
   Users: User[];
@@ -31,4 +52,17 @@ export interface InfoResponseUpdateUser {
 
 export interface TableProps extends DataUsersResponse {
   pageNumber: string;
+}
+
+export interface ModalFormProps {
+  openModal: boolean;
+  setOpenModal: Dispatch<SetStateAction<boolean>>;
+  setUserToEdit: Dispatch<SetStateAction<User | null>>;
+  userToEdit: User | null;
+}
+
+export interface InfoResponseUser{
+  typeIcon:     "loading" | "error" | "success" | null,
+  message:      null | string,
+  timeMessage:  number
 }

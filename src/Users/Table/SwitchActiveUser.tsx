@@ -52,7 +52,10 @@ export const SwitchActiveUser = ({
     const end = performance.now();
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
-      message: "Usuario activado correctamente",
+      message:
+        statusUser === 1
+          ? "Usuario desactivado correctamnente"
+          : "Usuario activado correctamnente",
       typeIcon: "success",
       timeMessage: end - start,
     });

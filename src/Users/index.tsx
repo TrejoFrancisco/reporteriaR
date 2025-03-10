@@ -25,11 +25,10 @@ import { authOptions } from "../lib/authOptions";
 // } from "@/src/styles";
 // import { TableUsers } from "@/src/Tables/Users";
 import { DataUsersResponse, InfoResponseUpdateUser, User } from "./interfaces";
-// import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
-// import { AlertDialog } from "@/src/Alert";
-// import { TypeGroup, TypeRol } from "@/src/Modal/UserForm/interfaces";
+import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
 import { getDataUsers, updateUserStatus } from "../services/api/users";
 import { TableUsers } from "./Table/TableUsers";
+import { TooltipAddUser } from "./components/TooltipAddUser";
 
 // import { getDataGrupo } from "../services/api/group";
 // import { getDataRol } from "../services/api/role";
@@ -55,11 +54,9 @@ export const ListUsers = async ({
 
   // const { data: session } = useSession();
   // const [loading, setLoading] = useState(true);
-  // const [openModal, setOpenModal] = useState(false);
   // const [dataUsers, setDataUsers] = useState<DataUsersResponse | null>(null);
   // const [userToEdit, setUserToEdit] = useState<User | null>(null);
-  // const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
-  // const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
+
   // const [paramsToGetData, setParamsToGetData] = useState({
   //   PageNumber: 1,
   //   RowsPerPage: 10,
@@ -177,6 +174,7 @@ export const ListUsers = async ({
     <>
 
     <TableUsers {...dataUsers} pageNumber={pageNumber} />
+    <TooltipAddUser />
       {/* <Container
         justify="center"
         display="grid"
@@ -449,25 +447,7 @@ export const ListUsers = async ({
           )}
         </Container>
       </Container> */}
-      {/* <Tooltip title="Agregar un nuevo usuario" placement="top" arrow>
-        <Fab
-          onClick={() => setOpenModal(true)}
-          color="primary"
-          aria-label="add"
-          sx={{
-            zIndex: 2,
-            position: "fixed",
-            right: "5%",
-            bottom: "5%",
-            backgroundColor: "#2B4B8C",
-            "&:hover": {
-              backgroundColor: "#1B2F6B",
-            },
-          }}
-        >
-          <AddIcon />
-        </Fab>
-      </Tooltip> */}
+
       {/* <ModalForm
         openModal={openModal}
         setOpenModal={setOpenModal}
