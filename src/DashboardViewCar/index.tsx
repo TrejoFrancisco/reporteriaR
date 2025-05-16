@@ -19,22 +19,36 @@ export default function DashboardViewCars() {
     if (isFetching) return;
 
     setIsFetching(true);
-    const response = await getDataDashboard(
-      session?.user.access_token as string
-    );
 
-    if (response) {
-      setDataDashboard(response);
-      return;
+    try {
+      const response = await getDataDashboard(
+        session?.user.access_token as string
+      );
+      if (response) {
+        setDataDashboard(response);
+      }
+    } catch (error) {
+      console.error("Error al obtener datos del dashboard:", error);
+    } finally {
+      setIsFetching(false);
     }
-
-    setIsFetching(false);
   };
 
   useEffect(() => {
-    getAllInfoDashboard();
-    const interval = setInterval(getAllInfoDashboard, 10000);
-    return () => clearInterval(interval);
+    let isCancelled = false;
+
+    const fetchData = async () => {
+      if (!isCancelled) {
+        await getAllInfoDashboard();
+        setTimeout(fetchData, 10000); // Espera 10 segundos luego de que termine la petición
+      }
+    };
+
+    fetchData();
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   return (
