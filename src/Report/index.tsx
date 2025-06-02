@@ -18,22 +18,34 @@ export const ReportView = async ({
   reportName,
   currenPage,
 }: ReportViewProps) => {
+  const dataFilters = [
+    {
+      FIIDFILTRO: 1,
+      FCNOMBREFILTRO: "Fecha inicial",
+      FCTIPO: "FECHA",
+      VALUE: "",
+      OPCIONES: [],
+    },
+
+        {
+      FIIDFILTRO: 2,
+      FCNOMBREFILTRO: "Fecha final",
+      FCTIPO: "FECHA",
+      VALUE: "",
+      OPCIONES: [],
+    },
+  ];
   return (
     <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
       <h1 className="text-2xl font-bold text-[#1b2f6b] mb-2">{reportName}</h1>
 
-      <Suspense fallback={<SkeletonFilters />}>
+      {/* <Suspense fallback={<SkeletonFilters />}>
         <FiltersSection reportId={reportId} />
-      </Suspense>
+      </Suspense> */}
 
-      {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
-        <FiltersInputs
-          relativeDate={typeDate}
-          firstDate={startDate}
-          secondDate={endDate}
-          reportId={reportId}
-        />
-      </div> */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
+        <FiltersInputs dataFilters={dataFilters} />
+      </div>
 
       <Suspense fallback={<SkeletonReport />}>
         <TableReports
