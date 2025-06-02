@@ -19,6 +19,9 @@ export const TableReports = async ({
   currenPage,
 }: ReportViewProps) => {
 
+  console.log(typeDate);
+  
+
   let listReports: null | ReportsFoundData = null;
   const data = await getServerSession(authOptions);
   if (typeDate)

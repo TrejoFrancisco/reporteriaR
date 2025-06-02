@@ -16,7 +16,7 @@ import { DatePickerGeneral } from "@/src/styles";
 import { ButtonPrimary } from "../Button/Primary/ButtonPrimary";
 import { useEffect, useState } from "react";
 // import { useEffect } from "react";
-// import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 // import * as yup from "yup";
 import { generateSchema } from "./validationsReport";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -75,19 +75,23 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
   //   setValidationSchema(result);
   // };
 
+  const pathname = usePathname();
+  const { replace } = useRouter();
+  const searchParams = useSearchParams();
+
   const filterDataReport = async (filtersList: {
     filtersList: FilterItem[];
   }) => {
-    console.log(filtersList);
+    // console.log(filtersList);
 
-    // const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams);
     // params.set("currentPage", "1");
     // if (data.typeDate === "1" && data.startDate && data.endDate) {
-    //   params.set("typeDate", data.typeDate);
-    //   params.set("startDate", data.startDate);
-    //   params.set("endDate", data.endDate);
-    //   params.set("currentPage", "1");
-    //   replace(`${pathname}?${params.toString()}`);
+    params.set("typeDate", '1');
+    params.set("startDate", filtersList.filtersList[0].VALUE);
+    params.set("endDate", filtersList.filtersList[1].VALUE);
+    params.set("currentPage", "1");
+    replace(`${pathname}?${params.toString()}`);
     //   return;
     // }
 
@@ -96,10 +100,6 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
     // params.delete("endDate");
     // replace(`${pathname}?${params.toString()}`);
   };
-
-  // const searchParams = useSearchParams();
-  // const pathname = usePathname();
-  // const { replace } = useRouter();
 
   // const { startDate, typeDate, endDate } = watch();
 
@@ -200,7 +200,7 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
                   <DatePickerGeneral
                     {...field}
                     // disabled={disabledInputs()}
-                    label={"Fecha inicial"}
+                    // label={"Fecha inicial"}
                     value={DateTime.fromISO(field.value as string)}
                     onChange={(date) => {
                       field.onChange(date?.toFormat("yyyy-MM-dd"));

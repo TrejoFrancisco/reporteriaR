@@ -42,10 +42,10 @@ export const generateSchema = (filters: FilterItem[]): AnyObjectSchema => {
           "Este campo es obligatorio"
         );
         break;
-      case "FECHA":
-        shape[`filtersList.${index}.VALUE`] = date().required(
-          "Este campo es obligatorio"
-        );
+      // case "FECHA":
+      //   shape[`filtersList.${index}.VALUE`] = date().required(
+      //     "Este campo es obligatorio"
+      //   );
         break;
       default:
         break;
