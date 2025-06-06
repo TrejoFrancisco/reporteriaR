@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ContainerGrid } from "./ContainerGrid";
 import MessageHistoryTable from "./MessageHistoryTable";
 import { SectionButtons } from "./SectionButtons";
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 
 const SectionMessageHistory = ({currenPage, order}: {currenPage: string, order: string}) => {
 
@@ -16,7 +16,7 @@ const SectionMessageHistory = ({currenPage, order}: {currenPage: string, order: 
         <SectionButtons />
       </div>
       
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={currenPage + order}>
         <ContainerGrid order={order} pageNumber={currenPage} />
         <MessageHistoryTable order={order} pageNumber={currenPage} />
       </Suspense>
