@@ -96,7 +96,7 @@ export const TableReports = ({ pageNumber, listReports }: TableProps) => {
         </TableBody>
       </Table>
 
-      <PaginationGeneral totalPages={listReports.TotalPages} />
+      <PaginationGeneral totalPages={listReports?.TotalPages || 0} />
     </div>
   );
 };

@@ -47,7 +47,7 @@ export const ReportView = async ({
         <FiltersInputs dataFilters={dataFilters} />
       </div>
 
-      <Suspense fallback={<SkeletonReport />}>
+      <Suspense fallback={<SkeletonReport />} key={currenPage + reportId}>
         <TableReports
           currenPage={currenPage}
           reportId={reportId}

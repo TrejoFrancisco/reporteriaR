@@ -4,7 +4,7 @@ import { ListDashboardsProps } from "./interfaces";
 import { Suspense } from "react";
 import { SearchDashboard } from "./SearchDashboard";
 import { ContainerGrid } from "./ContainerGrid";
-import { Sekeleton } from "../Skeleton";
+import TableSkeleton from "../Skeleton";
 import { TableDashboards } from "./TableDashboards";
 
 export const DashboardList = async ({
@@ -39,7 +39,7 @@ export const DashboardList = async ({
           <SearchDashboard />
         </div>
 
-        <Suspense fallback={<Sekeleton />}>
+        <Suspense fallback={<TableSkeleton />} key={search + pageNumber}>
           <ContainerGrid pageNumber={pageNumber} search={search} />
           <TableDashboards pageNumber={pageNumber} search={search} />
         </Suspense>

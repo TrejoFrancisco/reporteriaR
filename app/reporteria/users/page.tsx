@@ -2,7 +2,7 @@ import CatchingPokemonIcon from "@mui/icons-material/CatchingPokemon";
 import { ListUsers } from "@/src/Users";
 import { Search } from "@/src/Search";
 import { Suspense } from "react";
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 
 export default function Users({
   params,
@@ -34,7 +34,7 @@ export default function Users({
         <Search title="Buscar usuarios" />
       </div>
 
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={currentPage + search}>
         <ListUsers pageNumber={currentPage} search={search} />
       </Suspense>
     </div>

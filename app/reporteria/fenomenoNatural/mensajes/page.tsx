@@ -2,7 +2,7 @@
 import { ContainerGrid } from "@/src/DashboardFenomeno/FlowView/SectionMessageHistory/ContainerGrid";
 import MessageHistoryTable from "@/src/DashboardFenomeno/FlowView/SectionMessageHistory/MessageHistoryTable";
 import { SectionButtons } from "@/src/DashboardFenomeno/FlowView/SectionMessageHistory/SectionButtons";
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 // import dynamic from "next/dynamic";
 import { Suspense } from "react";
 
@@ -28,7 +28,7 @@ export default function Mensajes({
         <SectionButtons />
       </div>
 
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={currentPage + order}>
         <ContainerGrid order={order} pageNumber={currentPage} />
         <MessageHistoryTable order={order} pageNumber={currentPage} />
       </Suspense>

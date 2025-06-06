@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 import { LadasTable } from "./LadasTable";
 import { SectionButtons } from "./SectionButtons";
 
@@ -16,7 +16,7 @@ export const SectionLadas = ({currenPage, order}: {currenPage: string, order: st
         </h2>
         <SectionButtons />
       </div>
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={currenPage + order}>
         <LadasTable order={order} pageNumber={currenPage} />
       </Suspense>
     </div>

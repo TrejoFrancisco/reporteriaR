@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { DropDownOrder } from "./DropDownOrder";
 import { LogsHistoryTable } from "./LogsHistoryTable";
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 
 export const LogsView = ({currenPage, order}: {currenPage: string, order: string}) => {
 
@@ -11,7 +11,7 @@ export const LogsView = ({currenPage, order}: {currenPage: string, order: string
         <h2 className="text-2xl font-semibold">Histórico de Logs</h2>
         <DropDownOrder />
       </div>
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={currenPage + order}>
         <LogsHistoryTable order={order} pageNumber={currenPage} />
       </Suspense>
     </div>
