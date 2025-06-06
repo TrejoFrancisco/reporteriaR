@@ -14,9 +14,6 @@ export const ListReports = async ({
   pageNumber,
   search,
 }: ListResportsProps) => {
-  // const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-  //   setParamsToGetData({ ...paramsToGetData, PageNumber: value });
-  // };
 
   const data = await getServerSession(authOptions);
   const paramsToGetData = {
@@ -31,17 +28,13 @@ export const ListReports = async ({
 
   return (
     <>
-      <ContainerGrid
-        pageNumber={pageNumber}
-        search={search}
-        listReports={listReports}
-      />
-      <TableReports
-        pageNumber={pageNumber}
-        search={search}
-        listReports={listReports}
-      />
-      {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
+      <div className="w-full flex p-6 h-full bg-white shadow-md rounded-lg">
+        <TableReports
+          pageNumber={pageNumber}
+          search={search}
+          listReports={listReports}
+        />
+        {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
           color="primary"
           aria-label="add"
@@ -59,6 +52,13 @@ export const ListReports = async ({
           <AddIcon />
         </Fab>
       </Tooltip> */}
+      </div>
+
+      <ContainerGrid
+        pageNumber={pageNumber}
+        search={search}
+        listReports={listReports}
+      />
     </>
   );
 };

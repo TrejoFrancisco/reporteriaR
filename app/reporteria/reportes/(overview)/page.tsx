@@ -1,39 +1,50 @@
 import { ListReports } from "@/src/Reports";
 import { SearchReport } from "@/src/Reports/SearchReport";
-import { Sekeleton } from "@/src/Skeleton";
+import TableSkeleton from "@/src/Skeleton";
 import InsertChartIcon from "@mui/icons-material/InsertChart";
 import { Suspense } from "react";
 
-export default function Reports({
-  params,
-  searchParams: { currentPage = "", search = "" },
+export default async function Reports({
+  searchParams,
 }: {
-  params: { slug: string };
-  searchParams: { [key: string]: string | undefined };
+  searchParams: { search?: string; currentPage?: string };
 }) {
+  const search = searchParams?.search || "";
+  const currentPage = searchParams?.currentPage || "";
   return (
     <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
-      <div className="grid w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10 md:h-28 md:justify-items-start xl:h-20 mb-4">
-        <InsertChartIcon
-          sx={{
-            backgroundColor: "rgb(91, 160, 195, 0.2)",
-            padding: 1,
-            width: 70,
-            height: 70,
-            borderRadius: "6px",
-            color: "rgb(91, 160, 195)",
-          }}
-        />
-        <div className="flex flex-col items-center md:col-span-6 md:items-start content-start w-full">
-          <h2 className="text-2xl font-bold">Reportes</h2>
+      <div className="flex flex-col md:flex-row items-center justify-between w-full gap-4 rounded-xl mb-6">
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+          <div className="p-3 bg-[#4479B4]/20 rounded-lg flex items-center justify-center">
+            <InsertChartIcon
 
-          <h3 className="text-rgb(114, 117, 120)">
-            Se muestran todos los reportes
-          </h3>
+              sx={{
+        
+                fontSize: "2.5rem",
+                color: "#4479B4",
+              
+                "@media (max-width: 640px)": {
+                  fontSize: "2rem",
+                },
+              }}
+            />
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-800">
+              Reportes
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-md">
+              Todos los reportes disponibles en el sistema
+            </p>
+          </div>
         </div>
-        <SearchReport />
+
+        <div className="w-full sm:w-auto mt-2 sm:mt-0">
+          <SearchReport />
+        </div>
       </div>
-      <Suspense fallback={<Sekeleton />}>
+      <Suspense fallback={<TableSkeleton />} key={search + currentPage}>
         <ListReports pageNumber={currentPage} search={search} />
       </Suspense>
     </div>
