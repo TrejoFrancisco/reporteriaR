@@ -66,7 +66,7 @@ export const SectionForm = () => {
       typeIcon: "success",
       timeMessage: end - start,
     });
-    router.push("/reporteria");
+    router.push("/reporteria/reportes?currentPage=1");
   };
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
