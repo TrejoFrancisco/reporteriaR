@@ -20,9 +20,10 @@ export const SearchReport = () => {
   }, 500);
 
   return (
-    <div className="w-full h-full flex flex-col md:col-span-3 gap-2 justify-end">
+    <div className="w-full h-full flex flex-col md:col-span-3 gap-1 justify-end">
       <label className="w-full text-sm">Buscar reportes</label>
       <SearchGeneral
+        placeholder="Busca un reporte"
         onChange={(e) => {
           handleSearch(e.target.value);
         }}

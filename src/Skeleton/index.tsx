@@ -1,54 +1,110 @@
-import Skeleton from "@mui/material/Skeleton";
+import React from 'react';
+import { Box, Skeleton } from '@mui/material';
 
-export const Sekeleton = () => {
+const TableSkeleton = () => {
+
+  
   return (
-    <div className="w-full h-full flex flex-wrap justify-evenly gap-y-4 p-6 lg:items-start">
-      <Skeleton
-        variant="rectangular"
-        animation="wave"
-        sx={{
-          width: { xs: 320, lg: "100%" },
-          borderRadius: 2,
-          height: { xs: 288, lg: 80 },
-        }}
-      />
-      <Skeleton
-        variant="rectangular"
-        animation="wave"
-        sx={{
-          borderRadius: 2,
-          height: { xs: 288, lg: 500 },
-          width: { xs: 320, lg: "100%" },
-        }}
-      />
-      <Skeleton
-        variant="rectangular"
-        width={320}
-        height={288}
-        animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
-      />
-      <Skeleton
-        variant="rectangular"
-        width={320}
-        height={288}
-        animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
-      />
-      <Skeleton
-        variant="rectangular"
-        width={320}
-        height={288}
-        animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
-      />
-      <Skeleton
-        variant="rectangular"
-        width={320}
-        height={288}
-        animation="wave"
-        sx={{ borderRadius: 2, display: { lg: "none" } }}
-      />
-    </div>
+    <Box sx={{
+      width: '100%',
+      borderRadius: '12px',
+      overflow: 'hidden',
+      padding: 2,
+      backgroundColor: '#FFF'
+    }}>
+      {/* Encabezados de la tabla */}
+      <Box sx={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(8, 1fr)',
+        gap: '1px',
+        borderBottom: '1px solid #e5e7eb',
+        height: 56,
+        backgroundColor: '#FFF',
+        placeContent: 'center'
+
+      }}>
+        {Array.from({ length: 8 }).map((_, index) => (
+          <Box key={`header-${index}`} sx={{
+            py: 2,
+            px: 3,
+          }}>
+            <Skeleton 
+              variant="rounded"
+              width={`${70 + (index % 3) * 15}%`}
+              height={16}
+              animation="wave"
+              sx={{ 
+                borderRadius: '4px'
+              }}
+            />
+          </Box>
+        ))}
+      </Box>
+      
+      {/* Filas de datos */}
+      {Array.from({ length: 6 }).map((_, rowIndex) => (
+        <Box 
+          key={`row-${rowIndex}`}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(8, 1fr)',
+            backgroundColor: `${rowIndex % 2 === 0 ? '#FFF': 'rgb(235, 235, 235) '}`,
+            gap: '1px',
+            height: 72,
+            borderRadius: '4px'
+ 
+          }}
+        >
+          {Array.from({ length: 8 }).map((_, colIndex) => (
+            <Box 
+              key={`cell-${rowIndex}-${colIndex}`}
+              sx={{
+          
+                py: 2.5,
+                px: 3,
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <Skeleton 
+                variant="rectangular"
+                width="100%"
+                height={16}
+                animation="wave"
+                sx={{ 
+                  borderRadius: '4px',
+                  opacity: 0.8 - (rowIndex * 0.03)
+                }}
+              />
+            </Box>
+          ))}
+        </Box>
+      ))}
+      
+      {/* Pie de tabla - paginación */}
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        px: 3,
+        py: 2,
+
+      }}>
+        <Box sx={{ display: 'flex', gap: 1 }}>
+          {Array.from({ length: 4 }).map((_, index) => (
+            <Skeleton 
+              key={`pagination-${index}`}
+              variant="circular"
+              width={32}
+              height={32}
+              animation="wave"
+
+            />
+          ))}
+        </Box>
+      </Box>
+    </Box>
   );
 };
+
+export default TableSkeleton;

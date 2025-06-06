@@ -4,9 +4,9 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
-import Pagination from "@mui/material/Pagination";
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
 import { TableProps } from "@/src/Reports/interfaces";
+import { PaginationGeneral } from "@/src/Pagination";
 
 const dataHeader = [
   { id: 1, title: "Id" },
@@ -20,12 +20,9 @@ const dataHeader = [
   { id: 9, title: "Ir" },
 ];
 
-export const TableReports = async ({
-  pageNumber,
-  listReports,
-}: TableProps) => {
+export const TableReports = ({ pageNumber, listReports }: TableProps) => {
   return (
-    <div className="w-full self-start px-6 pt-6 rounded-xl hidden lg:grid h-auto bg-white shadow-md grid-rows-[auto_1fr]">
+    <div className="w-full self-start rounded-xl hidden lg:grid h-auto grid-rows-[auto_1fr] overflow-x-auto">
       <Table
         aria-label="customized table"
         className="border-separate"
@@ -99,14 +96,7 @@ export const TableReports = async ({
         </TableBody>
       </Table>
 
-      <div className="w-full h-20 flex justify-center items-center">
-        <Pagination
-          count={listReports?.TotalPages}
-          // onChange={handleChange}
-          page={Number(pageNumber)}
-          color="secondary"
-        />
-      </div>
+      <PaginationGeneral totalPages={listReports.TotalPages} />
     </div>
   );
 };
