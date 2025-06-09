@@ -40,7 +40,7 @@ export default function DashboardViewCars() {
     const fetchData = async () => {
       if (!isCancelled) {
         await getAllInfoDashboard();
-        setTimeout(fetchData, 10000); // Espera 10 segundos luego de que termine la petición
+        setTimeout(fetchData, 10000); 
       }
     };
 

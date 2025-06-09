@@ -10,7 +10,7 @@ export default async function LoginAdmin() {
   const data = await getServerSession(authOptions);
 
   if(data?.user.access_token){
-    redirect("/reporteria")
+    redirect("/reporteria/reportes?currentPage=1")
   }
 
   return (
