@@ -1,7 +1,5 @@
 import axios from "axios";
-import { getServerSession } from "next-auth";
 import { signOut } from "next-auth/react";
-import { authOptions } from "./src/lib/authOptions";
 import { redirect } from "next/navigation";
 
 const axiosInstance = axios.create({

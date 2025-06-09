@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { InputText } from "../Input/Text/InputText";
 import { InputPassword } from "../Input/Password/InputPassword";
 import { signIn } from "next-auth/react";
@@ -19,12 +19,17 @@ type Inputs = {
 export const SectionForm = () => {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [loadingAlert, setLoadingAlert] = useState(false);
+
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<InfoResponseLogin>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const {
@@ -36,13 +41,12 @@ export const SectionForm = () => {
   });
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
       typeIcon: "loading",
       message: "Ingresando...",
+      open: true,
     });
+
     const responseNextAuth = await signIn("credentials", {
       user: data.user,
       userSecret: data.password,
@@ -50,23 +54,29 @@ export const SectionForm = () => {
     });
 
     if (responseNextAuth?.error) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
+        open: true,
         message: responseNextAuth.error,
         typeIcon: "error",
-        timeMessage: end - start,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
       return;
     }
-    const end = performance.now();
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       message: "Usuario autenticado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
     });
-    router.push("/reporteria/reportes?currentPage=1");
+
+    setTimeout(() => router.push("/reporteria/reportes?currentPage=1"), 2000);
   };
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -77,7 +87,7 @@ export const SectionForm = () => {
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   return (
@@ -89,7 +99,6 @@ export const SectionForm = () => {
         <InputText
           id="email"
           placeholder="nombre@ejemplo.com"
-        
           {...register("user")}
           errorMessage={errors.user?.message}
         />
@@ -114,11 +123,9 @@ export const SectionForm = () => {
       </button>
 
       <AlertDialog
-        open={loadingAlert}
-        text={infoResponseUpdateUser.message ?? ""}
-        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        text={infoResponseUpdateUser.message}
+        type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}
-        timeMessage={infoResponseUpdateUser.timeMessage}
       />
     </form>
   );

@@ -7,7 +7,7 @@ export const authenticationUser = async (encryptedData: {
   password: string;
 }) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.auth.login,
       encryptedData,
       {
@@ -19,8 +19,8 @@ export const authenticationUser = async (encryptedData: {
     const user = response.data;
     return user;
   } catch (error) {
-    
+  
     const errorAxios = error as AxiosError;
-    return errorAxios.response;
+    return errorAxios.response?.data;
   }
 };

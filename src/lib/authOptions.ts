@@ -28,12 +28,8 @@ export const authOptions: AuthOptions = {
         };
 
         const response = await authenticationUser(encryptedData);
-               
-        if (response.status && response.status === 502) {
-          throw new Error("Hubo un error. Inténtelo mas tarde");
-        }
-        if (response.data.status === false) {
-          throw new Error(response.data.data.error.msg);
+        if (!response.status) {
+          throw new Error(response.data.message);
         }
         return response.data;
       },

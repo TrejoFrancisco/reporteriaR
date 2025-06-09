@@ -15,8 +15,7 @@ export const AlertDialog = ({
   text,
   type,
   handleClose,
-  open,
-  timeMessage,
+  // timeMessage,
   ...styles
 }: AlertProps) => {
   const typeIcon = () => {
@@ -38,8 +37,8 @@ export const AlertDialog = ({
 
   return (
     <Snackbar
-      open={open}
-      autoHideDuration={3000 + timeMessage}
+      open={text ? true :  false}
+      // autoHideDuration={3000 + timeMessage}
       anchorOrigin={{ vertical: "top", horizontal: "right" }}
       sx={{
         backgroundColor: "rgb(255, 255, 255, 0.9)",
