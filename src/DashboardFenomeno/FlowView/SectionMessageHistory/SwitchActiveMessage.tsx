@@ -77,11 +77,11 @@ export const SwitchActiveMessage = ({
         name={`${messageId}`}
       />
       <AlertDialog
-        open={loadingAlert}
+      
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-        timeMessage={infoResponseUpdateUser.timeMessage}
+      
       />
     </>
   );

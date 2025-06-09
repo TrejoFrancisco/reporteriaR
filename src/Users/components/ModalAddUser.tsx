@@ -329,8 +329,6 @@ export const ModalAddUser = ({
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-        open={loadingAlert}
-        timeMessage={infoResponseUpdateUser.timeMessage}
       />
     </>
   );

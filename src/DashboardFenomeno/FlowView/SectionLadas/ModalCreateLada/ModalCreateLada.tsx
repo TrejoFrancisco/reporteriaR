@@ -152,11 +152,11 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
         </form>
       </Modal>
       <AlertDialog
-        open={loadingAlert}
+      
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-        timeMessage={infoResponseUpdateUser.timeMessage}
+       
       />
     </>
   );
