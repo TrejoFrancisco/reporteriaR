@@ -5,7 +5,7 @@ import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createLada, getCars } from "@/src/services/api/phenomenon";
 import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
@@ -14,17 +14,22 @@ import { ladaSchema } from "./validations";
 import { CarInfomation, FormLada, PropsModal } from "./interfaces";
 import { InfoResponseCreateLada } from "../interfaces";
 import { InputSelect } from "@/src/Input/Select/InputSelect";
+import { StateAlert } from "@/src/interfaces";
 
 export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
   const { data: session } = useSession();
   const router = useRouter();
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [dataCar, setDataCar] = useState<CarInfomation[]>([]);
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseCreateLada>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const {
@@ -38,12 +43,8 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
   });
 
   const onSubmit: SubmitHandler<FormLada> = async (data) => {
-    console.log(data);
-
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Creando lada...",
     });
@@ -55,32 +56,32 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
     if (!responseNextAuth) {
       const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
         message: "No se pudo crear la lada",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
+
       return;
     }
+    router.refresh();
     setOpenaModal(false);
-    const end = performance.now();
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
       message: "Lada creado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
     });
-    router.refresh();
-  };
-
-  const handleClose = (
-    event: React.SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-    setLoadingAlert(false);
+    setTimeout(
+      () => setInfoResponseUpdateUser(initialStateAlert.current),
+      3000
+    );
   };
 
   const getListCar = async () => {
@@ -93,6 +94,16 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
   useEffect(() => {
     getListCar();
   }, [session?.user.access_token]);
+
+  const handleClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setInfoResponseUpdateUser(initialStateAlert.current);
+  };
 
   return (
     <>
@@ -152,11 +163,10 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
         </form>
       </Modal>
       <AlertDialog
-      
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-       
       />
     </>
   );

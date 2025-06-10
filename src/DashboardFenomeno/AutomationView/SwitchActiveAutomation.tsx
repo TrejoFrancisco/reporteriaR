@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
-import { InfoResponseUpdateAutomation } from "./SectionAutomation/interfaces";
 import { activeAutomatizacion } from "@/src/services/api/phenomenon";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveAutomation = ({
   id,
@@ -15,23 +15,24 @@ export const SwitchActiveAutomation = ({
   status: number;
   id: number;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
+
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateAutomation>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(event.target.value);
-
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message:
         status === 0
@@ -45,7 +46,6 @@ export const SwitchActiveAutomation = ({
     );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
         message:
@@ -53,11 +53,20 @@ export const SwitchActiveAutomation = ({
             ? "No se pudo activar la automatización"
             : "No se pudo desactivar la automatización",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
+
       return;
     }
-    const end = performance.now();
     setInfoResponseUpdateUser({
       ...infoResponseUpdateUser,
       message:
@@ -65,9 +74,18 @@ export const SwitchActiveAutomation = ({
           ? "Automatización desactivado correctamnente"
           : "Automatización activado correctamnente",
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
+
     router.refresh();
+    setTimeout(
+      () =>
+        setInfoResponseUpdateUser({
+          ...initialStateAlert.current,
+          typeIcon: "success",
+        }),
+      3000
+    );
   };
 
   const handleClose = (
@@ -77,7 +95,7 @@ export const SwitchActiveAutomation = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   return (
@@ -93,6 +111,7 @@ export const SwitchActiveAutomation = ({
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
+        open={infoResponseUpdateUser.open}
       />
     </>
   );

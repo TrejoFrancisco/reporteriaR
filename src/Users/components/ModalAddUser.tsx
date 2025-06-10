@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import PortraitIcon from "@mui/icons-material/Portrait";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Modal from "@mui/material/Modal";
@@ -28,6 +28,7 @@ import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
 import { getDataGrupo } from "@/src/services/api/group";
 import { getDataRol } from "@/src/services/api/role";
+import { StateAlert } from "@/src/interfaces";
 
 export const ModalAddUser = ({
   openModal,
@@ -40,14 +41,20 @@ export const ModalAddUser = ({
   const [showPassword, setShowPassword] = useState(false);
   const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
   const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
+  const [pendingResponse, setPendingResponse] = useState(false);
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const router = useRouter();
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
+
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUser>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const {
@@ -80,18 +87,18 @@ export const ModalAddUser = ({
   }, [session?.user.access_token]);
 
   const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
-    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      open: true,
+      typeIcon: "loading",
+      message: "Actualizando usuario",
+    });
     const encriptedPassword = encriptedString(data?.Password as string);
     const updateData = {
       ...data,
       Password: encriptedPassword,
       ConfirmPassword: encriptedPassword,
     };
-    setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
-      typeIcon: "loading",
-      message: "Actualizando usuario",
-    });
+
     const response = await updateDataUser(
       session?.user.access_token as string,
       updateData
@@ -102,33 +109,35 @@ export const ModalAddUser = ({
       reset();
       router.refresh();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
+        open: true,
         typeIcon: "success",
         message: "Usuario actualizado correctamente",
       });
+      setPendingResponse(false);
       setUserToEdit(null);
       return;
     }
+
+    setPendingResponse(false);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "error",
       message: "Hubo un error. Inténtelo de nuevo",
     });
   };
 
   const onSubmitCreateUser = async (data: DataFormCreatUser) => {
-    setLoadingAlert(true);
+    setInfoResponseUpdateUser({
+      open: true,
+      typeIcon: "loading",
+      message: "Creando un nuevo ususario",
+    });
     const encriptedPassword = encriptedString(data?.Password as string);
     const updateData = {
       ...data,
       Password: encriptedPassword,
       ConfirmPassword: encriptedPassword,
     };
-    setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
-      typeIcon: "loading",
-      message: "Creando un nuevo ususario",
-    });
 
     const response = await createUser(
       session?.user.access_token as string,
@@ -139,20 +148,23 @@ export const ModalAddUser = ({
       router.refresh();
       reset();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
+        open: true,
         typeIcon: "success",
         message: "Usuario creado correctamente",
       });
+      setPendingResponse(false);
       return;
     }
+    setPendingResponse(false);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "error",
       message: "Hubo un error. Inténtelo de nuevo",
     });
   };
 
   const onSubmitUser: SubmitHandler<DataFormCreatUser> = (data) => {
+    setPendingResponse(true);
     if (data.IDUserMod) {
       onSubmitUpdateUser(data);
       return;
@@ -176,7 +188,7 @@ export const ModalAddUser = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   useEffect(() => {
@@ -312,12 +324,12 @@ export const ModalAddUser = ({
                 setUserToEdit(null);
               }}
               text="Cancelar"
-              disabled={loadingAlert}
+              disabled={pendingResponse}
             />
 
             <ButtonPrimary
               type="submit"
-              disabled={loadingAlert}
+              disabled={pendingResponse}
               text={"Guardar usuario"}
               width="150px"
             />
@@ -326,6 +338,7 @@ export const ModalAddUser = ({
       </Modal>
 
       <AlertDialog
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}

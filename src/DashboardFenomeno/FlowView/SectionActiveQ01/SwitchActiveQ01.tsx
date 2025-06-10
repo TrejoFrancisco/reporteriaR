@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -8,6 +8,7 @@ import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { infoDataResponse } from "../interfaces";
 import { updateQ01 } from "@/src/services/api/phenomenon";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveQ01 = ({
   status,
@@ -18,21 +19,23 @@ export const SwitchActiveQ01 = ({
   id: number;
   name: string;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<infoDataResponse>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: `Activando ${name}`,
     });
@@ -43,13 +46,21 @@ export const SwitchActiveQ01 = ({
     );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
         message: `No se pudo activar ${name}`,
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
       return;
     }
     const end = performance.now();
@@ -57,9 +68,18 @@ export const SwitchActiveQ01 = ({
       ...infoResponseUpdateUser,
       message: `${name} activado correctamnente`,
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
     router.refresh();
+
+    setTimeout(
+      () =>
+        setInfoResponseUpdateUser({
+          ...initialStateAlert.current,
+          typeIcon: "error",
+        }),
+      3000
+    );
   };
 
   const handleClose = (
@@ -69,7 +89,7 @@ export const SwitchActiveQ01 = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
   return (
     <>
@@ -80,11 +100,10 @@ export const SwitchActiveQ01 = ({
         disabled={status === 1}
       />
       <AlertDialog
-   
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-    
       />
     </>
   );

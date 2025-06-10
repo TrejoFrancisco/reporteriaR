@@ -7,12 +7,13 @@ import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { messageSchema } from "./schema";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { InfoResponseCreateMessage } from "./interfaces";
 import { createMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
+import { StateAlert } from "@/src/interfaces";
 
 type FormMessage = {
   mensaje: string;
@@ -24,12 +25,16 @@ export const ModalCreateMessage = ({
 }: PropsModal) => {
   const { data: session } = useSession();
   const router = useRouter();
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseCreateMessage>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const {
@@ -41,10 +46,8 @@ export const ModalCreateMessage = ({
   });
 
   const onSubmit: SubmitHandler<FormMessage> = async (data) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Creando mensaje...",
     });
@@ -52,24 +55,20 @@ export const ModalCreateMessage = ({
       session?.user.access_token as string,
       data
     );
-
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
+        open: true,
         message: "No se pudo crear el mensaje",
         typeIcon: "error",
-        timeMessage: end - start,
       });
       return;
     }
     setOpenaModal(false);
     const end = performance.now();
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: false,
       message: "Mensaje creado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
     });
     router.refresh();
   };
@@ -81,7 +80,7 @@ export const ModalCreateMessage = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   return (
@@ -115,11 +114,10 @@ export const ModalCreateMessage = ({
         </FormMessage>
       </Modal>
       <AlertDialog
-
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-
       />
     </>
   );

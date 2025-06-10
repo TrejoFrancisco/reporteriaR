@@ -5,10 +5,11 @@ import { PropsModalConfirm } from "../../interfaces";
 import { TertiaryButton } from "@/src/Button/Tertiary/TertiaryButton";
 import { InfoResponseCreateMessage } from "../CreateMessage/interfaces";
 import { useSession } from "next-auth/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { deleteMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
+import { StateAlert } from "@/src/interfaces";
 
 export const ModalConfirmDelete = ({
   openModalConfirm,
@@ -18,19 +19,21 @@ export const ModalConfirmDelete = ({
 }: PropsModalConfirm) => {
   const { data: session } = useSession();
   const router = useRouter();
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseCreateMessage>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const confirmDeleteMessage = async () => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Eliminando mensaje...",
     });
@@ -42,10 +45,9 @@ export const ModalConfirmDelete = ({
     if (!responseNextAuth) {
       const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
         message: "No se pudo eliminar el mensaje",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
       return;
     }
@@ -55,7 +57,7 @@ export const ModalConfirmDelete = ({
       ...infoResponseUpdateUser,
       message: "Mensaje eliminado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
 
     router.refresh();
@@ -68,7 +70,7 @@ export const ModalConfirmDelete = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   return (
@@ -96,11 +98,10 @@ export const ModalConfirmDelete = ({
         </FormMessage>
       </Modal>
       <AlertDialog
-
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-  
       />
     </>
   );

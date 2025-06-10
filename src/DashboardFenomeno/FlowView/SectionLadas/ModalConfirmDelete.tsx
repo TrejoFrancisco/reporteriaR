@@ -5,11 +5,12 @@ import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
 import { TertiaryButton } from "@/src/Button/Tertiary/TertiaryButton";
 import { InfoResponseCreateLada } from "./interfaces";
 import { useSession } from "next-auth/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { deleteLada } from "@/src/services/api/phenomenon";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
 import { PropsModalConfirm } from "./interfaces";
+import { StateAlert } from "@/src/interfaces";
 
 export const ModalConfirmDelete = ({
   ladaId,
@@ -19,19 +20,23 @@ export const ModalConfirmDelete = ({
 }: PropsModalConfirm) => {
   const { data: session } = useSession();
   const router = useRouter();
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseCreateLada>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
 
   const confirmDeleteLada = async () => {
     const start = performance.now();
-    setLoadingAlert(true);
+
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Eliminando lada...",
     });
@@ -43,23 +48,38 @@ export const ModalConfirmDelete = ({
     if (!responseNextAuth) {
       const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
         message: "No se pudo eliminar la Lada",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
       return;
     }
     setOpenModalConfirm(false);
     const end = performance.now();
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
       message: "Lada eliminada correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
-
     router.refresh();
+
+    setTimeout(
+      () =>
+        setInfoResponseUpdateUser({
+          ...initialStateAlert.current,
+          typeIcon: "error",
+        }),
+      3000
+    );
   };
 
   const handleClose = (
@@ -69,7 +89,7 @@ export const ModalConfirmDelete = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
   return (
     <>
@@ -96,11 +116,10 @@ export const ModalConfirmDelete = ({
         </FormMessage>
       </Modal>
       <AlertDialog
-       
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-        
       />
     </>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -8,6 +8,7 @@ import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { InfoResponseUpdateFlujo } from "./interfaces";
 import { updateFlujosAlternos } from "@/src/services/api/phenomenon";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveAlternatingFlow = ({
   status,
@@ -18,21 +19,23 @@ export const SwitchActiveAlternatingFlow = ({
   id: number;
   name: string;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateFlujo>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: `Activando ${name}`,
     });
@@ -43,13 +46,20 @@ export const SwitchActiveAlternatingFlow = ({
     );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
         message: `No se pudo activar el ${name}`,
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
       return;
     }
     const end = performance.now();
@@ -57,9 +67,17 @@ export const SwitchActiveAlternatingFlow = ({
       ...infoResponseUpdateUser,
       message: `${name} activado correctamnente`,
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
     router.refresh();
+    setTimeout(
+      () =>
+        setInfoResponseUpdateUser({
+          ...initialStateAlert.current,
+          typeIcon: "error",
+        }),
+      3000
+    );
   };
 
   const handleClose = (
@@ -69,7 +87,7 @@ export const SwitchActiveAlternatingFlow = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
   return (
     <>
@@ -80,11 +98,10 @@ export const SwitchActiveAlternatingFlow = ({
         disabled={status === 1}
       />
       <AlertDialog
-       
-        text={infoResponseUpdateUser.message ?? ""}
-        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        open={infoResponseUpdateUser.open}
+        text={infoResponseUpdateUser.message}
+        type={infoResponseUpdateUser.typeIcon }
         handleClose={handleClose}
- 
       />
     </>
   );

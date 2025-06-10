@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { AlertProps } from "./types";
 import Alert from "@mui/material/Alert";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
@@ -14,9 +14,9 @@ import Snackbar, { SnackbarOrigin } from "@mui/material/Snackbar";
 export const AlertDialog = ({
   text,
   type,
+  open,
   handleClose,
-  // timeMessage,
-  ...styles
+  autoHideDuration,
 }: AlertProps) => {
   const typeIcon = () => {
     switch (type) {
@@ -37,8 +37,7 @@ export const AlertDialog = ({
 
   return (
     <Snackbar
-      open={text ? true :  false}
-      // autoHideDuration={3000 + timeMessage}
+      open={open}
       anchorOrigin={{ vertical: "top", horizontal: "right" }}
       sx={{
         backgroundColor: "rgb(255, 255, 255, 0.9)",
@@ -47,6 +46,7 @@ export const AlertDialog = ({
         borderRadius: "8px",
       }}
       onClose={handleClose}
+      autoHideDuration={type !== "loading" ? 2000 : null}
     >
       <Alert
         sx={{

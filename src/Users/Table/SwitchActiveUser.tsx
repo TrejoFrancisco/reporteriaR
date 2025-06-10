@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { InfoResponseUpdateUser } from "../interfaces";
+import React, { useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { SwitchGeneral } from "@/src/styles";
 import { AlertDialog } from "@/src/Alert";
 import { updateUserStatus } from "@/src/services/api/users";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveUser = ({
   userId,
@@ -15,23 +15,26 @@ export const SwitchActiveUser = ({
   userId: number;
   statusUser: number;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateUser>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
-      message: "Activando usuario...",
+      message:
+        statusUser === 0 ? "Activando usuario..." : "Desactivando usuario...",
     });
 
     const responseNextAuth = await updateUserStatus(
@@ -40,26 +43,22 @@ export const SwitchActiveUser = ({
     );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
+        open: true,
         message: "No se pudo activar usuario",
         typeIcon: "error",
-        timeMessage: end - start,
       });
       return;
     }
-    const end = performance.now();
+    router.refresh();
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       message:
         statusUser === 1
-          ? "Usuario desactivado correctamnente"
-          : "Usuario activado correctamnente",
+          ? "Usuario desactivado correctamente"
+          : "Usuario activado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
     });
-    router.refresh();
   };
   const handleClose = (
     event: React.SyntheticEvent | Event,
@@ -68,7 +67,7 @@ export const SwitchActiveUser = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
   return (
     <>
@@ -79,11 +78,10 @@ export const SwitchActiveUser = ({
         name={`${userId}`}
       />
       <AlertDialog
-    
-        text={infoResponseUpdateUser.message ?? ""}
-        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        open={infoResponseUpdateUser.open}
+        text={infoResponseUpdateUser.message}
+        type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}
-   
       />
     </>
   );

@@ -5,8 +5,9 @@ import { updateMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { SwitchGeneral } from "@/src/styles";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { InfoResponseUpdateMessagge } from "./interfaces";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveMessage = ({
   messageId,
@@ -15,48 +16,61 @@ export const SwitchActiveMessage = ({
   messageId: number;
   statusMessage: boolean;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
+
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateMessagge>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Activando Mensaje...",
     });
 
     const responseNextAuth = await updateMessagePhonomenon(
-        session?.user.access_token as string,
-        { id: messageId, estado: statusMessage ? 0 : 1}
-      );
+      session?.user.access_token as string,
+      { id: messageId, estado: statusMessage ? 0 : 1 }
+    );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
-        ...infoResponseUpdateUser,
         message: "No se pudo activar mensaje",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
+
+      setTimeout(
+        () =>
+          setInfoResponseUpdateUser({
+            ...initialStateAlert.current,
+            typeIcon: "error",
+          }),
+        3000
+      );
       return;
     }
-    const end = performance.now();
+    router.refresh();
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       message: "Mensaje activado correctamente",
       typeIcon: "success",
-      timeMessage: end - start,
     });
-    router.refresh();
+
+    setTimeout(
+      () => setInfoResponseUpdateUser(initialStateAlert.current),
+      3000
+    );
   };
 
   const handleClose = (
@@ -66,7 +80,7 @@ export const SwitchActiveMessage = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
   return (
     <>
@@ -77,11 +91,10 @@ export const SwitchActiveMessage = ({
         name={`${messageId}`}
       />
       <AlertDialog
-      
-        text={infoResponseUpdateUser.message ?? ""}
-        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        open={infoResponseUpdateUser.open}
+        text={infoResponseUpdateUser.message}
+        type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}
-      
       />
     </>
   );

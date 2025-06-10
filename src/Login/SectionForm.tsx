@@ -59,15 +59,6 @@ export const SectionForm = () => {
         message: responseNextAuth.error,
         typeIcon: "error",
       });
-
-      setTimeout(
-        () =>
-          setInfoResponseUpdateUser({
-            ...initialStateAlert.current,
-            typeIcon: "error",
-          }),
-        3000
-      );
       return;
     }
     setInfoResponseUpdateUser({
@@ -76,7 +67,7 @@ export const SectionForm = () => {
       typeIcon: "success",
     });
 
-    setTimeout(() => router.push("/reporteria/reportes?currentPage=1"), 2000);
+    setTimeout(() => router.push("/reporteria/reportes?currentPage=1"), 1000);
   };
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -123,6 +114,7 @@ export const SectionForm = () => {
       </button>
 
       <AlertDialog
+        open={infoResponseUpdateUser.message ? true : false}
         text={infoResponseUpdateUser.message}
         type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}

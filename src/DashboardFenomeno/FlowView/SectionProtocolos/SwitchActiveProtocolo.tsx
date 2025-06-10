@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { InfoResponseUpdateProtocolo } from "./interfaces";
-import {
-  updateStatusProtocolo,
-} from "@/src/services/api/phenomenon";
-
+import { updateStatusProtocolo } from "@/src/services/api/phenomenon";
+import { StateAlert } from "@/src/interfaces";
 
 export const SwitchActiveProtocolo = ({
   status,
@@ -18,21 +16,23 @@ export const SwitchActiveProtocolo = ({
   status: number;
   protocoloID: number;
 }) => {
-  const [loadingAlert, setLoadingAlert] = useState(false);
+  const initialStateAlert = useRef({
+    typeIcon: null,
+    message: null,
+    open: false,
+  });
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
-    useState<InfoResponseUpdateProtocolo>({
+    useState<StateAlert>({
       typeIcon: null,
       message: null,
-      timeMessage: 0,
+      open: false,
     });
   const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const start = performance.now();
-    setLoadingAlert(true);
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
+      open: true,
       typeIcon: "loading",
       message: "Activando Protocolo...",
     });
@@ -43,21 +43,19 @@ export const SwitchActiveProtocolo = ({
     );
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
         ...infoResponseUpdateUser,
         message: "No se pudo activar el protocolo",
         typeIcon: "error",
-        timeMessage: end - start,
+        open: true,
       });
       return;
     }
-    const end = performance.now();
+
     setInfoResponseUpdateUser({
-      ...infoResponseUpdateUser,
       message: "Protocolo activado correctamnente",
       typeIcon: "success",
-      timeMessage: end - start,
+      open: true,
     });
     router.refresh();
   };
@@ -69,7 +67,7 @@ export const SwitchActiveProtocolo = ({
     if (reason === "clickaway") {
       return;
     }
-    setLoadingAlert(false);
+    setInfoResponseUpdateUser(initialStateAlert.current);
   };
 
   return (
@@ -81,11 +79,10 @@ export const SwitchActiveProtocolo = ({
         disabled={status === 1}
       />
       <AlertDialog
-     
+        open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message ?? ""}
         type={infoResponseUpdateUser.typeIcon ?? "success"}
         handleClose={handleClose}
-
       />
     </>
   );
