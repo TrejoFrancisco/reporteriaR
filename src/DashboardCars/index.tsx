@@ -67,9 +67,12 @@ export default function DashboardCars() {
           </span>
         </div>
 
-        {dataDashboard?.dataIVR.map((ivr) => (
-          <GeneralIndicatorSection key={ivr.id} {...ivr} />
-        ))}
+        <div className="w-full col-span-1 grid-cols-1 md:col-span-2 md:grid-cols-2 lg:col-span-12 grid lg:grid-cols-6 gap-2">
+          {dataDashboard?.dataIVR.map((ivr) => (
+            <GeneralIndicatorSection key={ivr.id} {...ivr} />
+          ))}
+        </div>
+
         <div className="h-auto bg-white shadow-md rounded-md flex justify-center p-4 flex-wrap items-center lg:col-span-3 gap-4 xl:col-span-4">
           <div className="flex flex-col w-full justify-center items-center gap-1 md:col-span-2 md:row-span-3">
             <span className="text-sm font-semibold">Protocolo</span>
@@ -255,7 +258,7 @@ export default function DashboardCars() {
               );
             })}
 
-            <div className="border border-gray-400 rounded-md p-2 flex flex-col justify-between items-center">
+            <div className="border border-gray-400 rounded-md p-2 flex flex-col justify-between items-center xl">
               <span className="text-sm">Llamadas nulas</span>
               <span className="font-semibold text-xl">
                 {dataDashboard?.llamadasNulas}
