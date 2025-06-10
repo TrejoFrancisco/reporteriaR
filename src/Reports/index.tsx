@@ -16,8 +16,6 @@ export const ListReports = async ({
 }: ListResportsProps) => {
 
   const data = await getServerSession(authOptions);
-
-  console.log(data?.user);
   
   const paramsToGetData = {
     PageNumber: pageNumber,

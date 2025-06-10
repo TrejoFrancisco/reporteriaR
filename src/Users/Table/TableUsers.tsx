@@ -8,6 +8,7 @@ import Pagination from "@mui/material/Pagination";
 import { TableProps } from "../interfaces";
 import { SwitchActiveUser } from "./SwitchActiveUser";
 import { ButtonEditUser } from "./ButtonEditUser";
+import { PaginationGeneral } from "@/src/Pagination";
 
 const dataHeader = [
   { id: 1, title: "Id" },
@@ -93,14 +94,7 @@ export const TableUsers = ({ TotalPages, Users, pageNumber }: TableProps) => {
         </TableBody>
       </Table>
 
-      <div className="w-full h-20 flex justify-center items-center">
-        <Pagination
-          count={TotalPages}
-          // onChange={handleChange}
-          page={Number(pageNumber)}
-          color="secondary"
-        />
-      </div>
+      <PaginationGeneral totalPages={TotalPages || 0} />
     </div>
   );
 };

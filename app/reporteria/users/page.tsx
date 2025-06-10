@@ -5,12 +5,13 @@ import { Suspense } from "react";
 import TableSkeleton from "@/src/Skeleton";
 
 export default function Users({
-  params,
-  searchParams: { currentPage = "", search = "" },
+  searchParams,
 }: {
-  params: { slug: string };
-  searchParams: { [key: string]: string | undefined };
+  searchParams: { search?: string; currentPage?: string };
 }) {
+  const search = searchParams?.search || "";
+  const currentPage = searchParams?.currentPage || "";
+
   return (
     <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
       <div className="grid w-full grid-rows-3 h-64 place-items-center md:grid-rows-1 md:grid-cols-10 md:h-28 md:justify-items-start xl:h-20 mb-4">
