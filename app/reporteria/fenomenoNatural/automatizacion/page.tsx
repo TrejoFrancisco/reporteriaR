@@ -6,7 +6,7 @@ import { Suspense } from "react";
 const DynamicHeader = dynamic(
   () => import("@/src/DashboardFenomeno/AutomationView/AutomationView"),
   {
-    loading: () => <h1>Loading</h1>,
+    loading: () => <SkeletonAutomation />,
   }
 );
 export default async function Automatization() {

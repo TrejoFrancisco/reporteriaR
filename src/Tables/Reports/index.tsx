@@ -27,6 +27,7 @@ export const TableReports = ({ pageNumber, listReports }: TableProps) => {
         aria-label="customized table"
         className="border-separate"
         style={{ borderSpacing: "0 20px" }}
+        size="small"
       >
         <TableHead>
           <TableRow className="text-center">

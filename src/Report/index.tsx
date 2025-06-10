@@ -9,6 +9,7 @@ import { TableReports } from "./TableReports";
 import { PaginationReport } from "./PagintationReport";
 import { FiltersSection } from "./FiltersSection";
 import { SkeletonFilters } from "./SkeletonFilters";
+import TableSkeleton from "../Skeleton";
 
 export const ReportView = async ({
   reportId,
@@ -18,36 +19,16 @@ export const ReportView = async ({
   reportName,
   currenPage,
 }: ReportViewProps) => {
-  const dataFilters = [
-    {
-      FIIDFILTRO: 1,
-      FCNOMBREFILTRO: "Fecha inicial",
-      FCTIPO: "FECHA",
-      VALUE: "",
-      OPCIONES: [],
-    },
 
-        {
-      FIIDFILTRO: 2,
-      FCNOMBREFILTRO: "Fecha final",
-      FCTIPO: "FECHA",
-      VALUE: "",
-      OPCIONES: [],
-    },
-  ];
   return (
     <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
       <h1 className="text-2xl font-bold text-[#1b2f6b] mb-2">{reportName}</h1>
 
-      {/* <Suspense fallback={<SkeletonFilters />}>
-        <FiltersSection reportId={reportId} />
-      </Suspense> */}
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
-        <FiltersInputs dataFilters={dataFilters} />
+        <FiltersInputs />
       </div>
 
-      <Suspense fallback={<SkeletonReport />} key={currenPage + reportId}>
+      <Suspense fallback={<TableSkeleton />} key={currenPage + reportId}>
         <TableReports
           currenPage={currenPage}
           reportId={reportId}

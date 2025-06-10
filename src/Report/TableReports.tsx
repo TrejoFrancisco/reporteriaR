@@ -19,9 +19,6 @@ export const TableReports = async ({
   currenPage,
 }: ReportViewProps) => {
 
-  console.log(typeDate);
-  
-
   let listReports: null | ReportsFoundData = null;
   const data = await getServerSession(authOptions);
   if (typeDate)
@@ -67,6 +64,7 @@ export const TableReports = async ({
         aria-label="customized table"
         className="border-separate"
         style={{ borderSpacing: "0 20px" }}
+        size="small"
       >
         <TableHead>
           <TableRow className="text-center">

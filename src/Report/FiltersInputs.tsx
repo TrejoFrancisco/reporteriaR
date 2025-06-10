@@ -22,7 +22,7 @@ import { generateSchema } from "./validationsReport";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { AnyObjectSchema, object } from "yup";
 
-export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
+export const FiltersInputs = () => {
   // const {
   //   handleSubmit,
   //   watch,
@@ -42,6 +42,28 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
   const [validationSchema, setValidationSchema] = useState<AnyObjectSchema>(
     object()
   );
+
+  const pathname = usePathname();
+  const { replace } = useRouter();
+  const searchParams = useSearchParams();
+
+  const dataFilters = [
+    {
+      FIIDFILTRO: 1,
+      FCNOMBREFILTRO: "Fecha inicial",
+      FCTIPO: "FECHA",
+      VALUE: searchParams.get("startDate")?.toString() || '',
+      OPCIONES: [],
+    },
+
+    {
+      FIIDFILTRO: 2,
+      FCNOMBREFILTRO: "Fecha final",
+      FCTIPO: "FECHA",
+      VALUE: searchParams.get("endDate")?.toString() || '',
+      OPCIONES: [],
+    },
+  ];
 
   const {
     handleSubmit,
@@ -75,10 +97,6 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
   //   setValidationSchema(result);
   // };
 
-  const pathname = usePathname();
-  const { replace } = useRouter();
-  const searchParams = useSearchParams();
-
   const filterDataReport = async (filtersList: {
     filtersList: FilterItem[];
   }) => {
@@ -87,7 +105,7 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
     const params = new URLSearchParams(searchParams);
     // params.set("currentPage", "1");
     // if (data.typeDate === "1" && data.startDate && data.endDate) {
-    params.set("typeDate", '1');
+    params.set("typeDate", "1");
     params.set("startDate", filtersList.filtersList[0].VALUE);
     params.set("endDate", filtersList.filtersList[1].VALUE);
     params.set("currentPage", "1");
@@ -167,8 +185,8 @@ export const FiltersInputs = ({ dataFilters }: FiltersInputsProps) => {
           control={control}
           name={`filtersList.${index}.VALUE`}
           render={({ field }) => (
-            <div className="w-full">
-              <label htmlFor="" className="text-sm">
+            <div className="w-full flex flex-col">
+              <label htmlFor="" className="text-sm w-full">
                 {item.FCNOMBREFILTRO}
               </label>
               {item.FCTIPO === "SELECT" && (

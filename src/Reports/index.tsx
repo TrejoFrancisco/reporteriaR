@@ -34,6 +34,7 @@ export const ListReports = async ({
           pageNumber={pageNumber}
           search={search}
           listReports={listReports}
+          
         />
         {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab
