@@ -12,7 +12,7 @@ export const FiltersSection = async ({ reportId }: { reportId: string }) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 place-items-center">
-      <FiltersInputs dataFilters={response} />
+      <FiltersInputs  />
     </div>
   );
 };
