@@ -27,6 +27,9 @@ export const ProgressCircle = ({
       height="auto"
       flexDirection="column"
       gap="8px"
+      display="flex"
+      justify="center"
+      alignitems="center"
       className={classname}
     >
       {title && (

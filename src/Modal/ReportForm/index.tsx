@@ -53,17 +53,7 @@ export const ModalReportForm = ({
         display: "flex",
       }}
     >
-      <Container
-        width="100%"
-        height="80%"
-         backgroundcolor="#fff"
-        radius="1.5rem"
-        flexDirection="column"
-        padding="1.5rem"
-        maxwidth="600px"
-        justify="space-between"
-        maxheight="600px"
-      >
+      <div className="w-full h-5/6 bg-white rounded-3xl flex flex-col p-6 max-w-xl justify-between max-h-[600px] items-center">
         <Text
           fontWeight="600"
           fontSize="1.5rem"
@@ -72,11 +62,13 @@ export const ModalReportForm = ({
           textAlign="start"
           color="rgb(91, 160, 195)"
         >
-          Agrega un nuevo reporte 
+          Agrega un nuevo reporte
         </Text>
 
         <FormControlGeneral variant="outlined" fullWidth>
-          <InputLabel htmlFor="outlined-adornment-name">Nombre de reporte</InputLabel>
+          <InputLabel htmlFor="outlined-adornment-name">
+            Nombre de reporte
+          </InputLabel>
           <OutlinedInput
             id="outlined-adornment-name"
             type="text"
@@ -202,7 +194,15 @@ export const ModalReportForm = ({
             label="Confirmar contraseña"
           />
         </FormControlGeneral>
-        <Box height="auto" width="100%" gap="1rem">
+        <Box
+          height="auto"
+          width="100%"
+          gap="1rem"
+          display="flex"
+          justify="center"
+          alignitems="center"
+     
+        >
           <ButtonSeconady
             variant="outlined"
             onClick={() => setOpenModal(false)}
@@ -211,7 +211,7 @@ export const ModalReportForm = ({
           </ButtonSeconady>
           <ButtonPrimary variant="contained">Guardar cambios</ButtonPrimary>
         </Box>
-      </Container>
+      </div>
     </Modal>
   );
 };

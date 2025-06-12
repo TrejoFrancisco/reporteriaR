@@ -10,7 +10,7 @@ export const ListProgress = ({ data }: { data?: LlamadasPorSkills[] }) => {
       <Text fontWeight="300" textAlign="start" width="100%">
         Llamadas por skill
       </Text>
-      <Container height="auto" flexDirection="column" gap="0.5rem">
+      <div className="w-full h-auto flex flex-col gap-2 items-center justify-center">
         {data?.map((report) => (
           <Box
             height="16px"
@@ -18,6 +18,9 @@ export const ListProgress = ({ data }: { data?: LlamadasPorSkills[] }) => {
             columns="100%"
             justifyitems="space-between"
             position="relative"
+            justify="center"
+            alignitems="center"
+            width="100%"
             key={report.id}
           >
             <ProgressBar
@@ -47,7 +50,7 @@ export const ListProgress = ({ data }: { data?: LlamadasPorSkills[] }) => {
             </Text>
           </Box>
         ))}
-      </Container>
+      </div>
     </div>
   );
 };

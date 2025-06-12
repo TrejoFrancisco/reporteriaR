@@ -18,14 +18,17 @@ export const AgentsSection = ({
   Disponibilidad,
   LlamadasEnHold,
 }: PropsAgentsSection) => {
-
-    const calculateAgentPercent = (valueToCalculate: number) => {
-        const resultPercent = (AgentesDisponibles / TotalDeAgentesConectados) * 100
-    }
+  const calculateAgentPercent = (valueToCalculate: number) => {
+    const resultPercent = (AgentesDisponibles / TotalDeAgentesConectados) * 100;
+  };
 
   return (
     <>
       <Box
+        display="flex"
+        justify="center"
+        alignitems="center"
+        width="100%"
         flexDirection="column"
         gap="0.5rem"
         height="auto"
@@ -54,7 +57,15 @@ export const AgentsSection = ({
           {Protocolo}
         </Text>
       </Box>
-      <Box height="auto" gap="12px" width="160px" flexDirection="column">
+      <Box
+        height="auto"
+        gap="12px"
+        width="160px"
+        flexDirection="column"
+        display="flex"
+        justify="center"
+        alignitems="center"
+      >
         <Text fontWeight="600" fontSize="0.75rem">
           Total de agentes conectados
         </Text>
@@ -62,10 +73,14 @@ export const AgentsSection = ({
           width="72px"
           radius="50%"
           aspectratio="1 / 1"
-           backgroundcolor="#009A44"
+          backgroundcolor="#009A44"
           color="#fff"
           fontWeight="600"
           fontsize="1.25rem"
+          display="flex"
+          justify="center"
+          alignitems="center"
+          height="100%"
         >
           {TotalDeAgentesConectados}
         </Indicator>
@@ -123,6 +138,10 @@ export const AgentsSection = ({
         radius="6px"
         padding="0.5rem"
         gridareaBp2="5 / 1 / 6 / 3"
+        display="flex"
+        justify="center"
+        alignitems="center"
+        width="100%"
       >
         <Text fontSize="0.75rem" fontWeight="600">
           Disponibilidad

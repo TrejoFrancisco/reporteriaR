@@ -1,5 +1,5 @@
 import { Logs } from "@/src/Logs";
 
-export default function MonitoreoLogs() {
+export default async function MonitoreoLogs() {
   return <Logs />;
 }

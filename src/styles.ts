@@ -78,13 +78,6 @@ export const Container = styled.div<ContainerProps>`
   }
 `;
 
-Container.defaultProps = {
-  display: "flex",
-  width: "100%",
-  height: "100%",
-  justify: "center",
-  alignitems: "center",
-};
 export const Box = styled.div<BoxProps>`
   width: ${(props) => props.width};
   height: ${(props) => props.height};
@@ -142,13 +135,6 @@ export const Box = styled.div<BoxProps>`
     border-color: ${(props) => props.hoverbordercolor};
   }
 `;
-Box.defaultProps = {
-  display: "flex",
-  justify: "center",
-  alignitems: "center",
-  width: "100%",
-  height: "100%",
-};
 
 export const LinkGeneral = styled(Link)<BoxProps>`
   width: ${(props) => props.width};
@@ -191,13 +177,6 @@ export const LinkGeneral = styled(Link)<BoxProps>`
     scale: 1;
   }
 `;
-LinkGeneral.defaultProps = {
-  display: "flex",
-  justify: "center",
-  alignitems: "center",
-  width: "100%",
-  height: "100%",
-};
 
 export const Form = styled.form<FromProps>`
   width: ${(props) => props.width};
@@ -224,14 +203,6 @@ export const Form = styled.form<FromProps>`
   }
 `;
 
-Form.defaultProps = {
-  display: "flex",
-  justify: "center",
-  alignitems: "center",
-  width: "100%",
-  height: "100%",
-};
-
 export const ImageGeneral = styled(Image)<ImageProps>`
   display: ${(props) => props.display};
   justify-content: ${(props) => props.justify};
@@ -255,10 +226,6 @@ export const Figure = styled.figure<FigureProps>`
   font-size: 0;
 `;
 
-Figure.defaultProps = {
-  width: "100%",
-  height: "100%",
-};
 
 export const Title = styled.h1<TitleProps>`
   width: ${(props) => props.width};
@@ -481,13 +448,6 @@ export const Indicator = styled.div<BoxProps>`
   animation: ${pulseAnimation} 2s infinite;
 `;
 
-Indicator.defaultProps = {
-  display: "flex",
-  justify: "center",
-  alignitems: "center",
-  width: "100%",
-  height: "100%",
-};
 
 export const TextPulse = keyframes`
   0%,
@@ -643,20 +603,6 @@ export const AlertDialog = styled.div<BoxProps>`
   box-shadow: ${(props) => props.boxShadow};
 `;
 
-AlertDialog.defaultProps = {
-  display: "grid",
-  width: "100%",
-  maxwidth: "400px",
-  height: "auto",
-  justify: "space-between",
-  padding: "1rem",
-  boxShadow:
-    "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
-  position: "absolute",
-  radius: "8px",
-  columns: "10% 80% 10%",
-  alignitems: "center",
-};
 
 export const DatePickerGeneral = styled(DatePicker)({
   "& .MuiOutlinedInput-root": {

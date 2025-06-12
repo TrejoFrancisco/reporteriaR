@@ -3,11 +3,11 @@ import { LogsView } from "@/src/DashboardFenomeno/LogsView/LogsView";
 export default async function Logs({
   searchParams,
 }: {
-  params: { logs: string[] };
-  searchParams: { [key: string]: string | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const currentPage = searchParams.currentPage || "";
-  const order = searchParams.order || "";
+  const { currentPage = "1", order = "" } = await searchParams;
 
-  return <LogsView currenPage={currentPage} order={order} />;
+  return (
+    <LogsView currenPage={currentPage as string} order={order as string} />
+  );
 }

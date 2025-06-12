@@ -213,6 +213,8 @@ export const ModalAddUser = ({
           justify="space-between"
           maxheight="600px"
           flexwrap="wrap"
+          display="flex"
+          alignitems="center"
           onSubmit={handleSubmit(onSubmitUser)}
         >
           <Text
@@ -277,7 +279,13 @@ export const ModalAddUser = ({
           />
 
           {userToEdit && (
-            <Box height="auto" justify="end">
+            <Box
+              height="auto"
+              justify="end"
+              display="flex"
+              alignitems="center"
+              width="100%"
+            >
               <FormControlLabel
                 control={<CheckboxGeneral {...register("isChangePassword")} />}
                 label="¿Cambiar contraseña?"
@@ -305,7 +313,14 @@ export const ModalAddUser = ({
             id="outlined-adornment-confirmpassword"
           />
 
-          <Box height="auto" width="100%" gap="1rem">
+          <Box
+            height="auto"
+            width="100%"
+            gap="1rem"
+            display="flex"
+            justify="center"
+            alignitems="center"
+          >
             <ButtonSecondary
               onClick={() => {
                 setOpenModal(false);

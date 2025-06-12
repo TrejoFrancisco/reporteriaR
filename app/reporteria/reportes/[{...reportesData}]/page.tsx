@@ -6,13 +6,19 @@ import { SkeletonReport } from "@/src/Report/SkeletonReport";
 import { TableReports } from "@/src/Report/TableReports";
 import TableSkeleton from "@/src/Skeleton";
 
-export default function Report({ searchParams }: ReportProps) {
-  const reportId = searchParams.id || "";
-  const reportName = searchParams.reportName || "";
-  const startDate = searchParams.startDate;
-  const endDate = searchParams.endDate;
-  const typeDate = searchParams.typeDate || "";
-  const currentPage = searchParams.currentPage || "";
+export default async function Report({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const {
+    reportId = "1",
+    reportName = "",
+    currentPage = "",
+    typeDate = "",
+    startDate = "",
+    endDate = "",
+  } = await searchParams;
 
   return (
     <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
@@ -26,14 +32,17 @@ export default function Report({ searchParams }: ReportProps) {
         <FiltersInputs />
       </div>
 
-      <Suspense fallback={<TableSkeleton />} key={currentPage + reportId}>
+      <Suspense
+        fallback={<TableSkeleton />}
+        key={(currentPage as string) + (reportId as string)}
+      >
         <TableReports
-          currenPage={currentPage}
-          reportId={reportId}
-          reportName={reportName}
-          typeDate={typeDate}
-          endDate={endDate}
-          startDate={startDate}
+          currenPage={currentPage as string}
+          reportId={reportId as string}
+          reportName={reportName as string}
+          typeDate={typeDate as string}
+          endDate={endDate as string}
+          startDate={startDate as string}
         />
       </Suspense>
     </div>

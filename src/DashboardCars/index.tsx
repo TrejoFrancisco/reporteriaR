@@ -107,6 +107,10 @@ export default function DashboardCars() {
               color="#fff"
               fontWeight="600"
               fontsize="1.25rem"
+              display="flex"
+              justify="center"
+              alignitems="center"
+              height="100%"
             >
               {dataDashboard?.TotalDeAgentesConectados}
             </Indicator>
@@ -131,6 +135,10 @@ export default function DashboardCars() {
             radius="6px"
             padding="0.5rem"
             gridareaBp2="5 / 1 / 6 / 3"
+            display="flex"
+            justify="center"
+            alignitems="center"
+            width="100%"
           >
             <Text fontSize="0.75rem" fontWeight="600">
               Disponibilidad
@@ -173,6 +181,10 @@ export default function DashboardCars() {
                 radius="6px"
                 padding="0.5rem"
                 flexDirection="column"
+                display="flex"
+                justify="center"
+                alignitems="center"
+                width="100%"
                 {...backgroundACD(acd.id)}
               >
                 <Text color="#fff" textAlign="center">
@@ -194,6 +206,10 @@ export default function DashboardCars() {
                 radius="6px"
                 padding="0.5rem"
                 flexDirection="column"
+                display="flex"
+                justify="center"
+                alignitems="center"
+                width="100%"
                 border={`1px solid ${llamadaColor(llamada.id)}`}
               >
                 <Text

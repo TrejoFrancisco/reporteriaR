@@ -1,5 +1,4 @@
 import Image from "next/image";
-import LogoReto from "/public/logoRetoOficial.png";
 import { SectionForm } from "./SectionForm";
 import Link from "next/link";
 import { authOptions } from "@/src/lib/authOptions";
@@ -17,7 +16,7 @@ export default async function LoginAdmin() {
     <div className="min-h-screen w-full flex items-center justify-center bg-CompanyReto bg-cover bg-center bg-no-repeat">
       <div className="bg-white bg-opacity-90 p-8 rounded-lg shadow-lg w-full max-w-md">
         <div className="flex justify-center mb-8">
-          <Image src={LogoReto} alt="RETO Logo" className="h-16 w-auto" />
+          <Image src={"/logoRetoOficial.png"} alt="RETO Logo" width={200} height={110}/>
         </div>
         <h2 className="text-2xl font-bold text-center text-[#002077] mb-6">
           Bienvenido a Orion

@@ -38,7 +38,6 @@ export const ModalConfirmDelete = ({
       message: "Eliminando mensaje...",
     });
     const responseNextAuth = await deleteMessagePhonomenon(
-      session?.user.access_token as string,
       { id: messageID }
     );
 

@@ -20,10 +20,7 @@ export const LogsHistoryTable = async ({
     RowsPerPage: "10",
     Order: order,
   };
-  const listLogs: DataResponseLogs = await getListLogs(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
+  const listLogs: DataResponseLogs = await getListLogs(paramsToGetData);
 
   const dataHeader = [
     {

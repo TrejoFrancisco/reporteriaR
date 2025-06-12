@@ -4,13 +4,12 @@ import { Search } from "@/src/Search";
 import { Suspense } from "react";
 import TableSkeleton from "@/src/Skeleton";
 
-export default function Users({
+export default async function Users({
   searchParams,
 }: {
-  searchParams: { search?: string; currentPage?: string };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const search = searchParams?.search || "";
-  const currentPage = searchParams?.currentPage || "";
+  const { currentPage = "1", search = "" } = await searchParams;
 
   return (
     <div className="grid grid-rows-[auto_1fr] grid-cols-1 justify-center relative w-full h-full p-6">
@@ -35,8 +34,14 @@ export default function Users({
         <Search title="Buscar usuarios" />
       </div>
 
-      <Suspense fallback={<TableSkeleton />} key={currentPage + search}>
-        <ListUsers pageNumber={currentPage} search={search} />
+      <Suspense
+        fallback={<TableSkeleton />}
+        key={((search as string) + currentPage) as string}
+      >
+        <ListUsers
+          pageNumber={currentPage as string}
+          search={search as string}
+        />
       </Suspense>
     </div>
   );

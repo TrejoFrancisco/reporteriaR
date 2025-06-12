@@ -13,14 +13,12 @@ import { Suspense } from "react";
 //   }
 // );
 
-export default function Mensajes({
+export default async  function Mensajes({
   searchParams,
 }: {
-  params: { logs: string[] };
-  searchParams: { [key: string]: string | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const currentPage = searchParams.currentPage || "";
-  const order = searchParams.order || "";
+  const { currentPage = "1", order = "" } = await searchParams;
   return (
     <div className="w-full h-full flex flex-col gap-y-5">
       <div className="w-full h-auto flex items-end justify-between">
@@ -28,9 +26,18 @@ export default function Mensajes({
         <SectionButtons />
       </div>
 
-      <Suspense fallback={<TableSkeleton />} key={currentPage + order}>
-        <ContainerGrid order={order} pageNumber={currentPage} />
-        <MessageHistoryTable order={order} pageNumber={currentPage} />
+      <Suspense
+        fallback={<TableSkeleton />}
+        key={(currentPage as string) + (order as string)}
+      >
+        <ContainerGrid
+          order={order as string}
+          pageNumber={currentPage as string}
+        />
+        <MessageHistoryTable
+          order={order as string}
+          pageNumber={currentPage as string}
+        />
       </Suspense>
     </div>
   );

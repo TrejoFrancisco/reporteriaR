@@ -26,12 +26,11 @@ export const ProgressCircleMedium = ({
       height="auto"
       flexDirection="column"
       gap="8px"
+      display="flex"
+      justify="center"
+      alignitems="center"
     >
-      {title && (
-        <Text fontSize={titleFontSize ?? "1rem"}>
-          {title}
-        </Text>
-      )}
+      {title && <Text fontSize={titleFontSize ?? "1rem"}>{title}</Text>}
       <CircularProgress
         value={progress}
         variant="determinate"

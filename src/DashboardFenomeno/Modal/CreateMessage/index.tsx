@@ -51,10 +51,7 @@ export const ModalCreateMessage = ({
       typeIcon: "loading",
       message: "Creando mensaje...",
     });
-    const responseNextAuth = await createMessagePhonomenon(
-      session?.user.access_token as string,
-      data
-    );
+    const responseNextAuth = await createMessagePhonomenon(data);
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({
         open: true,
