@@ -10,6 +10,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
 import { getFilterReportData } from "../services/api/reports";
 import { PaginationReport } from "./PagintationReport";
+import { Button } from "@mui/material";
 
 export const TableReports = async ({
   typeDate,
@@ -18,7 +19,6 @@ export const TableReports = async ({
   endDate,
   currenPage,
 }: ReportViewProps) => {
-
   let listReports: null | ReportsFoundData = null;
   const data = await getServerSession(authOptions);
   if (typeDate)
@@ -36,7 +36,7 @@ export const TableReports = async ({
       param10: "",
       pageSize: "10",
       page: currenPage,
-    });   
+    });
 
   if (!typeDate) {
     return (
@@ -59,7 +59,10 @@ export const TableReports = async ({
   }
 
   return (
-    <div className="w-full self-start px-6 pt-3 rounded-xl hidden lg:grid grid-rows-[auto_1fr]  h-auto bg-white shadow-md overflow-auto">
+    <div className="w-full self-start p-6 rounded-xl hidden lg:grid grid-rows-[auto_1fr]  h-auto bg-white shadow-md overflow-auto gap-3">
+      <Button variant="contained" color="success" className="w-48">
+        Descargar Reporte
+      </Button>
       <Table
         aria-label="customized table"
         className="border-separate"

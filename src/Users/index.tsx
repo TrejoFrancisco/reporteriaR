@@ -10,8 +10,6 @@
 // import EditIcon from "@mui/icons-material/Edit";}
 // import AccountBoxIcon from "@mui/icons-material/AccountBox";
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "../lib/authOptions";
 
 // import {
 //   Container,
@@ -40,7 +38,6 @@ export const ListUsers = async ({
   pageNumber: string;
   search: string;
 }) => {
-  const data = await getServerSession(authOptions);
   const paramsToGetData = {
     PageNumber: pageNumber,
     RowsPerPage: 10,
@@ -48,7 +45,6 @@ export const ListUsers = async ({
   };
 
   const dataUsers: DataUsersResponse = await getDataUsers(
-    data?.user.access_token as string,
     paramsToGetData
   );
 

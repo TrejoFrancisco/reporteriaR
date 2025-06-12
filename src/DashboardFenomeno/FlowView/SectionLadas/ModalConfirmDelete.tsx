@@ -4,7 +4,6 @@ import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
 
 import { TertiaryButton } from "@/src/Button/Tertiary/TertiaryButton";
 import { InfoResponseCreateLada } from "./interfaces";
-import { useSession } from "next-auth/react";
 import { useRef, useState } from "react";
 import { deleteLada } from "@/src/services/api/phenomenon";
 import { AlertDialog } from "@/src/Alert";
@@ -18,7 +17,6 @@ export const ModalConfirmDelete = ({
   setOpenModalConfirm,
   text,
 }: PropsModalConfirm) => {
-  const { data: session } = useSession();
   const router = useRouter();
   const initialStateAlert = useRef({
     typeIcon: null,
@@ -33,20 +31,14 @@ export const ModalConfirmDelete = ({
     });
 
   const confirmDeleteLada = async () => {
-    const start = performance.now();
-
     setInfoResponseUpdateUser({
       open: true,
       typeIcon: "loading",
       message: "Eliminando lada...",
     });
-    const responseNextAuth = await deleteLada(
-      session?.user.access_token as string,
-      { id: ladaId }
-    );
+    const responseNextAuth = await deleteLada({ id: ladaId });
 
     if (!responseNextAuth) {
-      const end = performance.now();
       setInfoResponseUpdateUser({
         message: "No se pudo eliminar la Lada",
         typeIcon: "error",

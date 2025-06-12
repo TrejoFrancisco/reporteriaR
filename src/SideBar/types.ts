@@ -1,6 +1,7 @@
 export type SideBarProps = {
   openSideBar: boolean;
   setOpenSideBar: (open: boolean) => void;
+  menuData: Menu[];
 };
 
 export interface Menu {

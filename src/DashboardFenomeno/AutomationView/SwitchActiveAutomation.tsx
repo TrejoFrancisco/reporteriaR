@@ -40,10 +40,10 @@ export const SwitchActiveAutomation = ({
           : "Desactivando automatización...",
     });
 
-    const responseNextAuth = await activeAutomatizacion(
-      session?.user.access_token as string,
-      { PIESTATUS: status === 1 ? 0 : 1, PIIDAUTOMATIZACION: id }
-    );
+    const responseNextAuth = await activeAutomatizacion({
+      PIESTATUS: status === 1 ? 0 : 1,
+      PIIDAUTOMATIZACION: id,
+    });
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

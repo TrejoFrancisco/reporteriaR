@@ -3,7 +3,6 @@
 import { AlertDialog } from "@/src/Alert";
 import { updateMessagePhonomenon } from "@/src/services/api/phenomenon";
 import { SwitchGeneral } from "@/src/styles";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import React, { useRef, useState } from "react";
 import { InfoResponseUpdateMessagge } from "./interfaces";
@@ -28,7 +27,6 @@ export const SwitchActiveMessage = ({
       message: null,
       open: false,
     });
-  const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,10 +36,10 @@ export const SwitchActiveMessage = ({
       message: "Activando Mensaje...",
     });
 
-    const responseNextAuth = await updateMessagePhonomenon(
-      session?.user.access_token as string,
-      { id: messageId, estado: statusMessage ? 0 : 1 }
-    );
+    const responseNextAuth = await updateMessagePhonomenon({
+      id: messageId,
+      estado: statusMessage ? 0 : 1,
+    });
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

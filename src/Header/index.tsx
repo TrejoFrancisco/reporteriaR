@@ -1,74 +1,23 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import MenuIcon from "@mui/icons-material/Menu";
-import { signOut, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { SideBarMenu } from "@/src/SideBar";
-import { ContainerHeader } from "./styles";
 import { decryptString } from "../utils/encripted";
 import { tokenToObject } from "../utils/tokenToObject";
 import { Usuario } from "./types";
-import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
-import Fab from "@mui/material/Fab";
-import Tooltip from "@mui/material/Tooltip";
+import { getAllMenu } from "../services/api/menu";
+import { CloseSesion } from "./components/CloseSesion";
+import { BurgerMenu } from "./components/BurgerMenu";
 
-export const Header = () => {
-  const router = useRouter();
-  const { data: session } = useSession();
-  const [openSideBar, setOpenSideBar] = useState(false);
-
-  const userName = () => {
-    const decryptToken = decryptString(session?.user.access_token as string);
-    if (decryptToken) {
-      const infoUser = tokenToObject(decryptToken) as Usuario;
-      return infoUser.NOMBRE;
-    }
-  };
-
-  useEffect(() => {
-    if (session?.user.access_token) {
-      userName();
-    }
-  }, [session?.user.access_token]);
+export const Header = async () => {
+  const menuData = await getAllMenu();
 
   return (
-    <ContainerHeader>
-      <MenuIcon
-        style={{ color: "#2b4b8c", cursor: "pointer" }}
-        fontSize="large"
-        onClick={() => setOpenSideBar(true)}
-        sx={{
-          display: { xs: "flex", xl: "none" },
-        }}
-      />
-
-      <SideBarMenu openSideBar={openSideBar} setOpenSideBar={setOpenSideBar} />
-
+    <section className="h-16 w-full flex items-center justify-between px-3 bg-white/90 z-[2] fixed top-0 shadow-md lg:w-[calc(100%-300px)] lg:right-0 lg:justify-end">
+      <BurgerMenu menuData={menuData} />
       <div className="space-x-2">
-        <span className="font-bold inline-block text-gray-500">{userName()}</span>
-        <Tooltip title="Cerrar sesión" placement="bottom" arrow>
-          <Fab
-            onClick={() =>
-              signOut({ redirect: false }).then(() => router.push("/login"))
-            }
-            color="primary"
-            aria-label="add"
-            sx={{
-              aspectRatio: "1 / 1",
-              minHeight: 32,
-              height: 32,
-              width: 32,
-              backgroundColor: "#2B4B8C",
-              "&:hover": {
-                backgroundColor: "#1B2F6B",
-              },
-            }}
-          >
-            <PowerSettingsNewIcon />
-          </Fab>
-        </Tooltip>
+        <span className="font-bold inline-block text-gray-500">
+          {/* {userName()} */}
+          Admin2
+        </span>
+        <CloseSesion />
       </div>
-    </ContainerHeader>
+    </section>
   );
 };

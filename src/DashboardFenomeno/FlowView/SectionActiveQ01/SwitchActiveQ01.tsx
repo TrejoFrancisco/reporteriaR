@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { infoDataResponse } from "../interfaces";
@@ -30,7 +29,6 @@ export const SwitchActiveQ01 = ({
       message: null,
       open: false,
     });
-  const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,10 +38,7 @@ export const SwitchActiveQ01 = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateQ01(
-      session?.user.access_token as string,
-      { id: id }
-    );
+    const responseNextAuth = await updateQ01({ id: id });
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

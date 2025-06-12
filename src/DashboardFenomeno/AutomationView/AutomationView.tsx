@@ -9,9 +9,7 @@ import { SectionProtocolo } from "./SectionProtocolos";
  const AutomationView = async () => {
   const data = await getServerSession(authOptions);
 
-  const listAutomatizaciones: ApiResponse = await getAutomatizaciones(
-    data?.user.access_token as string
-  );
+  const listAutomatizaciones: ApiResponse = await getAutomatizaciones();
 
   if (!listAutomatizaciones) {
     return (

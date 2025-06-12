@@ -1,21 +1,31 @@
 import { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/axiosInstance";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/src/lib/authOptions";
 
 export const getDataReport = async (
-  token: string,
-  dataFilter: { PageNumber: string; RowsPerPage: number; Search: string }
+  PageNumber: string,
+  RowsPerPage: number,
+
 ) => {
+  const session = await getServerSession(authOptions);
+  const token = session?.user.access_token;
+
   try {
-    const response = await axiosInstance.get(webServicesUrls.report.all, {
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Bearer ${token}`,
-      },
-      params: dataFilter,
-    });
-    return response.data.data;
+    const response = await fetch(
+      `${webServicesUrls.report.all}?PageNumber=${PageNumber}&RowsPerPage=${RowsPerPage}`,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    const data = await response.json();
+    return data;
   } catch (error) {
+    console.error("Error al obtener los reportes", error);
     return null;
   }
 };

@@ -7,7 +7,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 
 import { useEffect, useRef, useState } from "react";
 import { createLada, getCars } from "@/src/services/api/phenomenon";
-import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
 import { ladaSchema } from "./validations";
@@ -17,7 +16,6 @@ import { InputSelect } from "@/src/Input/Select/InputSelect";
 import { StateAlert } from "@/src/interfaces";
 
 export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
-  const { data: session } = useSession();
   const router = useRouter();
   const initialStateAlert = useRef({
     typeIcon: null,
@@ -48,10 +46,7 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
       typeIcon: "loading",
       message: "Creando lada...",
     });
-    const responseNextAuth = await createLada(
-      session?.user.access_token as string,
-      data
-    );
+    const responseNextAuth = await createLada(data);
 
     if (!responseNextAuth) {
       const end = performance.now();
@@ -85,7 +80,7 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
   };
 
   const getListCar = async () => {
-    const response = await getCars(session?.user.access_token as string);
+    const response = await getCars();
     if (response) {
       setDataCar(response.data.Cars);
     }
@@ -93,7 +88,7 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
 
   useEffect(() => {
     getListCar();
-  }, [session?.user.access_token]);
+  }, []);
 
   const handleClose = (
     event: React.SyntheticEvent | Event,

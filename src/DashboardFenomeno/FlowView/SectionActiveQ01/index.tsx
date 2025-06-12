@@ -1,17 +1,11 @@
 import clsx from "clsx";
 import { getQ01 } from "@/src/services/api/phenomenon";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
 import { dataResponseQ01 } from "./interfaces";
 import { SwitchActiveQ01 } from "./SwitchActiveQ01";
 
 export const SectionActiveQ01 = async () => {
-  const data = await getServerSession(authOptions);
 
-  const dataQ01: dataResponseQ01 = await getQ01(
-    data?.user.access_token as string
-  );
-
+  const dataQ01: dataResponseQ01 = await getQ01();
 
   if (!dataQ01) {
     return (

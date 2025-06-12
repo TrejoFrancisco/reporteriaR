@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { InfoResponseUpdateFlujo } from "./interfaces";
@@ -30,7 +29,6 @@ export const SwitchActiveAlternatingFlow = ({
       message: null,
       open: false,
     });
-  const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,10 +38,7 @@ export const SwitchActiveAlternatingFlow = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateFlujosAlternos(
-      session?.user.access_token as string,
-      { id: id }
-    );
+    const responseNextAuth = await updateFlujosAlternos({ id: id });
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({
@@ -100,7 +95,7 @@ export const SwitchActiveAlternatingFlow = ({
       <AlertDialog
         open={infoResponseUpdateUser.open}
         text={infoResponseUpdateUser.message}
-        type={infoResponseUpdateUser.typeIcon }
+        type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}
       />
     </>

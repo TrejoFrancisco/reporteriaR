@@ -23,7 +23,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { creatUserSchema } from "./schema";
 import { encriptedString } from "@/src/utils/encripted";
 import { createUser, updateDataUser } from "@/src/services/api/users";
-import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
 import { getDataGrupo } from "@/src/services/api/group";
@@ -36,8 +35,6 @@ export const ModalAddUser = ({
   setUserToEdit,
   userToEdit,
 }: ModalFormProps) => {
-  const { data: session } = useSession();
-
   const [showPassword, setShowPassword] = useState(false);
   const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
   const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
@@ -73,18 +70,18 @@ export const ModalAddUser = ({
   });
 
   const getListGrop = useCallback(async () => {
-    const response = await getDataGrupo(session?.user.access_token as string);
+    const response = await getDataGrupo();
     if (response) {
       setTypeGroupData(response);
     }
-  }, [session?.user.access_token]);
+  }, []);
 
   const getListRoles = useCallback(async () => {
-    const response = await getDataRol(session?.user.access_token as string);
+    const response = await getDataRol();
     if (response) {
       setTypeRolData(response);
     }
-  }, [session?.user.access_token]);
+  }, []);
 
   const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
     setInfoResponseUpdateUser({
@@ -99,10 +96,7 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await updateDataUser(
-      session?.user.access_token as string,
-      updateData
-    );
+    const response = await updateDataUser(updateData);
 
     if (response) {
       setOpenModal(false);
@@ -139,10 +133,7 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await createUser(
-      session?.user.access_token as string,
-      updateData
-    );
+    const response = await createUser(updateData);
     if (response) {
       setOpenModal(false);
       router.refresh();
@@ -192,11 +183,9 @@ export const ModalAddUser = ({
   };
 
   useEffect(() => {
-    if (session?.user.access_token) {
-      getListGrop();
-      getListRoles();
-    }
-  }, [session?.user.access_token, getListRoles, getListGrop]);
+    getListGrop();
+    getListRoles();
+  }, []);
 
   useEffect(() => {
     if (userToEdit) {

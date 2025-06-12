@@ -15,7 +15,6 @@ export default async function MessageHistoryTable({
   order,
   pageNumber,
 }: PropsContainerGrid) {
-  const data = await getServerSession(authOptions);
   const paramsToGetData = {
     PageNumber: pageNumber,
     RowsPerPage: "10",
@@ -23,7 +22,6 @@ export default async function MessageHistoryTable({
   };
 
   const dataListMessage: MensajesData = await getDataNaturalPhonomenon(
-    data?.user.access_token as string,
     paramsToGetData
   );
 
@@ -118,14 +116,14 @@ export default async function MessageHistoryTable({
                   />
                 </TableCell>
                 <TableCell>
-                  <ButtonDeleteMessage messaggeID={message.ID}/>
+                  <ButtonDeleteMessage messaggeID={message.ID} />
                 </TableCell>
               </TableRow>
             </Grow>
           ))}
         </TableBody>
       </Table>
-      <PaginationMessage totalPages={dataListMessage.pt}/>
+      <PaginationMessage totalPages={dataListMessage.pt} />
     </div>
   );
 }

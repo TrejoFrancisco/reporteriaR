@@ -28,6 +28,7 @@ export const authOptions: AuthOptions = {
         };
 
         const response = await authenticationUser(encryptedData);
+        
         if (!response.status) {
           throw new Error(response.data.message);
         }

@@ -4,37 +4,26 @@
 // import IconButton from "@mui/material/IconButton";
 
 import { TableReports } from "@/src/Tables/Reports";
-import { DataReportResponse, ListResportsProps } from "./interfaces";
+import { ListResportsProps } from "./interfaces";
 import { ContainerGrid } from "./ContainerGrid";
-import { getServerSession } from "next-auth";
-import { authOptions } from "../lib/authOptions";
+import Button from "@mui/material/Button";
+
 import { getDataReport } from "../services/api/reports";
 
 export const ListReports = async ({
   pageNumber,
   search,
 }: ListResportsProps) => {
-
-  const data = await getServerSession(authOptions);
-  
-  const paramsToGetData = {
-    PageNumber: pageNumber,
-    RowsPerPage: 10,
-    Search: search,
-  };
-  const listReports: DataReportResponse = await getDataReport(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
+  const listReports = await getDataReport(pageNumber, 10);
 
   return (
     <>
-      <div className="w-full flex p-6 h-full bg-white shadow-md rounded-lg">
+      <div className="w-full flex p-6 h-full bg-white shadow-md rounded-lg flex-col">
+
         <TableReports
           pageNumber={pageNumber}
           search={search}
-          listReports={listReports}
-          
+          listReports={listReports?.data}
         />
         {/* <Tooltip title="Agregar un nuevo reporte" placement="top" arrow>
         <Fab

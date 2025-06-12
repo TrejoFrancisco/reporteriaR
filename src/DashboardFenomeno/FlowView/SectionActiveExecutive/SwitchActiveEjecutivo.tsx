@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { updateEjecutivoDirecto } from "@/src/services/api/phenomenon";
@@ -29,7 +28,6 @@ export const SwitchActiveEjecutivo = ({
       message: null,
       open: false,
     });
-  const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,10 +37,7 @@ export const SwitchActiveEjecutivo = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateEjecutivoDirecto(
-      session?.user.access_token as string,
-      { id: id }
-    );
+    const responseNextAuth = await updateEjecutivoDirecto({ id: id });
 
     if (!responseNextAuth) {
       const end = performance.now();

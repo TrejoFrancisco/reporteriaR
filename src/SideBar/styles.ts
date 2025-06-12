@@ -31,7 +31,7 @@ export const ContainerSideBar = styled.div<PropsContainerSideBar>`
   }
 
   ${mq[4]} {
-    left: -300px;
+    left: -308px;
   }
 `;
 

@@ -1,15 +1,11 @@
 import clsx from "clsx";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
 import { getSeguimientoSolicitudes } from "@/src/services/api/phenomenon";
 import { dataSeguimiento } from "./interfaces";
 import { SwitchActiveSeguimiento } from "./SwitchActiveSeguimiento";
 
 export const SectionRequestTracking = async () => {
-  const data = await getServerSession(authOptions);
-  const dataSeguimiento: dataSeguimiento = await getSeguimientoSolicitudes(
-    data?.user.access_token as string
-  );
+
+  const dataSeguimiento: dataSeguimiento = await getSeguimientoSolicitudes();
 
   if (!dataSeguimiento) {
     return (

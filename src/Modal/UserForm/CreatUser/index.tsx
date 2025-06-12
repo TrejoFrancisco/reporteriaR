@@ -5,12 +5,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
 import { ModalFormProps } from "../../interfaces";
-import {
-  Box,
-  Form,
-  Text,
-  CheckboxGeneral,
-} from "@/src/styles";
+import { Box, Form, Text, CheckboxGeneral } from "@/src/styles";
 
 import { ButtonPrimary } from "@/src/Button/Primary/ButtonPrimary";
 import { ButtonSecondary } from "@/src/Button/Secondary/ButtonSecondary";
@@ -39,7 +34,6 @@ export const ModalForm = ({
   infoResponseUpdateUser,
   disabledButton,
 }: ModalFormProps) => {
-  const { data: session } = useSession();
   const [showPassword, setShowPassword] = useState(false);
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const {
@@ -71,10 +65,7 @@ export const ModalForm = ({
       message: "Creando un nuevo ususario",
     });
 
-    const response = await createUser(
-      session?.user.access_token as string,
-      updateData
-    );
+    const response = await createUser(updateData);
     if (response) {
       setOpenModal(false);
       getDataUsers();
@@ -106,10 +97,7 @@ export const ModalForm = ({
       typeIcon: "loading",
       message: "Actualizando usuario",
     });
-    const response = await updateDataUser(
-      session?.user.access_token as string,
-      updateData
-    );
+    const response = await updateDataUser(updateData);
 
     if (response) {
       setOpenModal(false);
@@ -164,7 +152,7 @@ export const ModalForm = ({
         <Form
           width="100%"
           height="80%"
-           backgroundcolor="#fff"
+          backgroundcolor="#fff"
           radius="1.5rem"
           padding="1.5rem"
           maxwidth="600px"

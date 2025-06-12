@@ -3,15 +3,12 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import Grow from "@mui/material/Grow";
 import { ApiResponse, PropsContainerGrid } from "./interfaces";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
 import { getLadas } from "@/src/services/api/phenomenon";
 import { TableCell, TableRow } from "@mui/material";
 import { ButtonDeleteLada } from "./ButtonDeleteLada";
 import { PaginationLada } from "./PaginationLada";
 
 export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
-  const data = await getServerSession(authOptions);
   const paramsToGetData = {
     PageNumber: pageNumber,
     RowsPerPage: "10",
@@ -42,10 +39,7 @@ export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
     },
   ];
 
-  const dataLadas: ApiResponse = await getLadas(
-    data?.user.access_token as string,
-    paramsToGetData
-  );
+  const dataLadas: ApiResponse = await getLadas(paramsToGetData);
 
   if (!dataLadas) {
     return (

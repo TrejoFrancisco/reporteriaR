@@ -1,14 +1,13 @@
-import { authOptions } from "@/src/lib/authOptions";
+
 import { getFlujosAlternos } from "@/src/services/api/phenomenon";
 import clsx from "clsx";
-import { getServerSession } from "next-auth";
 import { dataResponseAlternatingFlow } from "./interfaces";
 import { SwitchActiveAlternatingFlow } from "./SwitchActiveAlternatingFlow";
 
 export const SectionAlternatingFlow = async () => {
-  const data = await getServerSession(authOptions);
+
   const listFlujosAlternos: dataResponseAlternatingFlow =
-    await getFlujosAlternos(data?.user.access_token as string);
+    await getFlujosAlternos();
 
   if (!listFlujosAlternos) {
     return (

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { SwitchGeneral } from "@/src/styles";
 import { AlertDialog } from "@/src/Alert";
@@ -26,7 +25,6 @@ export const SwitchActiveUser = ({
       message: null,
       open: false,
     });
-  const { data: session } = useSession();
   const router = useRouter();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,7 +36,6 @@ export const SwitchActiveUser = ({
     });
 
     const responseNextAuth = await updateUserStatus(
-      session?.user.access_token as string,
       { IDUserMod: userId, Activo: statusUser ? 0 : 1 }
     );
 

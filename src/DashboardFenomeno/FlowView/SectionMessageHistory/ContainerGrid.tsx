@@ -18,7 +18,6 @@ export const ContainerGrid = async ({
   };
 
   const dataListMessage: MensajesData = await getDataNaturalPhonomenon(
-    data?.user.access_token as string,
     paramsToGetData
   );
 

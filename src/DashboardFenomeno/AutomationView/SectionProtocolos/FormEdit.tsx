@@ -56,10 +56,7 @@ export const FormEdit = ({
       message: "Actualuzando valores de llamada...",
     });
 
-    const responseNextAuth = await editValuesAutomatizacion(
-      session?.user.access_token as string,
-      data
-    );
+    const responseNextAuth = await editValuesAutomatizacion(data);
 
     if (!responseNextAuth) {
       const end = performance.now();

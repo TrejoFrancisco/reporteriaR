@@ -1,15 +1,11 @@
 import clsx from "clsx";
 import { getListProtocolos } from "@/src/services/api/phenomenon";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
 import { SwitchActiveProtocolo } from "./SwitchActiveProtocolo";
 import { ApiResponse } from "./interfaces";
 
 export const SectionProtocolos = async () => {
-  const data = await getServerSession(authOptions);
-  const dataProtocolos: ApiResponse = await getListProtocolos(
-    data?.user.access_token as string
-  );
+
+  const dataProtocolos: ApiResponse = await getListProtocolos();
 
   if (!dataProtocolos) {
     return (

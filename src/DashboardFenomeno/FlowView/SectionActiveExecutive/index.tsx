@@ -1,17 +1,11 @@
 import clsx from "clsx";
 import { SwitchGeneral } from "@/src/styles";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/authOptions";
 import { getEjecutivoDirecto } from "@/src/services/api/phenomenon";
 import { dataResponseEjecutivo } from "./interfaces";
 import { SwitchActiveEjecutivo } from "./SwitchActiveEjecutivo";
 
 export const SectionActiveExecutive = async () => {
-  const data = await getServerSession(authOptions);
-
-  const dataEjecutivo: dataResponseEjecutivo = await getEjecutivoDirecto(
-    data?.user.access_token as string
-  );
+  const dataEjecutivo: dataResponseEjecutivo = await getEjecutivoDirecto();
   if (!dataEjecutivo) {
     return (
       <>
@@ -38,7 +32,11 @@ export const SectionActiveExecutive = async () => {
           >
             <label className="font-semibold">{ejecutivo.MENSAJE}</label>
 
-            <SwitchActiveEjecutivo id={ejecutivo.ID} name={ejecutivo.MENSAJE} status={ejecutivo.ESTATUS} />
+            <SwitchActiveEjecutivo
+              id={ejecutivo.ID}
+              name={ejecutivo.MENSAJE}
+              status={ejecutivo.ESTATUS}
+            />
           </div>
         ))}
       </div>
