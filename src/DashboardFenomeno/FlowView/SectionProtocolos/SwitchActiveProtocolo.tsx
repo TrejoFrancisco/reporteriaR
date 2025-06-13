@@ -7,6 +7,7 @@ import { SwitchGeneral } from "@/src/styles";
 import { InfoResponseUpdateProtocolo } from "./interfaces";
 import { updateStatusProtocolo } from "@/src/services/api/phenomenon";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveProtocolo = ({
   status,
@@ -28,6 +29,8 @@ export const SwitchActiveProtocolo = ({
     });
   const router = useRouter();
 
+  const { data: session } = useSession();
+
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
       open: true,
@@ -35,7 +38,10 @@ export const SwitchActiveProtocolo = ({
       message: "Activando Protocolo...",
     });
 
-    const responseNextAuth = await updateStatusProtocolo({ id: protocoloID });
+    const responseNextAuth = await updateStatusProtocolo(
+      { id: protocoloID },
+      session?.user.access_token as string
+    );
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

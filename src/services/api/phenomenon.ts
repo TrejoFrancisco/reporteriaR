@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/axiosInstance";
 import { authOptions } from "@/src/lib/authOptions";
+import axios from "axios";
 
 export const getDataNaturalPhonomenon = async (dataPaginator: {
   PageNumber: string;
@@ -24,14 +25,15 @@ export const getDataNaturalPhonomenon = async (dataPaginator: {
   }
 };
 
-export const createMessagePhonomenon = async (message: { mensaje: string }) => {
+export const createMessagePhonomenon = async (message: { mensaje: string }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.messages.create,
       message,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -41,14 +43,15 @@ export const createMessagePhonomenon = async (message: { mensaje: string }) => {
   }
 };
 
-export const deleteMessagePhonomenon = async (id: { id: number }) => {
+export const deleteMessagePhonomenon = async (id: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.messages.delete,
       id,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -61,14 +64,15 @@ export const deleteMessagePhonomenon = async (id: { id: number }) => {
 export const updateMessagePhonomenon = async (data: {
   id: number;
   estado: number;
-}) => {
+}, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.messages.update,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -115,14 +119,15 @@ export const getListProtocolos = async () => {
   }
 };
 
-export const updateStatusProtocolo = async (data: { id: number }) => {
+export const updateStatusProtocolo = async (data: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateProtocolos,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -148,14 +153,15 @@ export const getFlujosAlternos = async () => {
   }
 };
 
-export const updateFlujosAlternos = async (data: { id: number }) => {
+export const updateFlujosAlternos = async (data: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateFlujosAlternos,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -181,14 +187,15 @@ export const getQ01 = async () => {
   }
 };
 
-export const updateQ01 = async (data: { id: number }) => {
+export const updateQ01 = async (data: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateQ01Activo,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -214,14 +221,15 @@ export const getEjecutivoDirecto = async () => {
   }
 };
 
-export const updateEjecutivoDirecto = async (data: { id: number }) => {
+export const updateEjecutivoDirecto = async (data: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.ejecutivoDirecto,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -247,14 +255,15 @@ export const getSeguimientoSolicitudes = async () => {
   }
 };
 
-export const updateSeguimientoSolicitudes = async (data: { id: number }) => {
+export const updateSeguimientoSolicitudes = async (data: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.flow.updateSeguimientoSolicitudes,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -283,14 +292,15 @@ export const getAutomatizaciones = async () => {
 export const activeAutomatizacion = async (data: {
   PIIDAUTOMATIZACION: number;
   PIESTATUS: number;
-}) => {
+}, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.automation.toActive,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -308,14 +318,15 @@ export const editValuesAutomatizacion = async (data: {
   PIMAXCONTINUIDAD?: number;
   PIMINCONTINGENCIA?: number;
   PIMAXCONTINGENCIA?: number;
-}) => {
+}, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.automation.toActive,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -346,14 +357,15 @@ export const getLadas = async (dataPaginator: {
   }
 };
 
-export const deleteLada = async (id: { id: number }) => {
+export const deleteLada = async (id: { id: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.ladas.delete,
       id,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -363,14 +375,15 @@ export const deleteLada = async (id: { id: number }) => {
   }
 };
 
-export const createLada = async (data: { lada: string; car: number }) => {
+export const createLada = async (data: { lada: string; car: number }, token: string) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await axios.post(
       webServicesUrls.naturalPhonomenon.messages.create,
       data,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${token}`
         },
       }
     );

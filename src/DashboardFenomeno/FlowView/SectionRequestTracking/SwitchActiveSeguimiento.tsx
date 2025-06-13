@@ -8,6 +8,7 @@ import { SwitchGeneral } from "@/src/styles";
 import { infoDataResponse } from "../interfaces";
 import { updateSeguimientoSolicitudes } from "@/src/services/api/phenomenon";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveSeguimiento = ({
   status,
@@ -31,6 +32,7 @@ export const SwitchActiveSeguimiento = ({
     });
 
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -39,7 +41,7 @@ export const SwitchActiveSeguimiento = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateSeguimientoSolicitudes({ id: id });
+    const responseNextAuth = await updateSeguimientoSolicitudes({ id: id }, session?.user.access_token as string);
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

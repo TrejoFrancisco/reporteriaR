@@ -8,6 +8,7 @@ import { SwitchGeneral } from "@/src/styles";
 import { InfoResponseUpdateFlujo } from "./interfaces";
 import { updateFlujosAlternos } from "@/src/services/api/phenomenon";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveAlternatingFlow = ({
   status,
@@ -30,6 +31,7 @@ export const SwitchActiveAlternatingFlow = ({
       open: false,
     });
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -38,7 +40,7 @@ export const SwitchActiveAlternatingFlow = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateFlujosAlternos({ id: id });
+    const responseNextAuth = await updateFlujosAlternos({ id: id }, session?.user.access_token as string);
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

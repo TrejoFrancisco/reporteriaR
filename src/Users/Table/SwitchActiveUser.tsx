@@ -6,6 +6,7 @@ import { SwitchGeneral } from "@/src/styles";
 import { AlertDialog } from "@/src/Alert";
 import { updateUserStatus } from "@/src/services/api/users";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveUser = ({
   userId,
@@ -26,6 +27,7 @@ export const SwitchActiveUser = ({
       open: false,
     });
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -36,13 +38,22 @@ export const SwitchActiveUser = ({
     });
 
     const responseNextAuth = await updateUserStatus(
-      { IDUserMod: userId, Activo: statusUser ? 0 : 1 }
+      {
+        IDUserMod: userId,
+        Activo: statusUser ? 0 : 1,
+      },
+      session?.user.access_token as string
     );
+
+    console.log(responseNextAuth);
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({
         open: true,
-        message: "No se pudo activar usuario",
+        message:
+          statusUser === 0
+            ? "No se pudo activar usuario"
+            : "No se pudo desactivar usuario",
         typeIcon: "error",
       });
       return;

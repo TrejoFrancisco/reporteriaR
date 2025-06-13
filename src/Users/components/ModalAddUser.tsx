@@ -28,6 +28,7 @@ import { useRouter } from "next/navigation";
 import { getDataGrupo } from "@/src/services/api/group";
 import { getDataRol } from "@/src/services/api/role";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const ModalAddUser = ({
   openModal,
@@ -46,6 +47,7 @@ export const ModalAddUser = ({
     message: null,
     open: false,
   });
+  const { data: session } = useSession();
 
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<StateAlert>({
@@ -70,14 +72,14 @@ export const ModalAddUser = ({
   });
 
   const getListGrop = useCallback(async () => {
-    const response = await getDataGrupo();
+    const response = await getDataGrupo(session?.user.access_token as string);
     if (response) {
       setTypeGroupData(response);
     }
   }, []);
 
   const getListRoles = useCallback(async () => {
-    const response = await getDataRol();
+    const response = await getDataRol(session?.user.access_token as string);
     if (response) {
       setTypeRolData(response);
     }
@@ -96,7 +98,7 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await updateDataUser(updateData);
+    const response = await updateDataUser(updateData, session?.user.access_token as string);
 
     if (response) {
       setOpenModal(false);
@@ -133,7 +135,7 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await createUser(updateData);
+    const response = await createUser(updateData, session?.user.access_token as string);
     if (response) {
       setOpenModal(false);
       router.refresh();

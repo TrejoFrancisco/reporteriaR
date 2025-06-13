@@ -10,6 +10,7 @@ import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
 import { PropsModalConfirm } from "./interfaces";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const ModalConfirmDelete = ({
   ladaId,
@@ -29,6 +30,7 @@ export const ModalConfirmDelete = ({
       message: null,
       open: false,
     });
+     const { data: session } = useSession();
 
   const confirmDeleteLada = async () => {
     setInfoResponseUpdateUser({
@@ -36,7 +38,7 @@ export const ModalConfirmDelete = ({
       typeIcon: "loading",
       message: "Eliminando lada...",
     });
-    const responseNextAuth = await deleteLada({ id: ladaId });
+    const responseNextAuth = await deleteLada({ id: ladaId },  session?.user.access_token as string);
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

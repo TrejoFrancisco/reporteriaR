@@ -14,9 +14,11 @@ import { CarInfomation, FormLada, PropsModal } from "./interfaces";
 import { InfoResponseCreateLada } from "../interfaces";
 import { InputSelect } from "@/src/Input/Select/InputSelect";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
   const router = useRouter();
+  const { data: session } = useSession();
   const initialStateAlert = useRef({
     typeIcon: null,
     message: null,
@@ -46,7 +48,7 @@ export const ModalCreateLada = ({ openModal, setOpenaModal }: PropsModal) => {
       typeIcon: "loading",
       message: "Creando lada...",
     });
-    const responseNextAuth = await createLada(data);
+    const responseNextAuth = await createLada(data, session?.user.access_token as string);
 
     if (!responseNextAuth) {
       const end = performance.now();

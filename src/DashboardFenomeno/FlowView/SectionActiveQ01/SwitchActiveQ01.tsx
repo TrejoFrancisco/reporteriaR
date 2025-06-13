@@ -8,6 +8,7 @@ import { SwitchGeneral } from "@/src/styles";
 import { infoDataResponse } from "../interfaces";
 import { updateQ01 } from "@/src/services/api/phenomenon";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveQ01 = ({
   status,
@@ -30,6 +31,7 @@ export const SwitchActiveQ01 = ({
       open: false,
     });
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -38,7 +40,10 @@ export const SwitchActiveQ01 = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateQ01({ id: id });
+    const responseNextAuth = await updateQ01(
+      { id: id },
+      session?.user.access_token as string
+    );
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

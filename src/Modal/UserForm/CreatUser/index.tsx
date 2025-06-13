@@ -50,6 +50,7 @@ export const ModalForm = ({
       isChangePassword: true,
     },
   });
+  const { data: session } = useSession();
 
   const onSubmitCreateUser = async (data: DataFormCreatUser) => {
     setLoadingAlert(true);
@@ -65,7 +66,7 @@ export const ModalForm = ({
       message: "Creando un nuevo ususario",
     });
 
-    const response = await createUser(updateData);
+    const response = await createUser(updateData, session?.user.access_token as string);
     if (response) {
       setOpenModal(false);
       getDataUsers();
@@ -97,7 +98,7 @@ export const ModalForm = ({
       typeIcon: "loading",
       message: "Actualizando usuario",
     });
-    const response = await updateDataUser(updateData);
+    const response = await updateDataUser(updateData, session?.user.access_token as string);
 
     if (response) {
       setOpenModal(false);

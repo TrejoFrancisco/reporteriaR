@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import React, { useRef, useState } from "react";
 import { InfoResponseUpdateMessagge } from "./interfaces";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveMessage = ({
   messageId,
@@ -28,6 +29,7 @@ export const SwitchActiveMessage = ({
       open: false,
     });
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -36,10 +38,13 @@ export const SwitchActiveMessage = ({
       message: "Activando Mensaje...",
     });
 
-    const responseNextAuth = await updateMessagePhonomenon({
-      id: messageId,
-      estado: statusMessage ? 0 : 1,
-    });
+    const responseNextAuth = await updateMessagePhonomenon(
+      {
+        id: messageId,
+        estado: statusMessage ? 0 : 1,
+      },
+      session?.user.access_token as string
+    );
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

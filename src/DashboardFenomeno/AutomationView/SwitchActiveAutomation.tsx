@@ -43,7 +43,7 @@ export const SwitchActiveAutomation = ({
     const responseNextAuth = await activeAutomatizacion({
       PIESTATUS: status === 1 ? 0 : 1,
       PIIDAUTOMATIZACION: id,
-    });
+    }, session?.user.access_token as string);
 
     if (!responseNextAuth) {
       setInfoResponseUpdateUser({

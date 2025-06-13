@@ -7,6 +7,7 @@ import { AlertDialog } from "@/src/Alert";
 import { SwitchGeneral } from "@/src/styles";
 import { updateEjecutivoDirecto } from "@/src/services/api/phenomenon";
 import { StateAlert } from "@/src/interfaces";
+import { useSession } from "next-auth/react";
 
 export const SwitchActiveEjecutivo = ({
   status,
@@ -29,6 +30,7 @@ export const SwitchActiveEjecutivo = ({
       open: false,
     });
   const router = useRouter();
+  const { data: session } = useSession();
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     setInfoResponseUpdateUser({
@@ -37,7 +39,10 @@ export const SwitchActiveEjecutivo = ({
       message: `Activando ${name}`,
     });
 
-    const responseNextAuth = await updateEjecutivoDirecto({ id: id });
+    const responseNextAuth = await updateEjecutivoDirecto(
+      { id: id },
+      session?.user.access_token as string
+    );
 
     if (!responseNextAuth) {
       const end = performance.now();
