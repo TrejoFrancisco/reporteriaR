@@ -1,11 +1,12 @@
 
+import axios from "axios";
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/axiosInstance";
 
 
 export const getDataDashboard = async (token: string) => {
   try {
-    const response = await axiosInstance.get(webServicesUrls.dashboard.infoAll, {
+    const response = await axios.get(webServicesUrls.dashboard.infoAll, {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: `Bearer ${token}`,
@@ -14,6 +15,8 @@ export const getDataDashboard = async (token: string) => {
     
     return response.data.data;
   } catch (error) {
+    console.log(error);
+    
     return null;
   }
 };
