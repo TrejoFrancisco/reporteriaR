@@ -27,7 +27,7 @@ export const GeneralIndicatorSection = ({ id, text, value }: DataIVR) => {
       )}
     >
       <span
-        className={clsx("text-lg font-semibold text-gray-700", {
+        className={clsx("text-lg font-semibold text-gray-700 text-center", {
           "text-white": id === 6,
         })}
       >
