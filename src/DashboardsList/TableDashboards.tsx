@@ -40,7 +40,7 @@ export const TableDashboards = async ({
     },
     {
       id: 2,
-      title: "Nombre de dashboarde",
+      title: "Nombre de dashboard",
     },
     {
       id: 3,

@@ -36,7 +36,7 @@ export const SideBarMenu = ({
   return (
     <div
       className={clsx(
-        "w-full h-screen flex bg-[#1b2f6b] absolute p-5 flex-col items-center justify-start transition-none ease-out z-[5] top-0 sm:w-[300px] xl:-left-[300px]",
+        "w-full h-screen flex bg-[#1b2f6b] absolute p-5 flex-col items-center justify-start transition-all ease-out z-[5] top-0 sm:w-[300px] xl:-left-[300px]",
         {
           "left-0": openSideBar,
           "left-[-100%]": !openSideBar,

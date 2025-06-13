@@ -66,8 +66,6 @@ export const SectionForm = () => {
       message: "Usuario autenticado correctamente",
       typeIcon: "success",
     });
-
-    setTimeout(() => router.push("/reporteria/reportes?currentPage=1"), 1000);
   };
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 

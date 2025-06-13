@@ -12,15 +12,15 @@ const theme = createTheme({
   typography: {
     fontFamily: soucer_sans.style.fontFamily,
   },
-  breakpoints: {
-    values: {
-      xs: 320,
-      sm: 480,
-      md: 768,
-      lg: 976,
-      xl: 1280,
-    },
-  },
+  // breakpoints: {
+  //   values: {
+  //     xs: 320,
+  //     sm: 480,
+  //     md: 768,
+  //     lg: 976,
+  //     xl: 1280,
+  //   },
+  // },
 
   palette: {
     primary: {

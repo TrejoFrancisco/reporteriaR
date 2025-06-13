@@ -32,11 +32,14 @@ export const downloadReport = async (
       }
     );
 
-    return response.data;
+    console.log(response);
+    
+
+
+
+    return response;
   } catch (error) {
     const errorData = error as AxiosError;
-    console.log(errorData);
-
     return null;
   }
 };

@@ -19,7 +19,7 @@ export const HeaderFenomeno = () => {
         </span>
 
         <span className="block text-start text-gray-500">
-          Se muestran la automitzación
+          Se muestran la automatización
         </span>
       </div>
     </div>
