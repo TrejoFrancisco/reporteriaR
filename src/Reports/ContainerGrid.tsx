@@ -1,15 +1,15 @@
-import Pagination from "@mui/material/Pagination";
+
 import { TableProps } from "./interfaces";
 import Grow from "@mui/material/Grow";
 import { ReportDetailLink } from "./ReportDetailLink";
+import { PaginationGeneral } from "../Pagination";
 
 export const ContainerGrid = async ({
   pageNumber,
-  listReports
+  listReports,
 }: TableProps) => {
-
   return (
-    <div className="w-full flex justify-evenly flex-wrap px-6 b2g-slate-500 gap-y-4 items-start lg:hidden">
+    <div className="w-full flex justify-evenly flex-wrap px-6 gap-y-4 items-start lg:hidden">
       {listReports?.Reportes?.map((report, index) => (
         <Grow
           key={report.FIIDREPORTE}
@@ -62,12 +62,7 @@ export const ContainerGrid = async ({
       ))}
 
       <div className="w-full h-20 flex justify-center items-center">
-        <Pagination
-          count={listReports?.TotalPages}
-          // onChange={handleChange}
-          page={Number(pageNumber)}
-          color="secondary"
-        />
+        <PaginationGeneral totalPages={listReports?.TotalPages || 0} />
       </div>
     </div>
   );

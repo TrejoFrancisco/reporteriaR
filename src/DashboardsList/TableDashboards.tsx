@@ -10,6 +10,7 @@ import { DashboardDetailLink } from "./DashboardDetailLink";
 import { getServerSession } from "next-auth";
 import { getDashboardList } from "../services/api/dashboards";
 import { authOptions } from "../lib/authOptions";
+import { PaginationGeneral } from "../Pagination";
 
 export const TableDashboards = async ({
   pageNumber,
@@ -139,7 +140,7 @@ export const TableDashboards = async ({
                   <DashboardDetailLink
                     dashboardName={
                       dashboard.FIIDDASHBOARD === 1
-                        ? ` /reporteria/dashboards/${dashboard.PATH}`
+                        ? `/reporteria/dashboards/${dashboard.PATH}`
                         : `/dashboardnacional`
                     }
                   />
@@ -150,12 +151,7 @@ export const TableDashboards = async ({
         </TableBody>
       </Table>
       <div className="w-full h-16 flex justify-center items-end">
-        <Pagination
-          count={dahsboardList?.TotalPages}
-          // onChange={handleChange}
-          page={Number(pageNumber)}
-          color="secondary"
-        />
+        <PaginationGeneral totalPages={dahsboardList.TotalPages} />
       </div>
     </div>
   );

@@ -18,8 +18,7 @@ export const ListReports = async ({
 
   return (
     <>
-      <div className="w-full flex p-6 h-full bg-white shadow-md rounded-lg flex-col">
-
+      <div className="w-full lg:flex p-6 h-full bg-white shadow-md rounded-lg flex-col hidden">
         <TableReports
           pageNumber={pageNumber}
           search={search}
@@ -48,7 +47,7 @@ export const ListReports = async ({
       <ContainerGrid
         pageNumber={pageNumber}
         search={search}
-        listReports={listReports}
+        listReports={listReports?.data}
       />
     </>
   );
