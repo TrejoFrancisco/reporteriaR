@@ -9,10 +9,11 @@ import logoCfe from "@/src/images/logoCFE.png";
 import { IVRData } from "../DashboardCars/interfaces";
 import { getDataDashboard } from "../services/api/dashboards";
 import { GeneralIndicatorSection } from "../DashboardCars/GeneralIndicatorSection";
+import { dataDasboard } from "../constants/dataDashboard";
 
 export default function DashboardViewCars() {
   const { data: session } = useSession();
-  const [dataDashboard, setDataDashboard] = useState<IVRData | null>(null);
+  const [dataDashboard, setDataDashboard] = useState<IVRData | null>(dataDasboard);
   const [isFetching, setIsFetching] = useState(false);
 
   const getAllInfoDashboard = async () => {
@@ -40,7 +41,7 @@ export default function DashboardViewCars() {
     const fetchData = async () => {
       if (!isCancelled) {
         await getAllInfoDashboard();
-        setTimeout(fetchData, 10000); 
+        setTimeout(fetchData, 10000);
       }
     };
 
@@ -88,13 +89,13 @@ export default function DashboardViewCars() {
         }
       })}
 
-      {dataDashboard?.illaACD && (
+   
         <GeneralIndicatorSection
-          id={dataDashboard?.illaACD}
+          id={dataDashboard?.illaACD as number}
           text="ILLA ACD"
           value={`${dataDashboard?.illaACD}%`}
         />
-      )}
+     
 
       {dataDashboard?.infoLLamadas && (
         <>

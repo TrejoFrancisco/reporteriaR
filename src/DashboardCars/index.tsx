@@ -14,10 +14,11 @@ import { getDataDashboard } from "../services/api/dashboards";
 import { GeneralIndicatorSection } from "./GeneralIndicatorSection";
 import { backgroundACD, colorAgentes, llamadaColor } from "./utils";
 import { formatNumberWithCommas } from "../utils/formatNumber";
+import { dataDasboard } from "../constants/dataDashboard";
 
 export default function DashboardCars() {
   const { data: session } = useSession();
-  const [dataDashboard, setDataDashboard] = useState<IVRData | null>(null);
+  const [dataDashboard, setDataDashboard] = useState<IVRData | null>(dataDasboard);
   const [isFetching, setIsFetching] = useState(false);
 
   const getAllInfoDashboard = async () => {
