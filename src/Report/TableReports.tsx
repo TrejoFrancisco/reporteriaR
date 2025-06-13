@@ -10,7 +10,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
 import { getFilterReportData } from "../services/api/reports";
 import { PaginationReport } from "./PagintationReport";
-import { Button } from "@mui/material";
+import { ButtonDownloadExcel } from "./ButtonDownloadExcel";
 
 export const TableReports = async ({
   typeDate,
@@ -60,9 +60,14 @@ export const TableReports = async ({
 
   return (
     <div className="w-full self-start p-6 rounded-xl hidden lg:grid grid-rows-[auto_1fr]  h-auto bg-white shadow-md overflow-auto gap-3">
-      <Button variant="contained" color="success" className="w-48">
-        Descargar Reporte
-      </Button>
+      <ButtonDownloadExcel
+        currenPage={currenPage}
+        reportId={reportId}
+        reportName=""
+        typeDate={typeDate}
+        endDate={endDate}
+        startDate={startDate}
+      />
       <Table
         aria-label="customized table"
         className="border-separate"
