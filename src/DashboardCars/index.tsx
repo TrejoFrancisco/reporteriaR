@@ -17,7 +17,6 @@ import { formatNumberWithCommas } from "../utils/formatNumber";
 
 export default function DashboardCars() {
   const { data: session } = useSession();
-
   const [dataDashboard, setDataDashboard] = useState<IVRData | null>(null);
   const [isFetching, setIsFetching] = useState(false);
 
@@ -25,25 +24,37 @@ export default function DashboardCars() {
     if (isFetching) return;
 
     setIsFetching(true);
-    const response = await getDataDashboard(
-      session?.user.access_token as string
-    );
 
-    if (response) {
-      setDataDashboard(response);
-      return;
+    try {
+      const response = await getDataDashboard(
+        session?.user.access_token as string
+      );
+      if (response) {
+        setDataDashboard(response);
+      }
+    } catch (error) {
+      console.error("Error al obtener datos del dashboard:", error);
+    } finally {
+      setIsFetching(false);
     }
-
-    setIsFetching(false);
   };
 
   useEffect(() => {
-    if (session?.user.access_token) {
-      getAllInfoDashboard();
-      const interval = setInterval(getAllInfoDashboard, 10000);
-      return () => clearInterval(interval);
-    }
-  }, [session?.user.access_token]);
+    let isCancelled = false;
+
+    const fetchData = async () => {
+      if (!isCancelled) {
+        await getAllInfoDashboard();
+        setTimeout(fetchData, 10000);
+      }
+    };
+
+    fetchData();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   return (
     <Modal open={true} sx={{ zIndex: "3", overflow: "auto" }}>
