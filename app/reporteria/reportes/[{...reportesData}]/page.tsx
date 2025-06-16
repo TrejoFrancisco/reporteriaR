@@ -12,7 +12,7 @@ export default async function Report({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const {
-    reportId = "1",
+    reportId = "",
     reportName = "",
     currentPage = "",
     typeDate = "",

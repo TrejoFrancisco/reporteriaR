@@ -45,18 +45,13 @@ export const ButtonDownloadExcel = ({
       message: "Descargando reporte...",
     });
 
+    console.log(session);
+    
+
     const data = {
       PIIDREPORTE: reportId,
-      PARAMETRO1: "",
-      PARAMETRO2: "",
-      PARAMETRO3: "",
-      PARAMETRO4: "",
-      PARAMETRO5: "",
-      PARAMETRO6: "",
-      PARAMETRO7: "",
-      PARAMETRO8: "",
-      PARAMETRO9: "",
-      PARAMETRO10: "",
+      PARAMETRO1: startDate,
+      PARAMETRO2: endDate,
       PageNumber: currenPage,
       PageSize: "10",
     };

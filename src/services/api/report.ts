@@ -7,14 +7,6 @@ export const downloadReport = async (
     PIIDREPORTE?: string;
     PARAMETRO1?: string;
     PARAMETRO2?: string;
-    PARAMETRO3: string;
-    PARAMETRO4: string;
-    PARAMETRO5: string;
-    PARAMETRO6: string;
-    PARAMETRO7: string;
-    PARAMETRO8: string;
-    PARAMETRO9: string;
-    PARAMETRO10: string;
     PageNumber?: string;
     PageSize?: string;
   }
@@ -31,13 +23,19 @@ export const downloadReport = async (
         params: dataFilter,
       }
     );
+    const blob = response.data.blob();
 
-    console.log(response);
+    console.log(blob);
     
-
-
-
-    return response;
+    // const url = window.URL.createObjectURL(blob);
+    // const link = document.createElement("a");
+    // link.href = url;
+    // link.download = "reporte.xlsx";
+    // document.body.appendChild(link);
+    // link.click();
+    // document.body.removeChild(link);
+    // window.URL.revokeObjectURL(url);
+    // return response;
   } catch (error) {
     const errorData = error as AxiosError;
     return null;

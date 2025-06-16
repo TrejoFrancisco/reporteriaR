@@ -48,6 +48,8 @@ export const getFilterReportData = async (
     pageSize?: string;
   }
 ) => {
+
+  console.log("parametros", dataFilter);
   try {
     const response = await axiosInstance.post(
       webServicesUrls.report.filter,
@@ -60,10 +62,16 @@ export const getFilterReportData = async (
       }
     );
 
+
+    
+    console.log("respuesta", response.data);
     return response.data;
+
+
+
   } catch (error) {
     const errorData = error as AxiosError;
-    console.log(errorData);
+    console.log(errorData.response);
 
     return null;
   }

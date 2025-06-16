@@ -7,7 +7,7 @@ export const ReportDetailLink = ({ reportName, id }: ReportDetailLinkProps) => {
     <Link
       href={{
         pathname: `/reporteria/reportes/reporte`,
-        query: { reportName: reportName, id: id },
+        query: { reportName: reportName, reportId: id },
       }}
     >
       <LaunchIcon sx={{ color: "rgb(91, 160, 195)", width: 24, height: 24 }} />

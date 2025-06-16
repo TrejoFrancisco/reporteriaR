@@ -28,7 +28,7 @@ export const SwitchActiveSeguimiento = ({
     useState<StateAlert>({
       typeIcon: null,
       message: null,
-      open: true,
+      open: false,
     });
 
   const router = useRouter();
