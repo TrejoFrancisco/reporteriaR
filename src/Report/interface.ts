@@ -32,6 +32,11 @@ export interface ReportViewProps extends DateDataReport {
   reportId: string;
   reportName: string;
   currenPage: string;
+
+}
+
+export interface ButtonDownloadProps extends ReportViewProps {
+  token: string;
 }
 
 export interface infoPagination {

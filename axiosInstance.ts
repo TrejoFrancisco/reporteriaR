@@ -23,16 +23,16 @@ axiosInstance.interceptors.response.use(
   }
 );
 
-axiosInstance.interceptors.request.use(
-  async (config) => {
-    const session = await getServerSession(authOptions);
-    const token = session?.user.access_token;
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+// axiosInstance.interceptors.request.use(
+//   async (config) => {
+//     const session = await getServerSession(authOptions);
+//     const token = session?.user.access_token;
+//     if (token) {
+//       config.headers.Authorization = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
 
 export default axiosInstance;

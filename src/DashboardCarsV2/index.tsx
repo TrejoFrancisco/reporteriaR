@@ -10,6 +10,14 @@ import { ProgressCircleMedium } from "../ProgressCircle/Medium";
 
 export const DashboardCars = async () => {
   const colorVerde = "green-500";
+
+  const data = {
+    fecha: "masrtes 08 de cotubre, 2024 14:10:17",
+    dataIlla: [
+      {title: "ILLA TOTAL", totalLLamadas: 98331, }
+    ]
+
+  }
   return (
     <div className="grid z-10 bg-gray-100 w-full h-full absolute left-0 top-0 p-6 gap-4 overflow-auto md:grid-cols-2 md:grid-rows-[112px_388px_276px_184px_556px_395px_384px] xl:grid-cols-11 xl:grid-rows-[80px_204px_140px_auto]">
       <div className="flex bg-white p-4 mb-4 justify-between items-center shadow-md w-full flex-col h-40 rounded-lg md:flex-row flex-wrap md:h-28 md:col-span-2 xl:col-span-11 xl:h-20">

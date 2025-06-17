@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import { StateAlert } from "../interfaces";
 import { Button } from "@mui/material";
-import { ReportViewProps } from "./interface";
+import { ButtonDownloadProps, ReportViewProps } from "./interface";
 import { AlertDialog } from "../Alert";
 import { downloadReport } from "../services/api/report";
 import { useSession } from "next-auth/react";
@@ -14,13 +14,15 @@ export const ButtonDownloadExcel = ({
   startDate,
   endDate,
   currenPage,
-}: ReportViewProps) => {
+  token,
+  reportName
+}: ButtonDownloadProps) => {
   const initialStateAlert = useRef({
     typeIcon: null,
     message: null,
     open: false,
   });
-  const { data: session } = useSession();
+
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<StateAlert>({
       typeIcon: null,
@@ -45,9 +47,6 @@ export const ButtonDownloadExcel = ({
       message: "Descargando reporte...",
     });
 
-    console.log(session);
-    
-
     const data = {
       PIIDREPORTE: reportId,
       PARAMETRO1: startDate,
@@ -56,7 +55,8 @@ export const ButtonDownloadExcel = ({
       PageSize: "10",
     };
     const responseNextAuth = await downloadReport(
-      session?.user.access_token as string,
+      token,
+      reportName,
       data
     );
 

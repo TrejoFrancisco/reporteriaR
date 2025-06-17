@@ -18,6 +18,7 @@ export const TableReports = async ({
   startDate,
   endDate,
   currenPage,
+  reportName
 }: ReportViewProps) => {
   let listReports: null | ReportsFoundData = null;
   const data = await getServerSession(authOptions);
@@ -63,10 +64,12 @@ export const TableReports = async ({
       <ButtonDownloadExcel
         currenPage={currenPage}
         reportId={reportId}
-        reportName=""
+        reportName={reportName}
         typeDate={typeDate}
         endDate={endDate}
         startDate={startDate}
+        token={data?.user.access_token as string}
+
       />
       <Table
         aria-label="customized table"
