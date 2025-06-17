@@ -1,6 +1,7 @@
 import { webServicesUrls } from "./urls";
 import { DataFormCreatUser } from "@/src/Modal/UserForm/interfaces";
-import axiosInstance from "@/axiosInstance";
+import axiosInstance from "@/src/lib/axiosInstance";
+import clientInstance from "@/src/lib/clientInstance";
 import axios, { AxiosError } from "axios";
 
 export const getDataUsers = async (dataPaginator: {
@@ -27,31 +28,33 @@ export const updateUserStatus = async (dataUser: {
 }, token: string) => {
   
   try {
-    const response = await axios.post(
+    const response = await clientInstance.post(
       webServicesUrls.users.update,
       dataUser,
       {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
+          // "Authorization": `Bearer ${token}`
         },
       }
     );
     return response.data;
   } catch (error) {
+    console.log("Error al actualizar status de usuario", error as AxiosError);
+    
     return null;
   }
 };
 
 export const createUser = async (userData: DataFormCreatUser, token: string) => {
   try {
-    const response = await axios.post(
+    const response = await axiosInstance.post(
       webServicesUrls.users.create,
       userData,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Authorization": `Bearer ${token}`
+          // "Authorization": `Bearer ${token}`
         },
       }
     );
@@ -63,13 +66,13 @@ export const createUser = async (userData: DataFormCreatUser, token: string) => 
 
 export const updateDataUser = async (userData: DataFormCreatUser, token : string) => {
   try {
-    const response = await axios.post(
+    const response = await clientInstance.post(
       webServicesUrls.users.update,
       userData,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Authorization": `Bearer ${token}`
+          // "Authorization": `Bearer ${token}`
         },
       }
     );

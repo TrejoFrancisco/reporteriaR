@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
-import axiosInstance from "@/axiosInstance";
+import axiosInstance from "@/src/lib/axiosInstance";
 
 
 export const downloadReport = async (

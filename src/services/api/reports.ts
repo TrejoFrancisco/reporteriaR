@@ -1,6 +1,6 @@
 import { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
-import axiosInstance from "@/axiosInstance";
+import axiosInstance from "@/src/lib/axiosInstance";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/authOptions";
 

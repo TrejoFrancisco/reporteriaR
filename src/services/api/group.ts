@@ -1,5 +1,5 @@
 import { webServicesUrls } from "./urls";
-import axiosInstance from "@/axiosInstance";
+import axiosInstance from "@/src/lib/axiosInstance";
 
 export const getDataGrupo = async (token: string) => {
   try {

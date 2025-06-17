@@ -82,7 +82,7 @@ export default async function MessageHistoryTable({
             },
           }}
         >
-          {dataListMessage.Mensajes.map((message, index) => (
+          {dataListMessage?.Mensajes.map((message, index) => (
             <Grow
               key={message.ID}
               in={true}
@@ -123,7 +123,7 @@ export default async function MessageHistoryTable({
           ))}
         </TableBody>
       </Table>
-      <PaginationMessage totalPages={dataListMessage.pt} />
+      <PaginationMessage totalPages={dataListMessage?.pt || 0} />
     </div>
   );
 }
