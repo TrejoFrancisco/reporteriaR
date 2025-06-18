@@ -18,13 +18,13 @@ export const PaginationGeneral = ({ totalPages }: { totalPages: number }) => {
 
   const currentPage = Number(searchParams.get("currentPage")) || 1;
   return (
-    <div className="w-full h-20 flex justify-center items-center">
+    
       <Pagination
         count={totalPages}
         onChange={handleChange}
         page={currentPage}
         color="secondary"
       />
-    </div>
+  
   );
 };

@@ -16,11 +16,14 @@ interface InfoMessage {
   ESTATUS: boolean;
 }
 
-export interface MensajesData {
-  Mensajes: InfoMessage[];
+interface PaginationInfo {
   rt: number;
   pt: number;
   pa: number;
+}
+export interface MensajesData {
+  Mensajes: InfoMessage[];
+  Paginacion: PaginationInfo
 }
 
 export interface InfoResponseUpdateMessagge {

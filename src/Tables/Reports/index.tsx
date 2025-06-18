@@ -7,6 +7,8 @@ import TableCell from "@mui/material/TableCell";
 import { ReportDetailLink } from "@/src/Reports/ReportDetailLink";
 import { TableProps } from "@/src/Reports/interfaces";
 import { PaginationGeneral } from "@/src/Pagination";
+import Paper from "@mui/material/Paper";
+import TableContainer from "@mui/material/TableContainer";
 
 const dataHeader = [
   { id: 1, title: "Id" },
@@ -22,82 +24,92 @@ const dataHeader = [
 
 export const TableReports = ({ pageNumber, listReports }: TableProps) => {
   return (
-    <div className="w-full self-start rounded-xl hidden lg:grid h-auto grid-rows-[auto_1fr] overflow-x-auto">
-      <Table
-        aria-label="customized table"
-        className="border-separate"
-        style={{ borderSpacing: "0 20px" }}
-        size="small"
-      >
-        <TableHead>
-          <TableRow className="text-center">
-            {dataHeader.map((cell) => (
-              <TableCell
-                key={cell.id}
-                className="px-4 py-2 font-normal text-gray-500"
-                style={{ fontSize: "1rem" }}
-              >
-                {cell.title}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-
-        <TableBody
-          sx={{
-            "tr:nth-of-type(even)": {
-              backgroundColor: "rgb(235, 235, 235)",
-            },
-          }}
+    <Paper
+      sx={{
+        width: "100%",
+        maxHeight: 520,
+        overflow: "hidden",
+        padding: 2,
+        display: "grid",
+        gridAutoFlow: "row",
+        gap: 3,
+        justifyItems: "center",
+        "@media (max-width: 976px)": { display: "none" },
+        
+      }}
+    >
+      <TableContainer sx={{ maxHeight: 524 }}>
+        <Table
+          stickyHeader
+          aria-label="sticky table"
+          className="border-separate"
+          size="small"
         >
-          {listReports?.Reportes?.map((report, index) => (
-            <Grow
-              key={report.FIIDREPORTE}
-              in={true}
-              style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 100 }}
-            >
-              <TableRow
-                sx={{
-                  "&.MuiTableRow-root td": {
-                    border: "none",
-                  },
-                  "&.MuiTableRow-root td:first-child": {
-                    borderTopLeftRadius: 6,
-                    borderBottomLeftRadius: 6,
-                  },
+          <TableHead>
+            <TableRow>
+              {dataHeader.map((cell) => (
+                <TableCell key={cell.id} style={{ fontSize: "1rem" }}>
+                  {cell.title}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
 
-                  "&.MuiTableRow-root td:last-child ": {
-                    borderTopRightRadius: 6,
-                    borderBottomRightRadius: 6,
-                  },
-                }}
+          <TableBody
+            sx={{
+              "tr:nth-of-type(even)": {
+                backgroundColor: "rgb(235, 235, 235)",
+              },
+            }}
+          >
+            {listReports?.Reportes?.map((report, index) => (
+              <Grow
+                key={report.FIIDREPORTE}
+                in={true}
+                style={{ transformOrigin: "0 0 0" }}
+                {...{ timeout: index * 100 }}
               >
-                <TableCell>{report.FIIDREPORTE}</TableCell>
-                <TableCell>{report.FCNOMBREREPORTE}</TableCell>
-                <TableCell>{report.FIIDUSUARIOCREADOR}</TableCell>
-                <TableCell>{report.FCNOMBREGRUPO}</TableCell>
-                <TableCell>{report.FDFECHACREACION}</TableCell>
-                <TableCell>
-                  {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
-                </TableCell>
-                <TableCell>
-                  {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
-                </TableCell>
-                <TableCell>{report.FCDESCRIPCION}</TableCell>
-                <TableCell>
-                  <ReportDetailLink
-                    id={report.FIIDREPORTE}
-                    reportName={report.FCNOMBREREPORTE}
-                  />
-                </TableCell>
-              </TableRow>
-            </Grow>
-          ))}
-        </TableBody>
-      </Table>
+                <TableRow
+                  sx={{
+                    "&.MuiTableRow-root td": {
+                      border: "none",
+                    },
+                    "&.MuiTableRow-root td:first-child": {
+                      borderTopLeftRadius: 6,
+                      borderBottomLeftRadius: 6,
+                    },
 
+                    "&.MuiTableRow-root td:last-child ": {
+                      borderTopRightRadius: 6,
+                      borderBottomRightRadius: 6,
+                    },
+                  }}
+                >
+                  <TableCell>{report.FIIDREPORTE}</TableCell>
+                  <TableCell>{report.FCNOMBREREPORTE}</TableCell>
+                  <TableCell>{report.FIIDUSUARIOCREADOR}</TableCell>
+                  <TableCell>{report.FCNOMBREGRUPO}</TableCell>
+                  <TableCell>{report.FDFECHACREACION}</TableCell>
+                  <TableCell>
+                    {report.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
+                  </TableCell>
+                  <TableCell>
+                    {report.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
+                  </TableCell>
+                  <TableCell>{report.FCDESCRIPCION}</TableCell>
+                  <TableCell>
+                    <ReportDetailLink
+                      id={report.FIIDREPORTE}
+                      reportName={report.FCNOMBREREPORTE}
+                    />
+                  </TableCell>
+                </TableRow>
+              </Grow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
       <PaginationGeneral totalPages={listReports?.TotalPages || 0} />
-    </div>
+    </Paper>
   );
 };

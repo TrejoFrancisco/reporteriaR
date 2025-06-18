@@ -80,7 +80,7 @@ export const ButtonDownloadExcel = ({
       <Button
         variant="contained"
         color="success"
-        className="w-48"
+        className="w-48 place-self-start"
         onClick={() => onClickDownloadExcel()}
       >
         Descargar Reporte

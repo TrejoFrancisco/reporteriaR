@@ -21,7 +21,7 @@ export default async function Report({
   } = await searchParams;
 
   return (
-    <div className="p-6 space-y-6 grid grid-rows-[auto_auto_1fr]">
+    <div className="p-6 h-full space-y-6 grid grid-rows-[auto_auto_1fr]">
       <h1 className="text-2xl font-bold text-[#1b2f6b] mb-2">{reportName}</h1>
 
       {/* <Suspense fallback={<SkeletonFilters />}>

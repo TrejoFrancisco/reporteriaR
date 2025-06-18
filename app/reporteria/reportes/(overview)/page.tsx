@@ -42,6 +42,7 @@ export default async function Reports({
           <SearchReport />
         </div>
       </div>
+      
       <Suspense
         fallback={<TableSkeleton />}
         key={((search as string) + currentPage) as string}

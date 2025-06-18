@@ -22,7 +22,7 @@ export const ContainerGrid = async ({
   );
 
   return (
-    <div className="w-full h-auto flex justify-evenly flex-wrap gap-y-4 md:hidden MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
+    <div className="w-full h-auto flex justify-evenly flex-wrap gap-y-4 lg:hidden MuiGrid2-root MuiGrid2-container MuiGrid2-direction-xs-row MuiGrid2-spacing-xs-2 MuiGrid2-spacing-sm-3">
       {dataListMessage?.Mensajes.map((message) => (
         <div
           className={clsx(

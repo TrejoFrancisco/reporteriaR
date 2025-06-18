@@ -1,6 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/src/lib/axiosInstance";
+import clientInstance from "@/src/lib/clientInstance";
 
 
 export const downloadReport = async (
@@ -15,7 +16,7 @@ export const downloadReport = async (
   }
 ) => {
   try {
-    const response = await axiosInstance.get(
+    const response = await clientInstance.get(
       webServicesUrls.report.downloadExcel,
 
       {

@@ -11,6 +11,8 @@ import { authOptions } from "../lib/authOptions";
 import { getFilterReportData } from "../services/api/reports";
 import { PaginationReport } from "./PagintationReport";
 import { ButtonDownloadExcel } from "./ButtonDownloadExcel";
+import Paper from "@mui/material/Paper";
+import TableContainer from "@mui/material/TableContainer";
 
 export const TableReports = async ({
   typeDate,
@@ -18,7 +20,7 @@ export const TableReports = async ({
   startDate,
   endDate,
   currenPage,
-  reportName
+  reportName,
 }: ReportViewProps) => {
   let listReports: null | ReportsFoundData = null;
   const data = await getServerSession(authOptions);
@@ -60,7 +62,18 @@ export const TableReports = async ({
   }
 
   return (
-    <div className="w-full self-start p-6 rounded-xl hidden lg:grid grid-rows-[auto_1fr]  h-auto bg-white shadow-md overflow-auto gap-3">
+    <Paper
+      sx={{
+        width: "100%",
+        maxHeight: 520,
+        overflow: "hidden",
+        padding: 2,
+        display: "grid",
+        gap: 3,
+        justifyItems: "center",
+        gridTemplateRows: "auto 1fr auto"
+      }}
+    >
       <ButtonDownloadExcel
         currenPage={currenPage}
         reportId={reportId}
@@ -69,70 +82,74 @@ export const TableReports = async ({
         endDate={endDate}
         startDate={startDate}
         token={data?.user.access_token as string}
-
       />
-      <Table
-        aria-label="customized table"
-        className="border-separate"
-        style={{ borderSpacing: "0 20px" }}
-        size="small"
+      <TableContainer
+        sx={{
+          maxHeight: 540
+        }}
       >
-        <TableHead>
-          <TableRow className="text-center">
-            {listReports?.atributos?.map((cell, index) => (
-              <TableCell
-                key={index}
-                className="px-4 py-2 font-normal"
-                style={{ fontSize: "0.875rem" }}
-              >
-                {cell}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-
-        <TableBody
-          sx={{
-            "tr:nth-of-type(even)": {
-              backgroundColor: "rgb(235, 235, 235)",
-            },
-          }}
+        <Table
+          aria-label="customized table"
+          className="border-separate"
+          stickyHeader
+          size="small"
         >
-          {listReports?.valores?.map((valor, index) => (
-            <Grow
-              key={index}
-              in={true}
-              style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 100 }}
-            >
-              <TableRow
-                sx={{
-                  "&.MuiTableRow-root td": {
-                    border: "none",
-                  },
-                  "&.MuiTableRow-root td:first-child": {
-                    borderTopLeftRadius: 6,
-                    borderBottomLeftRadius: 6,
-                  },
+          <TableHead>
+            <TableRow className="text-center">
+              {listReports?.atributos?.map((cell, index) => (
+                <TableCell
+                  key={index}
+                  className="px-4 py-2 font-normal"
+                  style={{ fontSize: "0.875rem" }}
+                >
+                  {cell}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
 
-                  "&.MuiTableRow-root td:last-child ": {
-                    borderTopRightRadius: 6,
-                    borderBottomRightRadius: 6,
-                  },
-                }}
+          <TableBody
+            sx={{
+              "tr:nth-of-type(even)": {
+                backgroundColor: "rgb(235, 235, 235)",
+              },
+            }}
+          >
+            {listReports?.valores?.map((valor, index) => (
+              <Grow
+                key={index}
+                in={true}
+                style={{ transformOrigin: "0 0 0" }}
+                {...{ timeout: index * 100 }}
               >
-                {valor.map((valorCell, index) => (
-                  <TableCell key={index}>{valorCell}</TableCell>
-                ))}
-              </TableRow>
-            </Grow>
-          ))}
-        </TableBody>
-      </Table>
+                <TableRow
+                  sx={{
+                    "&.MuiTableRow-root td": {
+                      border: "none",
+                    },
+                    "&.MuiTableRow-root td:first-child": {
+                      borderTopLeftRadius: 6,
+                      borderBottomLeftRadius: 6,
+                    },
 
+                    "&.MuiTableRow-root td:last-child ": {
+                      borderTopRightRadius: 6,
+                      borderBottomRightRadius: 6,
+                    },
+                  }}
+                >
+                  {valor.map((valorCell, index) => (
+                    <TableCell key={index}>{valorCell}</TableCell>
+                  ))}
+                </TableRow>
+              </Grow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
       <PaginationReport
         totalPages={listReports?.pagination.totalPages as number}
       />
-    </div>
+    </Paper>
   );
 };

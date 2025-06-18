@@ -11,6 +11,8 @@ import { getServerSession } from "next-auth";
 import { getDashboardList } from "../services/api/dashboards";
 import { authOptions } from "../lib/authOptions";
 import { PaginationGeneral } from "../Pagination";
+import Paper from "@mui/material/Paper";
+import TableContainer from "@mui/material/TableContainer";
 
 export const TableDashboards = async ({
   pageNumber,
@@ -74,85 +76,103 @@ export const TableDashboards = async ({
   ];
 
   return (
-    <div className="w-full self-start p-6 rounded-xl hidden lg:grid grid-rows-[auto_1fr] h-auto bg-white shadow-md">
-      <Table
-        aria-label="customized table"
-        className="border-separate"
-        style={{ borderSpacing: "0 20px" }}
+    <Paper
+      sx={{
+        width: "100%",
+        maxHeight: 520,
+        overflow: "hidden",
+        padding: 2,
+        display: "grid",
+        gap: 3,
+        justifyItems: "center",
+        gridTemplateRows: "1fr auto",
+        "@media (max-width: 976px)": { display: "none" },
+      }}
+    >
+      <TableContainer
+        sx={{
+          maxHeight: 540,
+        }}
       >
-        <TableHead>
-          <TableRow className="text-center">
-            {dataHeader.map((cell) => (
-              <TableCell
-                key={cell.id}
-                className="px-4 py-2 font-normal text-gray-500"
-                style={{ fontSize: "1rem" }}
-              >
-                {cell.title}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-
-        <TableBody
-          sx={{
-            "tr:nth-of-type(even)": {
-              backgroundColor: "rgb(235, 235, 235)",
-            },
-          }}
+        <Table
+          aria-label="customized table"
+          className="border-separate"
+          stickyHeader
+          size="small"
         >
-          {dahsboardList?.Dashboards?.map((dashboard, index) => (
-            <Grow
-              key={dashboard.FIIDDASHBOARD}
-              in={true}
-              style={{ transformOrigin: "0 0 0" }}
-              {...{ timeout: index * 100 }}
-            >
-              <TableRow
-                sx={{
-                  "&.MuiTableRow-root td": {
-                    border: "none",
-                  },
-                  "&.MuiTableRow-root td:first-child": {
-                    borderTopLeftRadius: 6,
-                    borderBottomLeftRadius: 6,
-                  },
+          <TableHead>
+            <TableRow className="text-center">
+              {dataHeader.map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className="px-4 py-2 font-normal text-gray-500"
+                  style={{ fontSize: "1rem" }}
+                >
+                  {cell.title}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
 
-                  "&.MuiTableRow-root td:last-child ": {
-                    borderTopRightRadius: 6,
-                    borderBottomRightRadius: 6,
-                  },
-                }}
+          <TableBody
+            sx={{
+              "tr:nth-of-type(even)": {
+                backgroundColor: "rgb(235, 235, 235)",
+              },
+            }}
+          >
+            {dahsboardList?.Dashboards?.map((dashboard, index) => (
+              <Grow
+                key={dashboard.FIIDDASHBOARD}
+                in={true}
+                style={{ transformOrigin: "0 0 0" }}
+                {...{ timeout: index * 100 }}
               >
-                <TableCell>{dashboard.FIIDDASHBOARD}</TableCell>
-                <TableCell>{dashboard.FCNOMBREDASHBOARD}</TableCell>
-                <TableCell>{dashboard.FIIDUSUARIOCREADOR}</TableCell>
-                <TableCell>{dashboard.FCNOMBREGRUPO}</TableCell>
-                <TableCell>{dashboard.FDFECHACREACION}</TableCell>
-                <TableCell>
-                  {dashboard.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
-                </TableCell>
-                <TableCell>
-                  {dashboard.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
-                </TableCell>
-                <TableCell>{dashboard.FCDESCRIPCION}</TableCell>
-                <TableCell>
-                  <DashboardDetailLink
-                    dashboardName={
-                      dashboard.FIIDDASHBOARD === 1
-                        ? `/reporteria/dashboards/${dashboard.PATH}`
-                        : `/dashboardnacional`
-                    }
-                  />
-                </TableCell>
-              </TableRow>
-            </Grow>
-          ))}
-        </TableBody>
-      </Table>
-      <div className="w-full h-16 flex justify-center items-end">
-        <PaginationGeneral totalPages={dahsboardList.TotalPages} />
-      </div>
-    </div>
+                <TableRow
+                  sx={{
+                    "&.MuiTableRow-root td": {
+                      border: "none",
+                    },
+                    "&.MuiTableRow-root td:first-child": {
+                      borderTopLeftRadius: 6,
+                      borderBottomLeftRadius: 6,
+                    },
+
+                    "&.MuiTableRow-root td:last-child ": {
+                      borderTopRightRadius: 6,
+                      borderBottomRightRadius: 6,
+                    },
+                  }}
+                >
+                  <TableCell>{dashboard.FIIDDASHBOARD}</TableCell>
+                  <TableCell>{dashboard.FCNOMBREDASHBOARD}</TableCell>
+                  <TableCell>{dashboard.FIIDUSUARIOCREADOR}</TableCell>
+                  <TableCell>{dashboard.FCNOMBREGRUPO}</TableCell>
+                  <TableCell>{dashboard.FDFECHACREACION}</TableCell>
+                  <TableCell>
+                    {dashboard.FDFECHAULTIMAACTUALIZACION ?? "sin dato"}
+                  </TableCell>
+                  <TableCell>
+                    {dashboard.FIIDUSUARIOULTIMAACTUALIZACION ?? "sin dato"}
+                  </TableCell>
+                  <TableCell>{dashboard.FCDESCRIPCION}</TableCell>
+                  <TableCell>
+                    <DashboardDetailLink
+                      dashboardName={
+                        dashboard.FIIDDASHBOARD === 1
+                          ? `/reporteria/dashboards/${dashboard.PATH}`
+                          : `/dashboardnacional`
+                      }
+                    />
+                  </TableCell>
+                </TableRow>
+              </Grow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+      <PaginationGeneral totalPages={dahsboardList.TotalPages} />
+    </Paper>
   );
 };

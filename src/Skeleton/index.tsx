@@ -7,10 +7,12 @@ const TableSkeleton = () => {
   return (
     <Box sx={{
       width: '100%',
+      maxHeight: 540,
       borderRadius: '12px',
-      overflow: 'hidden',
+      overflow: "hidden",
       padding: 2,
       backgroundColor: '#FFF'
+      
     }}>
       {/* Encabezados de la tabla */}
       <Box sx={{
@@ -18,7 +20,7 @@ const TableSkeleton = () => {
         gridTemplateColumns: 'repeat(8, 1fr)',
         gap: '1px',
         borderBottom: '1px solid #e5e7eb',
-        height: 56,
+        height: 52,
         backgroundColor: '#FFF',
         placeContent: 'center'
 
@@ -42,7 +44,7 @@ const TableSkeleton = () => {
       </Box>
       
       {/* Filas de datos */}
-      {Array.from({ length: 6 }).map((_, rowIndex) => (
+      {Array.from({ length: 5 }).map((_, rowIndex) => (
         <Box 
           key={`row-${rowIndex}`}
           sx={{
@@ -50,7 +52,7 @@ const TableSkeleton = () => {
             gridTemplateColumns: 'repeat(8, 1fr)',
             backgroundColor: `${rowIndex % 2 === 0 ? '#FFF': 'rgb(235, 235, 235) '}`,
             gap: '1px',
-            height: 72,
+            height: 58,
             borderRadius: '4px'
  
           }}
@@ -64,6 +66,7 @@ const TableSkeleton = () => {
                 px: 3,
                 display: 'flex',
                 alignItems: 'center',
+                alignSelf: 'end'
               }}
             >
               <Skeleton 

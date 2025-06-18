@@ -18,7 +18,7 @@ export const ListReports = async ({
 
   return (
     <>
-      <div className="w-full lg:flex p-6 h-full bg-white shadow-md rounded-lg flex-col hidden">
+    
         <TableReports
           pageNumber={pageNumber}
           search={search}
@@ -42,7 +42,7 @@ export const ListReports = async ({
           <AddIcon />
         </Fab>
       </Tooltip> */}
-      </div>
+  
 
       <ContainerGrid
         pageNumber={pageNumber}

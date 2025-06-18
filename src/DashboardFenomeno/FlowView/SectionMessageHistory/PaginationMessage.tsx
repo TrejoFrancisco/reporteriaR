@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Pagination from "@mui/material/Pagination";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -18,13 +18,11 @@ export const PaginationMessage = ({ totalPages }: { totalPages: number }) => {
   };
 
   return (
-    <div className="w-full h-20 flex justify-center items-center">
-      <Pagination
-        count={totalPages}
-        onChange={handleChange}
-        page={currentPage}
-        color="secondary"
-      />
-    </div>
+    <Pagination
+      count={totalPages}
+      onChange={handleChange}
+      page={currentPage}
+      color="secondary"
+    />
   );
 };
