@@ -22,7 +22,6 @@
 // } from "@/src/styles";
 // import { TableUsers } from "@/src/Tables/Users";
 import { DataUsersResponse, InfoResponseUpdateUser, User } from "./interfaces";
-import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
 import { getDataUsers, updateUserStatus } from "../services/api/users";
 import { TableUsers } from "./Table/TableUsers";
 import { TooltipAddUser } from "./components/TooltipAddUser";
