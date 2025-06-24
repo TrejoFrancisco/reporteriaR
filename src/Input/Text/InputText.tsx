@@ -50,6 +50,7 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
             height: "auto",
             padding: 0,
             borderRadius: "8px",
+            backgroundColor:"white"
           }}
         />
         {errorMessage && (
