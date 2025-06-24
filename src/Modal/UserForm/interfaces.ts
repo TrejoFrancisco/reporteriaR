@@ -1,8 +1,8 @@
 export interface DataFormCreatUser{
     Nombre:            string;
     Usuario:           string;
-    Rol:               number;
-    Grupo:             number;
+    Rol:               string;
+    Grupo:             string;
     IDUserMod?:        number;
     isChangePassword?: boolean;
     Password?:         string;

@@ -6,4 +6,5 @@ export interface InputSearchtProps extends OutlinedInputProps {
   maxWidth?: string;
   height?: string;
   onClickSearch?: () => void;
+  errorMessage?: string;
 }

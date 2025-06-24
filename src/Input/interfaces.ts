@@ -27,4 +27,5 @@ export interface InputSelectProps extends BaseSelectProps{
   errorMessage?: string;
   options?:      Option[];
   width?:        string;
+  maxWidth?: string;
 }

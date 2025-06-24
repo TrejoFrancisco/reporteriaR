@@ -28,7 +28,7 @@ export const authOptions: AuthOptions = {
         };
 
         const response = await authenticationUser(encryptedData);
-        
+
         if (!response.status) {
           throw new Error(response.data.message);
         }
@@ -45,7 +45,11 @@ export const authOptions: AuthOptions = {
       return session;
     },
   },
+  session: {
+    maxAge: 60 * 60 * 24, // 1 day in seconds
+  },
   pages: {
     signIn: "/login/",
+    signOut: "/logout",
   },
 };

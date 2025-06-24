@@ -10,7 +10,6 @@
 // import EditIcon from "@mui/icons-material/Edit";}
 // import AccountBoxIcon from "@mui/icons-material/AccountBox";
 
-
 // import {
 //   Container,
 //   Box,
@@ -27,6 +26,8 @@ import { ModalForm } from "@/src/Modal/UserForm/CreatUser";
 import { getDataUsers, updateUserStatus } from "../services/api/users";
 import { TableUsers } from "./Table/TableUsers";
 import { TooltipAddUser } from "./components/TooltipAddUser";
+import { getDataRol } from "../services/api/role";
+import { getDataGrupo } from "../services/api/group";
 
 // import { getDataGrupo } from "../services/api/group";
 // import { getDataRol } from "../services/api/role";
@@ -44,9 +45,10 @@ export const ListUsers = async ({
     Search: search,
   };
 
-  const dataUsers: DataUsersResponse = await getDataUsers(
-    paramsToGetData
-  );
+  const dataUsers: DataUsersResponse = await getDataUsers(paramsToGetData);
+
+  const listRoles = await getDataRol();
+  const listGroup = await getDataGrupo();
 
   // const { data: session } = useSession();
   // const [loading, setLoading] = useState(true);
@@ -168,9 +170,14 @@ export const ListUsers = async ({
 
   return (
     <>
+      <TableUsers
+        {...dataUsers}
+        pageNumber={pageNumber}
+        dataGroup={listGroup}
+        dataRol={listRoles}
+      />
+      <TooltipAddUser listGroup={listGroup} listRoles={listRoles} />
 
-    <TableUsers {...dataUsers} pageNumber={pageNumber} />
-    <TooltipAddUser />
       {/* <Container
         justify="center"
         display="grid"

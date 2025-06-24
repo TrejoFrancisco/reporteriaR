@@ -46,9 +46,9 @@ export const updateUserStatus = async (dataUser: {
   }
 };
 
-export const createUser = async (userData: DataFormCreatUser, token: string) => {
+export const createUser = async (userData: DataFormCreatUser) => {
   try {
-    const response = await axiosInstance.post(
+    const response = await clientInstance.post(
       webServicesUrls.users.create,
       userData,
       {
@@ -64,7 +64,7 @@ export const createUser = async (userData: DataFormCreatUser, token: string) => 
   }
 };
 
-export const updateDataUser = async (userData: DataFormCreatUser, token : string) => {
+export const updateDataUser = async (userData: DataFormCreatUser) => {
   try {
     const response = await clientInstance.post(
       webServicesUrls.users.update,

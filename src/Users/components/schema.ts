@@ -4,8 +4,8 @@ import { object, string, number, boolean, ref } from "yup";
 export const creatUserSchema = object({
     Nombre: string().required("El nombre es obligatorio"),
     Usuario: string().required("El usuario es obligatorio"),
-    Rol: number().required("Seleccione un rol"),
-    Grupo: number().required("Seleccione un grupo"),
+    Rol: string().required("Seleccione un rol"),
+    Grupo: string().required("Seleccione un grupo"),
     IDUserMod: number(),
     isChangePassword: boolean(),
     Password: string().when("isChangePassword", ([isChangePassword], schema) => {

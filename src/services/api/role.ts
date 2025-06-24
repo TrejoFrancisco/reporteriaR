@@ -1,14 +1,15 @@
+
 import { webServicesUrls } from "./urls";
 import axiosInstance from "@/src/lib/axiosInstance";
 
-export const getDataRol = async (token: string) => {
+export const getDataRol = async () => {
   try {
     const response = await axiosInstance.get(
       webServicesUrls.role.all,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Authorization": `Bearer ${token}`
+          // "Authorization": `Bearer ${token}`
         },
       }
     );

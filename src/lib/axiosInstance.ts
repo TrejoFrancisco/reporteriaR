@@ -1,7 +1,6 @@
 import axios from "axios";
 import { getServerSession } from "next-auth";
-import { signOut } from "next-auth/react";
-import { redirect } from "next/navigation";
+import { redirect } from 'next/navigation'
 import { authOptions } from "./authOptions";
 
 const axiosInstance = axios.create({
@@ -15,10 +14,11 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401) {
+    console.log("error de axios",error.status);
+    
 
-      await signOut({ redirect: true, callbackUrl: '/login' });
-      return;
+    if (error.status === 401) {
+       redirect('/logout')
     }
     return Promise.reject(error);
   }

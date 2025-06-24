@@ -48,7 +48,7 @@ export const TableReports = ({ pageNumber, listReports }: TableProps) => {
           <TableHead>
             <TableRow>
               {dataHeader.map((cell) => (
-                <TableCell key={cell.id} style={{ fontSize: "1rem" }}>
+                <TableCell key={cell.id} style={{ fontSize: "1rem", zIndex:"1" }}>
                   {cell.title}
                 </TableCell>
               ))}

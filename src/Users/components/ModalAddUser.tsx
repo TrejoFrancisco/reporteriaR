@@ -25,8 +25,6 @@ import { encriptedString } from "@/src/utils/encripted";
 import { createUser, updateDataUser } from "@/src/services/api/users";
 import { AlertDialog } from "@/src/Alert";
 import { useRouter } from "next/navigation";
-import { getDataGrupo } from "@/src/services/api/group";
-import { getDataRol } from "@/src/services/api/role";
 import { StateAlert } from "@/src/interfaces";
 import { useSession } from "next-auth/react";
 
@@ -35,10 +33,11 @@ export const ModalAddUser = ({
   setOpenModal,
   setUserToEdit,
   userToEdit,
+  dataGroup,
+  dataRol
 }: ModalFormProps) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [typeRolData, setTypeRolData] = useState<TypeRol[]>([]);
-  const [typeGruopData, setTypeGroupData] = useState<TypeGroup[]>([]);
+
   const [pendingResponse, setPendingResponse] = useState(false);
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const router = useRouter();
@@ -47,7 +46,6 @@ export const ModalAddUser = ({
     message: null,
     open: false,
   });
-  const { data: session } = useSession();
 
   const [infoResponseUpdateUser, setInfoResponseUpdateUser] =
     useState<StateAlert>({
@@ -67,23 +65,11 @@ export const ModalAddUser = ({
   } = useForm<DataFormCreatUser>({
     resolver: yupResolver(creatUserSchema),
     defaultValues: {
-      isChangePassword: true,
+      isChangePassword: false,
+      Rol:'',
+      Grupo:''
     },
   });
-
-  const getListGrop = useCallback(async () => {
-    const response = await getDataGrupo(session?.user.access_token as string);
-    if (response) {
-      setTypeGroupData(response);
-    }
-  }, []);
-
-  const getListRoles = useCallback(async () => {
-    const response = await getDataRol(session?.user.access_token as string);
-    if (response) {
-      setTypeRolData(response);
-    }
-  }, []);
 
   const onSubmitUpdateUser = async (data: DataFormCreatUser) => {
     setInfoResponseUpdateUser({
@@ -98,7 +84,9 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await updateDataUser(updateData, session?.user.access_token as string);
+    const response = await updateDataUser(
+      updateData,
+    );
 
     if (response) {
       setOpenModal(false);
@@ -135,7 +123,9 @@ export const ModalAddUser = ({
       ConfirmPassword: encriptedPassword,
     };
 
-    const response = await createUser(updateData, session?.user.access_token as string);
+    const response = await createUser(
+      updateData,
+    );
     if (response) {
       setOpenModal(false);
       router.refresh();
@@ -185,20 +175,15 @@ export const ModalAddUser = ({
   };
 
   useEffect(() => {
-    getListGrop();
-    getListRoles();
-  }, []);
-
-  useEffect(() => {
     if (userToEdit) {
       saveDataToForm(userToEdit);
     }
-  }, [userToEdit]);
+  }, []);
 
   return (
     <>
       <Modal
-        open={openModal}
+        open={true}
         style={{
           justifyContent: "center",
           alignItems: "center",
@@ -229,56 +214,68 @@ export const ModalAddUser = ({
           >
             Agrega un nuevo usuario
           </Text>
-          <InputText
-            label="Nombres"
-            id="outlined-adornment-name"
-            errorMessage={errors.Nombre?.message}
-            icon={<PortraitIcon />}
-            {...register("Nombre")}
-          />
+
+          <div className="flex flex-col gap-2 w-full">
+            <label className="w-full text-sm">{"Nombres"}</label>
+            <InputText
+              label="Nombres"
+              id="outlined-adornment-name"
+              errorMessage={errors.Nombre?.message}
+              icon={<PortraitIcon />}
+              {...register("Nombre")}
+            />
+          </div>
 
           {!userToEdit && (
-            <InputText
-              label="Usuario"
-              id="outlined-adornment-username"
-              errorMessage={errors.Usuario?.message}
-              icon={<AccountCircleIcon />}
-              {...register("Usuario")}
-            />
+            <div className="flex flex-col gap-2 w-full">
+              <label className="w-full text-sm">{"Usuario"}</label>
+              <InputText
+                label="Usuario"
+                id="outlined-adornment-username"
+                errorMessage={errors.Usuario?.message}
+                icon={<AccountCircleIcon />}
+                {...register("Usuario")}
+              />
+            </div>
           )}
-          <Controller
-            control={control}
-            name="Rol"
-            render={({ field }) => (
-              <InputSelect
-                width="45%"
-                label="Seleccione el rol"
-                errorMessage={errors.Rol?.message}
-                {...field}
-                options={typeRolData.map((rol) => ({
-                  value: rol.FIIDROL,
-                  label: rol.FCNOMBREROL,
-                }))}
-              />
-            )}
-          />
 
-          <Controller
-            control={control}
-            name="Grupo"
-            render={({ field }) => (
-              <InputSelect
-                width="45%"
-                label="Seleccione el grupo"
-                {...field}
-                errorMessage={errors.Grupo?.message}
-                options={typeGruopData.map((group) => ({
-                  value: group.FIIDGRUPO,
-                  label: group.FCNOMBREGRUPO,
-                }))}
-              />
-            )}
-          />
+          <div className="flex flex-col gap-2 w-3/6">
+            <label className="w-full text-sm">{"Rol"}</label>
+            <Controller
+              control={control}
+              name="Rol"
+              render={({ field }) => (
+                <InputSelect
+                  label="Seleccione el rol"
+                  errorMessage={errors.Rol?.message}
+                  {...field}
+                  options={dataRol.map((rol) => ({
+                    value: rol.FIIDROL,
+                    label: rol.FCNOMBREROL,
+                  }))}
+                />
+              )}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2 w-3/6">
+            <label className="w-full text-sm">{"Grupo"}</label>
+            <Controller
+              control={control}
+              name="Grupo"
+              render={({ field }) => (
+                <InputSelect
+                  label="Seleccione el grupo"
+                  {...field}
+                  errorMessage={errors.Grupo?.message}
+                  options={dataGroup.map((group) => ({
+                    value: group.FIIDGRUPO,
+                    label: group.FCNOMBREGRUPO,
+                  }))}
+                />
+              )}
+            />
+          </div>
 
           {userToEdit && (
             <Box
@@ -295,26 +292,35 @@ export const ModalAddUser = ({
               />
             </Box>
           )}
+          <div className="flex flex-col gap-2 w-full">
+            <label className="w-full text-sm">{"Contraseña"}</label>
 
-          <InputPassword
-            label="Contraseña"
-            toggleShowPassword={handleClickShowPassword}
-            showPassword={showPassword}
-            errorMessage={errors.Password?.message}
-            {...register("Password")}
-            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
-            id="outlined-adornment-password"
-          />
+            <InputPassword
+              label="Contraseña"
+              toggleShowPassword={handleClickShowPassword}
+              showPassword={showPassword}
+              errorMessage={errors.Password?.message}
+              {...register("Password")}
+              disabled={
+                !watch("isChangePassword") && (userToEdit ? true : false)
+              }
+              id="outlined-adornment-password"
+            />
+          </div>
 
-          <InputPassword
-            label="Confirmar contraseña"
-            error={errors.ConfirmPassword ? true : false}
-            disabled={!watch("isChangePassword") && (userToEdit ? true : false)}
-            {...register("ConfirmPassword")}
-            showPassword={showPassword}
-            id="outlined-adornment-confirmpassword"
-          />
-
+          <div className="flex flex-col gap-2 w-full">
+            <label className="w-full text-sm">{"Confirmar contraseña"}</label>
+            <InputPassword
+              label="Confirmar contraseña"
+              error={errors.ConfirmPassword ? true : false}
+              disabled={
+                !watch("isChangePassword") && (userToEdit ? true : false)
+              }
+              {...register("ConfirmPassword")}
+              showPassword={showPassword}
+              id="outlined-adornment-confirmpassword"
+            />
+          </div>
           <Box
             height="auto"
             width="100%"

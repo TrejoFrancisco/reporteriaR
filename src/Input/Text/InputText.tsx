@@ -8,7 +8,17 @@ import { InputTextProps } from "../interfaces";
 
 export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
   (
-    { errorMessage, label, icon, width, maxWidth, height, id, padding, ...rest },
+    {
+      errorMessage,
+      label,
+      icon,
+      width,
+      maxWidth,
+      height,
+      id,
+      padding,
+      ...rest
+    },
     ref
   ) => {
     return (
@@ -20,19 +30,25 @@ export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
           maxWidth: maxWidth,
         }}
       >
-        <InputLabel htmlFor={id}>{label}</InputLabel>
         <OutlinedInput
           ref={ref}
           {...rest}
           id={id}
-          label={label}
           endAdornment={
-            icon && <InputAdornment position="end">{icon}</InputAdornment>
+            icon && (
+              <InputAdornment
+                position="end"
+                sx={{
+                  marginRight: 1,
+                }}
+              >
+                {icon}
+              </InputAdornment>
+            )
           }
           sx={{
             height: "auto",
-            padding: padding ?? 0,
-            backgroundColor: "white",
+            padding: 0,
             borderRadius: "8px",
           }}
         />

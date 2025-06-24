@@ -7,6 +7,7 @@ import Gauge from "@/src/Gauge";
 import LinearProgress from "@mui/material/LinearProgress";
 import clsx from "clsx";
 import { ProgressCircleMedium } from "../ProgressCircle/Medium";
+import { on } from "events";
 
 export const DashboardCars = async () => {
   const colorVerde = "green-500";
@@ -14,10 +15,187 @@ export const DashboardCars = async () => {
   const data = {
     fecha: "masrtes 08 de cotubre, 2024 14:10:17",
     dataIlla: [
-      {title: "ILLA TOTAL", totalLLamadas: 98331, }
-    ]
+      {
+        id: 1,
+        title: "ILLA TOTAL",
+        porcentaje: 83.43,
+        llamadas: [
+          { id: 1, title: "Total de llamadas", value: 98331 },
+          { id: 2, title: "Atendidas en ACD", value: 24844 },
+          { id: 3, title: "Atendidas en IVR", value: 57189 },
+        ],
+      },
 
-  }
+      {
+        id: 2,
+        title: "ILLA IVR",
+        porcentaje: 79.92,
+        llamadas: [
+          { id: 1, title: "LLamadas en IVR", value: 34992 },
+          { id: 2, title: "Atendidas en IVR", value: 25112 },
+          { id: 3, title: "Abandonadas en IVR", value: 6312 },
+        ],
+      },
+
+      {
+        id: 3,
+        title: "ILLA ACD",
+        porcentaje: 85.04,
+        llamadas: [
+          { id: 1, title: "Transferidas a ACD", value: 34992 },
+          { id: 2, title: "Atendidas ACD", value: 39146 },
+          { id: 3, title: "Abandonadas ACD", value: 8068 },
+        ],
+      },
+    ],
+
+    protocolo: "NORMAL",
+    encuestas: 58054,
+    estadosPorHora: [
+      {
+        id: 1,
+        estado: "MEX",
+        value: 1623,
+      },
+      {
+        id: 2,
+        estado: "JAL",
+        value: 596,
+      },
+      {
+        id: 3,
+        estado: "NL",
+        value: 494,
+      },
+      {
+        id: 2,
+        estado: "YUC",
+        value: 337,
+      },
+      {
+        id: 2,
+        estado: "VER",
+        value: 334,
+      },
+    ],
+    nivelServicio: 17.5,
+    llamdaEnCola: 341,
+    llamadasNull: 1232,
+    tiempoMaximo: "03:55",
+    duracionLlamadas: "04:11",
+    agentes: {
+      porcentaje: 79.92,
+      info: [
+        {
+          id: 1,
+          title: "Total de agentes conectados",
+          value: 341,
+          porcentaje: 100,
+        },
+        { id: 2, title: "Agentes en llamada", value: 383, porcentaje: 80 },
+        { id: 3, title: "Agentes disponibles", value: 0, porcentahe: 0 },
+        { id: 3, title: "Agentes disponibles", value: 0, porcentahe: 0 },
+        { id: 3, title: "Agentes disponibles", value: 0, porcentahe: 0 },
+        { id: 4, title: "Llamadas en Hold", value: 0, porcentahe: 0 },
+      ],
+    },
+    flujosActivos: [
+      { id: 1, title: "Flujos alternos", on: true },
+      { id: 2, title: "Ejecutivo directo", on: false },
+      { id: 3, title: "Fenómeto Natural", on: false },
+      { id: 4, title: "Q01 Directo", on: false },
+      { id: 5, title: "Seguimientos solicitudes directo", on: true },
+      { id: 6, title: "Automatización 1", on: false },
+      { id: 1, title: "Automatización 2", on: false },
+    ],
+    llamadasPorSkills: [
+      {
+        id: 1,
+        Title: "Seguimiento Solicitud",
+        value: "15470",
+        porcentaje: 100,
+      },
+      {
+        id: 2,
+        Title: "Afectación al suministro",
+        value: "14417",
+        porcentaje: 93.19,
+      },
+      {
+        id: 3,
+        Title: "Afectación Sin Luz total",
+        value: "9497",
+        porcentaje: 61.39,
+      },
+      {
+        id: 8,
+        Title: "Riesgos peligros",
+        value: "8092",
+        porcentaje: 52.31,
+      },
+      {
+        id: 4,
+        Title: "Saldos y pagos",
+        value: "5134",
+        porcentaje: 33.19,
+      },
+      {
+        id: 9,
+        Title: "Solicitud Serv Gral",
+        value: "4362",
+        porcentaje: 28.2,
+      },
+      {
+        id: 10,
+        Title: "Afectación intermitente",
+        value: "2980",
+        porcentaje: 19.26,
+      },
+      {
+        id: 12,
+        Title: "Sin información WS",
+        value: "167",
+        porcentaje: 1.08,
+      },
+      {
+        id: 5,
+        Title: "Ejecutivo directo",
+        value: "0",
+        porcentaje: 0,
+      },
+      {
+        id: 6,
+        Title: "Contrataciones",
+        value: "0",
+        porcentaje: 0,
+      },
+      {
+        id: 7,
+        Title: "Hotline",
+        value: "0",
+        porcentaje: 0,
+      },
+      {
+        id: 11,
+        Title: "Contingencia",
+        value: null,
+        porcentaje: 0,
+      },
+      {
+        id: 13,
+        Title: "Sin info skill",
+        value: "0",
+        porcentaje: 0,
+      },
+      {
+        id: 14,
+        Title: "Clientes Distinguidos",
+        value: "0",
+        porcentaje: 0,
+      },
+    ],
+  };
+  
   return (
     <div className="grid z-10 bg-gray-100 w-full h-full absolute left-0 top-0 p-6 gap-4 overflow-auto md:grid-cols-2 md:grid-rows-[112px_388px_276px_184px_556px_395px_384px] xl:grid-cols-11 xl:grid-rows-[80px_204px_140px_auto]">
       <div className="flex bg-white p-4 mb-4 justify-between items-center shadow-md w-full flex-col h-40 rounded-lg md:flex-row flex-wrap md:h-28 md:col-span-2 xl:col-span-11 xl:h-20">

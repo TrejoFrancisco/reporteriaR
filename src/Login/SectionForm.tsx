@@ -85,11 +85,11 @@ export const SectionForm = () => {
     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
       <div className="space-y-2 flex flex-col">
         <label htmlFor="email" className="text-[#1B2F6B]">
-          Correo electrónico
+          Usuario
         </label>
         <InputText
           id="email"
-          placeholder="nombre@ejemplo.com"
+          placeholder="Ingrese su nombre de usuario"
           {...register("user")}
           errorMessage={errors.user?.message}
         />

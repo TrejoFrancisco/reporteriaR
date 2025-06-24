@@ -5,8 +5,15 @@ import Tooltip from "@mui/material/Tooltip";
 import { Fab } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { ModalAddUser } from "./ModalAddUser";
+import { TypeGroup, TypeRol } from "../interfaces";
 
-export const TooltipAddUser = () => {
+export const TooltipAddUser = ({
+  listRoles,
+  listGroup,
+}: {
+  listRoles: TypeRol[];
+  listGroup: TypeGroup[];
+}) => {
   const [openModal, setOpenModal] = useState(false);
 
   return (
@@ -30,12 +37,17 @@ export const TooltipAddUser = () => {
           <AddIcon />
         </Fab>
       </Tooltip>
-      <ModalAddUser 
-        openModal={openModal} 
-        setOpenModal={setOpenModal} 
-        userToEdit={null} 
-        setUserToEdit={() => null}
-      />
+
+      {openModal && (
+        <ModalAddUser
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          userToEdit={null}
+          setUserToEdit={() => null}
+          dataGroup={listGroup}
+          dataRol={listRoles}
+        />
+      )}
     </>
   );
 };

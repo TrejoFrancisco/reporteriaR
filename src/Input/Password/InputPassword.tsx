@@ -29,14 +29,13 @@ export const InputPassword = React.forwardRef<HTMLInputElement, InputTextProps>(
         error={errorMessage ? true : false}
         disabled={disabled}
       >
-        <InputLabel htmlFor={id}>{label}</InputLabel>
         <OutlinedInput
           id={id}
           ref={ref}
           type={!showPassword ? "password" : "text"}
           {...rest}
           endAdornment={
-            <InputAdornment position="start" sx={{marginRight: 2}}>
+            <InputAdornment position="start" sx={{ marginRight: 2 }}>
               <IconButton
                 aria-label="toggle password visibility"
                 onClick={toggleShowPassword}
@@ -47,7 +46,6 @@ export const InputPassword = React.forwardRef<HTMLInputElement, InputTextProps>(
               </IconButton>
             </InputAdornment>
           }
-          label={label}
           sx={{
             height: "auto",
             padding: 0,

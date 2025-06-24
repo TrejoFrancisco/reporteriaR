@@ -5,10 +5,18 @@ import EditIcon from "@mui/icons-material/Edit";
 import Tooltip from "@mui/material/Tooltip";
 
 import { useState } from "react";
-import { User } from "../interfaces";
+import { TypeGroup, User, TypeRol } from "../interfaces";
 import { ModalAddUser } from "../components/ModalAddUser";
 
-export const ButtonEditUser = ({ user }: { user: User }) => {
+export const ButtonEditUser = ({
+  user,
+  dataGroup,
+  dataRol,
+}: {
+  user: User;
+  dataGroup: TypeGroup[];
+  dataRol: TypeRol[];
+}) => {
   const [openModal, setOpenModal] = useState(false);
   const [userToEdit, setUserToEdit] = useState<User | null>(null);
 
@@ -37,12 +45,17 @@ export const ButtonEditUser = ({ user }: { user: User }) => {
           <EditIcon />
         </Fab>
       </Tooltip>
-      <ModalAddUser
-        openModal={openModal}
-        setOpenModal={setOpenModal}
-        userToEdit={userToEdit}
-        setUserToEdit={setUserToEdit}
-      />
+
+      {openModal && (
+        <ModalAddUser
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          userToEdit={userToEdit}
+          setUserToEdit={setUserToEdit}
+          dataGroup={dataGroup}
+          dataRol={dataRol}
+        />
+      )}
     </>
   );
 };

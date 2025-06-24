@@ -22,8 +22,8 @@ clientInstance.interceptors.request.use(
 clientInstance.interceptors.response.use(
   response => response,
   async (error) => {
-    if (error.response?.status === 401) {
-      await signOut({ redirect: true, callbackUrl: '/login' });
+    if (error.status === 401) {
+      await signOut({ redirect: true, callbackUrl: '/logout' });
     }
     return Promise.reject(error);
   }

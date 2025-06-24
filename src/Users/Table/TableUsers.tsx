@@ -23,7 +23,12 @@ const dataHeader = [
   { id: 8, title: "Acciones" },
 ];
 
-export const TableUsers = ({ TotalPages, Users, pageNumber }: TableProps) => {
+export const TableUsers = ({
+  TotalPages,
+  Users,
+  dataGroup,
+  dataRol,
+}: TableProps) => {
   return (
     <Paper
       sx={{
@@ -48,13 +53,13 @@ export const TableUsers = ({ TotalPages, Users, pageNumber }: TableProps) => {
           stickyHeader
           size="small"
         >
-          <TableHead>
+          <TableHead sx={{zIndex:"2"}}>
             <TableRow className="text-center">
               {dataHeader.map((cell) => (
                 <TableCell
                   key={cell.id}
                   className="px-4 py-2 font-normal text-gray-500"
-                  style={{ fontSize: "1rem" }}
+                  style={{ fontSize: "1rem", zIndex:"1"}}
                 >
                   {cell.title}
                 </TableCell>
@@ -105,7 +110,11 @@ export const TableUsers = ({ TotalPages, Users, pageNumber }: TableProps) => {
                     />
                   </TableCell>
                   <TableCell>
-                    <ButtonEditUser user={user} />
+                    <ButtonEditUser
+                      user={user}
+                      dataGroup={dataGroup}
+                      dataRol={dataRol}
+                    />
                   </TableCell>
                 </TableRow>
               </Grow>

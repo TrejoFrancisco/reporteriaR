@@ -3,8 +3,8 @@ import { Dispatch, SetStateAction } from "react";
 export interface DataFormCreatUser{
   Nombre:            string;
   Usuario:           string;
-  Rol:               number;
-  Grupo:             number;
+  Rol:               string;
+  Grupo:             string;
   IDUserMod?:        number;
   isChangePassword?: boolean;
   Password?:         string;
@@ -34,9 +34,9 @@ export interface User {
   FECHAACTUALIZACION: string | null;
   FCNOMBREUSUARIO: string;
   FCUSUARIO: string;
-  FIIDROL: number;
+  FIIDROL: string;
   FCNOMBREROL: string;
-  FIIDGRUPO: number;
+  FIIDGRUPO: string;
   FCNOMBREGRUPO: string;
   FIACTIVO: number;
   TotalRecords: number;
@@ -52,6 +52,8 @@ export interface InfoResponseUpdateUser {
 
 export interface TableProps extends DataUsersResponse {
   pageNumber: string;
+  dataGroup: TypeGroup[];
+  dataRol: TypeRol[];
 }
 
 export interface ModalFormProps {
@@ -59,6 +61,8 @@ export interface ModalFormProps {
   setOpenModal: Dispatch<SetStateAction<boolean>>;
   setUserToEdit: Dispatch<SetStateAction<User | null>>;
   userToEdit: User | null;
+  dataRol: TypeRol[];
+  dataGroup: TypeGroup[];
 }
 
 export interface InfoResponseUser{
