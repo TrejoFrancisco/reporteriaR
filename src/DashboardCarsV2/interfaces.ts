@@ -8,6 +8,7 @@ export interface DataIlla {
   id: number;
   title: string;
   porcentaje: number;
+  alerta: string;
   llamadas: Llamada[];
 }
 

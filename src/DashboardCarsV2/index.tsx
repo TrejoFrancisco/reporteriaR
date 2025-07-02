@@ -5,6 +5,8 @@ import Image from "next/image";
 import logoCfe from "@/src/images/logoCFE.png";
 import { ProgressCircleLarge } from "../ProgressCircle/Large";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import Gauge from "@/src/Gauge";
 import LinearProgress from "@mui/material/LinearProgress";
 import clsx from "clsx";
@@ -26,6 +28,16 @@ export const DashboardCars = () => {
       socket.off("dashboard-rt", handleDashboardData);
     };
   }, []);
+
+  const progressCircleColor = (alert: string) => {
+    const color: { [key: string]: string } = {
+      BAJA: "#00bf50",
+      MEDIA: "#efb100",
+      ALTA: "#e7000b",
+    };
+
+    return color[alert];
+  };
 
   return (
     <div className="grid z-10 bg-gray-100 w-full h-full absolute left-0 top-0 p-6 gap-4 overflow-auto md:grid-cols-2 md:grid-rows-[112px_388px_276px_184px_556px_395px_384px] xl:grid-cols-11 xl:grid-rows-[80px_204px_140px_auto]">
@@ -49,7 +61,7 @@ export const DashboardCars = () => {
           </h2>
           <ProgressCircleLarge
             width="115px"
-            color="#00bf50"
+            color={progressCircleColor(illa.alerta)}
             progress={83.43}
             backgroundcolor="#e6e6e6"
             fontSize="2.25rem"
@@ -65,7 +77,7 @@ export const DashboardCars = () => {
               >
                 <span className="">{llamada.title}</span>
                 <span className="text-xl font-bold text-fruit-salad-600">
-                  {llamada.value}
+                  {llamada.value?.toLocaleString()}
                 </span>
               </div>
             ))}
@@ -85,7 +97,18 @@ export const DashboardCars = () => {
       >
         <h2 className="text-gray-100 text-xl font-bold">Protocolo Activo</h2>
         <span className="text-2xl font-bold text-center text-white flex justify-center my-4 items-center gap-2">
-          <CheckCircleOutlineIcon /> {dataIVR?.protocolo}
+          {dataIVR?.protocolo === "NORMAL" && (
+            <CheckCircleOutlineIcon sx={{ fontSize: 28 }} />
+          )}
+
+          {dataIVR?.protocolo === "CONTINUIDAD" && (
+            <InfoOutlinedIcon sx={{ fontSize: 28 }} />
+          )}
+
+          {dataIVR?.protocolo === "CONTINGENCIA" && (
+            <ErrorOutlineOutlinedIcon sx={{ fontSize: 28 }} />
+          )}
+          {dataIVR?.protocolo}
         </span>
       </div>
 
@@ -94,7 +117,7 @@ export const DashboardCars = () => {
         <div className="flex justify-between items-center mt-10">
           <span className="">Total de llamadas</span>
           <span className="text-xl font-bold text-fruit-salad-600">
-            {dataIVR?.encuestas}
+            {dataIVR?.encuestas.toLocaleString()}
           </span>
         </div>
       </div>
@@ -110,7 +133,7 @@ export const DashboardCars = () => {
             >
               <span className="text-lg">{estado.Estado}</span>
               <span className="text-xl font-bold text-fruit-salad-600">
-                {estado.Cantidad}
+                {estado.Cantidad.toLocaleString()}
               </span>
             </div>
           ))}
@@ -228,7 +251,7 @@ export const DashboardCars = () => {
                 {skill.Title}
               </span>
               <span className="text-lg font-bold text-fruit-salad-600">
-                {skill.value}
+                {skill.value?.toLocaleString()}
               </span>
               <LinearProgress
                 value={skill.porcentaje}

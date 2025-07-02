@@ -56,7 +56,7 @@ export const ProgressCircleLarge = ({
         <Text
           color={color}
           position="absolute"
-          fontWeight="400"
+          fontWeight="500"
           top={textDistance ?? "36%"}
           fontSize={"1.6rem"}
         >
