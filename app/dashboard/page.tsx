@@ -1,7 +1,8 @@
-import { DashboardCars } from "@/src/DashboardCarsV2";
+import { Dashboard } from "@/src/Dashboard";
+
 
 export default async function DashboardHome() {
   // const { data: session, status } = useSession();
 
-  return <DashboardCars />;
+  return <Dashboard />;
 }
