@@ -350,9 +350,9 @@ export const ModalAddUser = ({
       </Modal>
 
       <AlertDialog
-        open={infoResponseUpdateUser.open}
-        text={infoResponseUpdateUser.message ?? ""}
-        type={infoResponseUpdateUser.typeIcon ?? "success"}
+        open={infoResponseUpdateUser.message ? true : false}
+        text={infoResponseUpdateUser.message}
+        type={infoResponseUpdateUser.typeIcon}
         handleClose={handleClose}
       />
     </>

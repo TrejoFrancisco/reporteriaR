@@ -196,7 +196,7 @@ export const Dashboard = () => {
               backgroundcolor="#e6e6e6"
               fontSize="1.5rem"
               size={104}
-              text={dataIVR?.agentes.porcentaje}
+              text={`${dataIVR?.agentes.porcentaje}%`}
             />
             <div className="space-y-2 mt-4 w-full">
               {dataIVR?.agentes.info.map((agente) => (
