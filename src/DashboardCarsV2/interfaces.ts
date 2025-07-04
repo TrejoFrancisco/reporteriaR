@@ -45,6 +45,7 @@ export interface LlamadaPorSkill {
 
 export interface InfoIVR {
   fecha: string;
+  hora: string;
   dataIlla: DataIlla[];
   protocolo: string;
   encuestas: number;

@@ -15,7 +15,6 @@ import { socket } from "../socket";
 import { InfoIVR } from "./interfaces";
 import { SkeletonDashboard } from "./SkeletonDashboard";
 
-
 export const Dashboard = () => {
   const [dataIVR, setDataIVR] = useState<InfoIVR | null>(null);
 
@@ -52,9 +51,10 @@ export const Dashboard = () => {
             <h1 className="text-3xl font-bold text-fruit-salad-700">
               Operación CARS
             </h1>
-            <p className="text-fruit-salad-600 w-full text-center xl:w-auto">
-              {dataIVR?.fecha}
-            </p>
+            <div className="w-full text-center xl:w-auto flex flex-col">
+              <p className="text-fruit-salad-600 ">{dataIVR?.fecha}</p>
+              <span className="text-xl font-semibold">{dataIVR.hora}</span>
+            </div>
           </div>
 
           {dataIVR?.dataIlla?.map((illa) => (

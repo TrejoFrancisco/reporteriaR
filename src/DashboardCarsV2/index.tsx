@@ -51,9 +51,11 @@ export const DashboardCars = () => {
             <h1 className="text-3xl font-bold text-fruit-salad-700">
               Operación CARS
             </h1>
-            <p className="text-fruit-salad-600 w-full text-center xl:w-auto">
-              {dataIVR?.fecha}
-            </p>
+
+            <div className="w-full text-center xl:w-auto flex flex-col">
+              <p className="text-fruit-salad-600 ">{dataIVR?.fecha}</p>
+              <span className="text-xl font-semibold">{dataIVR.hora}</span>
+            </div>
           </div>
 
           {dataIVR?.dataIlla?.map((illa) => (
@@ -113,12 +115,11 @@ export const DashboardCars = () => {
               )}
 
               {dataIVR?.protocolo === "CONTINGENCIA" && (
-                <ErrorOutlineOutlinedIcon sx={{ fontSize: 1|28 }} />
+                <ErrorOutlineOutlinedIcon sx={{ fontSize: 1 | 28 }} />
               )}
               {dataIVR?.protocolo}
             </span>
           </div>
-
         </div>
       )}
     </>
