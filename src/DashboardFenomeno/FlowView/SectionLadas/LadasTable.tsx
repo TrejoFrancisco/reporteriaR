@@ -43,6 +43,8 @@ export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
   ];
 
   const dataLadas: ApiResponse = await getLadas(paramsToGetData);
+  console.log(dataLadas);
+  
 
   if (!dataLadas) {
     return (
@@ -94,7 +96,7 @@ export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
               },
             }}
           >
-            {dataLadas.data.Logs.map((lada, index) => (
+            {dataLadas.data.Logs?.map((lada, index) => (
               <Grow
                 key={lada.id}
                 in={true}
@@ -130,7 +132,7 @@ export const LadasTable = async ({ order, pageNumber }: PropsContainerGrid) => {
           </TableBody>
         </Table>
       </TableContainer>
-        <PaginationGeneral totalPages={dataLadas.data.Paginacion.pt} />
+        <PaginationGeneral totalPages={dataLadas.data.Paginacion?.pt} />
     </Paper>
   );
 };
