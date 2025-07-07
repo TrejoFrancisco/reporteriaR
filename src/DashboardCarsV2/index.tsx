@@ -115,7 +115,7 @@ export const DashboardCars = () => {
               )}
 
               {dataIVR?.protocolo === "CONTINGENCIA" && (
-                <ErrorOutlineOutlinedIcon sx={{ fontSize: 1 | 28 }} />
+                <ErrorOutlineOutlinedIcon sx={{ fontSize: 128 }} />
               )}
               {dataIVR?.protocolo}
             </span>
