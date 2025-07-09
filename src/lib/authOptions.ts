@@ -26,8 +26,6 @@ export const authOptions: AuthOptions = {
           usuario: encryptedUser,
           password: encryptedUserSecret,
         };
-        console.log(encryptedData);
-        
 
         const response = await authenticationUser(encryptedData);
 

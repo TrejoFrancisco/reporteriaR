@@ -7,23 +7,6 @@ const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_WEB_SERVICES,
 });
 
-axiosInstance.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  async (error) => {
-    const originalRequest = error.config;
-
-    console.log("error de axios",error.status);
-    
-
-    if (error.status === 401) {
-       redirect('/logout')
-    }
-    return Promise.reject(error);
-  }
-);
-
 axiosInstance.interceptors.request.use(
   async (config) => {
     const session = await getServerSession(authOptions);

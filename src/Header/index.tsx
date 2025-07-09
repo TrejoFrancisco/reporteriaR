@@ -6,7 +6,6 @@ import { CloseSesion } from "./components/CloseSesion";
 import { BurgerMenu } from "./components/BurgerMenu";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/authOptions";
-import { User } from "@/app/reporteria/users/interfaces";
 
 export const Header = async () => {
   const session = await getServerSession(authOptions);
@@ -16,6 +15,7 @@ export const Header = async () => {
   const userInfo = tokenToObject(tokenDecrypted) as Usuario;
   
   const menuData = await getAllMenu(token);
+  
 
   return (
     <section className="h-16 w-full flex items-center justify-between px-3 bg-white/90 z-[2] fixed top-0 shadow-md xl:w-[calc(100%-300px)] lg:right-0 xl:justify-end">

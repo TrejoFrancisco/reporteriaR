@@ -15,8 +15,6 @@ export const ListReports = async ({
   search,
 }: ListResportsProps) => {
   const listReports = await getDataReport(pageNumber, 10);
-  console.log(listReports?.data);
-  
 
   return (
     <>
